@@ -402,7 +402,7 @@ html[data-motion="on"] .aurora i {
   --x: 50%;
   --y: 56%;
   position: relative;
-  width: min(1040px, 100%, 94svh);
+  width: min(1500px, 100%, 215svh);
   border-radius: 24px;
   overflow: hidden;
 }

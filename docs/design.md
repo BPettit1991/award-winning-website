@@ -107,4 +107,3 @@ This audience includes people with vestibular, sensory and cognitive disabilitie
 - New copy I wrote that is not on your current site: "This is us.", "Straight answers, no jargon." (adapted from yours), the supports intro line, the team intro line, and the label "A participant" on the second testimonial. Please check them.
 - The nav links to sections on this page. Your other pages (About, Pricing, Careers) are linked from the footer.
 - Cookie settings from the current site are not rebuilt here.
-- `team-full.jpg` is 976px wide. A larger original would look sharper in the colour reveal on big screens.
