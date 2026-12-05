@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rainbow Connections | Support that sees you in full colour</title>
+  <meta name="description" content="Registered NDIS provider on the Central Coast and in Newcastle. Feminist, neurodivergent-affirming and LGBTIQA+ inclusive support, run by support workers.">
+  <meta name="theme-color" content="#2a1736">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_AU">
+  <meta property="og:title" content="Rainbow Connections | Support that sees you in full colour">
+  <meta property="og:description" content="Registered NDIS provider on the Central Coast and in Newcastle. Feminist, neuro-affirming and LGBTIQA+ inclusive disability support, run by support workers.">
+  <meta property="og:image" content="https://rainbowconnections.com.au/images/team-full.jpg">
+  <link rel="icon" href="https://rainbowconnections.com.au/images/RC_logo.png">
+  <style>
+    :root {
+      --ink: #1d1426;
+      --muted: #554d60;
+      --cream: #fdfaf5;
+      --white: #ffffff;
+      --plum: #2a1736;
+      --plum-2: #3b2250;
+      --pink: #b5124f;
+      --pink-soft: #fbe3ec;
+      --orange: #b84a12;
+      --gold: #7a5a00;
+      --green: #1f6b4c;
+      --blue: #1f5a9e;
+      --violet: #5b3392;
+      --line: #e7dfd3;
+      --radius: 18px;
+      --max: 1120px;
+      --rainbow: linear-gradient(90deg, #d7263d, #f46036, #f2b134, #2e9d6f, #2b6cb0, #5b3392);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--cream);
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--pink); text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+    .skip {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--white); color: var(--ink); padding: .75rem 1rem; z-index: 100;
+    }
+    .skip:focus { left: 1rem; top: 1rem; }
+
+    .wrap { width: min(100% - 2.5rem, var(--max)); margin-inline: auto; }
+    .stripe { height: 6px; background: var(--rainbow); }
+
+    /* Header */
+    header.site {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 50;
+    }
+    .bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; padding: .9rem 0; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--ink); font-weight: 700; }
+    .brand img { width: 44px; height: 44px; }
+    .brand span { font-size: 1.05rem; line-height: 1.15; }
+    nav.primary ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; }
+    nav.primary a { color: var(--ink); text-decoration: none; font-weight: 500; padding: .35rem .15rem; }
+    nav.primary a:hover { color: var(--pink); text-decoration: underline; }
+    .call-link {
+      background: var(--plum); color: var(--white) !important; padding: .55rem 1rem;
+      border-radius: 999px; font-weight: 600; text-decoration: none;
+    }
+    .call-link:hover { background: var(--plum-2); text-decoration: none !important; }
+
+    /* Buttons */
+    .btn {
+      display: inline-block; padding: .85rem 1.35rem; border-radius: 999px;
+      font-weight: 650; text-decoration: none; border: 2px solid transparent; line-height: 1.2;
+    }
+    .btn-primary { background: var(--pink); color: var(--white); }
+    .btn-primary:hover { background: #911040; }
+    .btn-ghost { border-color: currentColor; color: var(--white); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, .12); }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(242, 177, 52, .28), transparent 40%),
+        radial-gradient(circle at 10% 90%, rgba(46, 157, 111, .25), transparent 42%),
+        var(--plum);
+      color: var(--white);
+      padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(3rem, 6vw, 4.5rem);
+    }
+    .hero .grid {
+      display: grid; gap: 2.5rem; align-items: center;
+      grid-template-columns: 1.1fr .9fr;
+    }
+    .eyebrow {
+      display: inline-block; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase;
+      font-weight: 700; color: #ffd6e3; margin: 0 0 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5.6vw, 4.1rem); line-height: 1.04; margin: 0 0 1.1rem; letter-spacing: -.01em;
+    }
+    .hero h1 em { font-style: normal; color: #ffd166; }
+    .lede { font-size: clamp(1.1rem, 2vw, 1.25rem); color: #efe8f5; max-width: 34rem; margin: 0 0 1.8rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .tags { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+    .tags li {
+      background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .25);
+      padding: .3rem .75rem; border-radius: 999px; font-size: .92rem;
+    }
+    .hero-photo { margin: 0; position: relative; }
+    .hero-photo img {
+      border-radius: 24px; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+    }
+    .hero-photo figcaption { font-size: .9rem; color: #e4dbe9; margin-top: .6rem; }
+
+    /* Sections */
+    section { padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
+    section.alt { background: var(--white); border-block: 1px solid var(--line); }
+    .kicker { color: var(--pink); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 .6rem; }
+    h2 { font-size: clamp(1.9rem, 3.8vw, 2.7rem); line-height: 1.12; margin: 0 0 1rem; letter-spacing: -.01em; }
+    h3 { font-size: 1.3rem; line-height: 1.25; margin: 0 0 .5rem; }
+    .lead { color: var(--muted); max-width: 42rem; margin: 0; }
+
+    .why { display: grid; gap: 2.5rem; grid-template-columns: 1fr 1fr; align-items: start; }
+    .why ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .9rem; }
+    .why li {
+      background: var(--white); border: 1px solid var(--line); border-left: 6px solid var(--pink);
+      border-radius: 14px; padding: 1rem 1.2rem;
+    }
+    .why li:nth-child(2) { border-left-color: var(--orange); }
+    .why li:nth-child(3) { border-left-color: var(--green); }
+    .why li:nth-child(4) { border-left-color: var(--blue); }
+    .why li strong { display: block; }
+
+    /* Services */
+    .cards { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 2rem; }
+    .card {
+      background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 1.4rem; display: flex; flex-direction: column; gap: .4rem;
+      text-decoration: none; color: inherit; transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(29, 20, 38, .08); }
+    .num {
+      width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center;
+      font-weight: 800; color: var(--white); font-size: .95rem;
+    }
+    .card p { margin: 0; color: var(--muted); font-size: .97rem; }
+    .codes { margin-top: auto; padding-top: .6rem; font-size: .85rem; color: var(--muted); }
+    .codes span {
+      display: inline-block; background: var(--cream); border: 1px solid var(--line);
+      border-radius: 6px; padding: .05rem .4rem; margin: .15rem .2rem .15rem 0; font-variant-numeric: tabular-nums;
+    }
+    .all-services { margin-top: 1.6rem; }
+
+    /* Affirming care */
+    .affirm { display: grid; gap: 1.2rem; grid-template-columns: 1fr 1fr; margin-top: 2rem; }
+    .affirm article {
+      border-radius: 22px; padding: clamp(1.4rem, 3vw, 2rem); color: var(--white);
+    }
+    .affirm .gender { background: linear-gradient(135deg, #7d2a8f, #b5124f); }
+    .affirm .neuro { background: linear-gradient(135deg, #1f5a9e, #2e7d5b); }
+    .affirm h3 { font-size: 1.45rem; }
+    .affirm p { color: #f6f1fa; margin: 0 0 1rem; }
+    .affirm ul { margin: 0; padding-left: 1.1rem; }
+    .affirm li { margin: .3rem 0; }
+    .affirm-lead { font-size: 1.1rem; color: var(--muted); max-width: 46rem; margin: 0; }
+
+    /* Team */
+    .team-head { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: end; }
+    .gallery {
+      display: grid; gap: .75rem; margin-top: 2rem;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .gallery img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px; }
+    .gallery img:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; height: 100%; }
+    .quote {
+      margin: 2.5rem auto 0; max-width: 46rem; background: var(--white); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: clamp(1.4rem, 3vw, 2.2rem); position: relative;
+    }
+    .quote blockquote { margin: 0; font-size: 1.15rem; line-height: 1.65; }
+    .quote cite { display: block; margin-top: 1rem; font-style: normal; color: var(--muted); font-size: .95rem; }
+    .quote::before {
+      content: "\201C"; position: absolute; top: -.2rem; left: 1.2rem;
+      font-size: 4.5rem; line-height: 1; color: var(--pink); font-family: Georgia, serif;
+    }
+    .quote blockquote { padding-top: 1.2rem; }
+
+    /* Contact band */
+    .band {
+      background: var(--plum); color: var(--white); border-radius: 28px;
+      padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 2rem; grid-template-columns: 1.3fr 1fr; align-items: center;
+    }
+    .band h2 { color: var(--white); margin-bottom: .6rem; }
+    .band p { color: #e9e0ef; margin: 0; }
+    .phone-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+    .phone-list a {
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 14px; padding: .85rem 1.1rem; color: var(--white); text-decoration: none; font-weight: 650;
+    }
+    .phone-list a:hover { background: rgba(255, 255, 255, .16); }
+    .phone-list small { font-weight: 400; color: #d9cde3; }
+    .band .btn-primary { margin-top: 1.2rem; }
+
+    /* Acknowledgement */
+    .ack { display: grid; gap: 1.5rem; grid-template-columns: 1.3fr 1fr; align-items: center; }
+    .ack p { color: var(--muted); }
+    .ack figure { margin: 0; }
+    .ack img.ceremony { border-radius: 18px; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .ack figcaption { font-size: .9rem; color: var(--muted); margin-top: .5rem; }
+    .flags { display: flex; gap: .75rem; margin-top: 1.2rem; align-items: center; flex-wrap: wrap; }
+    .flags img { height: 36px; width: auto; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); }
+
+    /* Footer */
+    footer.site { background: #1a0f22; color: #d8cfe0; padding: 3rem 0 2rem; font-size: .95rem; }
+    footer.site a { color: #ffffff; }
+    .foot-grid { display: grid; gap: 2rem; grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+    footer h2 { font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; color: #ffd166; margin: 0 0 .8rem; }
+    footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; }
+    footer .brand { color: var(--white); }
+    footer .brand img { background: var(--white); border-radius: 50%; padding: 2px; }
+    footer .badges { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1rem; align-items: center; }
+    footer .badges img { height: 56px; width: auto; background: var(--white); border-radius: 8px; padding: 4px; }
+    .legal {
+      margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, .15);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-size: .88rem; color: #bfb3cc;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero .grid, .why, .affirm, .band, .ack { grid-template-columns: 1fr; }
+      .hero-photo { order: -1; }
+      .foot-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .gallery { grid-template-columns: 1fr 1fr; }
+      .gallery img:first-child { grid-column: span 2; grid-row: auto; aspect-ratio: 4 / 3; height: auto; }
+      nav.primary ul { gap: .2rem .9rem; }
+      .foot-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card { transition: none; }
+      .card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="Rainbow Connections Disability Services, home">
+      <img src="https://rainbowconnections.com.au/images/RC_logo.png" alt="" width="44" height="44">
+      <span>Rainbow Connections<br>Disability Services</span>
+    </a>
+    <nav class="primary" aria-label="Main">
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Meet the team</a></li>
+        <li><a href="services.html">Our services</a></li>
+        <li><a href="affirming-care.html">Affirming care</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="get-support.html" class="call-link">Get support</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="stripe" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap grid">
+      <div>
+        <p class="eyebrow">Registered NDIS provider · Central Coast &amp; Newcastle</p>
+        <h1 id="hero-title">We see you <em>in full colour.</em></h1>
+        <p class="lede">We are the support workers who built the provider we always wished existed. Feminist, neuro-affirming and LGBTIQA+ inclusive. The whole of you, seen and backed, from day one.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="get-support.html">Start a conversation</a>
+          <a class="btn btn-ghost" href="services.html">Explore our supports</a>
+        </div>
+        <ul class="tags" aria-label="What we stand for">
+          <li>Feminist</li>
+          <li>Neuro-affirming</li>
+          <li>LGBTIQA+ inclusive</li>
+          <li>Community-run</li>
+          <li>Since 2022</li>
+        </ul>
+      </div>
+      <figure class="hero-photo">
+        <img src="https://rainbowconnections.com.au/images/team-full.jpg" alt="The Rainbow Connections team standing together in front of a wall of rainbow balloons">
+        <figcaption>The Rainbow Connections team, in front of the balloons they always bring out.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Why we exist -->
+  <section aria-labelledby="why-title">
+    <div class="wrap why">
+      <div>
+        <p class="kicker">Why we exist</p>
+        <h2 id="why-title">Most people spend years being asked to shrink.</h2>
+        <p class="lead">We do the opposite. We build support around the whole, real, technicolour you.</p>
+      </div>
+      <ul>
+        <li><strong>Wrong name, wrong shift.</strong> Your name and pronouns are used every time.</li>
+        <li><strong>Sensory needs, no plan.</strong> We plan for sensory needs before we arrive.</li>
+        <li><strong>Identity, on paper only.</strong> Who you are is part of the support, not a form field.</li>
+        <li><strong>Support that fits.</strong> Your routines, your communication and your goals shape the plan.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="alt" aria-labelledby="services-title">
+    <div class="wrap">
+      <p class="kicker">Our services</p>
+      <h2 id="services-title">What we can do together.</h2>
+      <p class="lead">Five areas of support. Each one can be shaped around you, and the codes below match the NDIS support categories.</p>
+
+      <div class="cards">
+        <a class="card" href="services.html#daily-personal-care">
+          <span class="num" style="background: var(--pink)" aria-hidden="true">01</span>
+          <h3>Daily personal care</h3>
+          <p>Personal care that respects your privacy, dignity and routines.</p>
+          <div class="codes" aria-label="NDIS support item codes"><span>0107</span></div>
+        </a>
+        <a class="card" href="services.html#community-access">
+          <span class="num" style="background: var(--orange)" aria-hidden="true">02</span>
+          <h3>Getting out &amp; about</h3>
+          <p>Getting to the places you want to go, with people you feel safe with.</p>
+          <div class="codes" aria-label="NDIS support item codes"><span>0125</span><span>0108</span></div>
+        </a>
+        <a class="card" href="services.html#life-skills">
+          <span class="num" style="background: var(--green)" aria-hidden="true">03</span>
+          <h3>Daily living &amp; life skills</h3>
+          <p>Building the everyday skills you want, at your pace and in your way.</p>
+          <div class="codes" aria-label="NDIS support item codes"><span>0117</span><span>0120</span></div>
+        </a>
+        <a class="card" href="services.html#social-participation">
+          <span class="num" style="background: var(--blue)" aria-hidden="true">04</span>
+          <h3>Social &amp; group activities</h3>
+          <p>Meeting people, finding your crew and joining in on your terms.</p>
+          <div class="codes" aria-label="NDIS support item codes"><span>0116</span><span>0136</span></div>
+        </a>
+        <a class="card" href="services.html#community-nursing">
+          <span class="num" style="background: var(--violet)" aria-hidden="true">05</span>
+          <h3>Community nursing care</h3>
+          <p>Nursing care delivered in your home and community.</p>
+          <div class="codes" aria-label="NDIS support item codes"><span>0114</span></div>
+        </a>
+      </div>
+      <p class="all-services"><a href="services.html">All services in detail →</a></p>
+    </div>
+  </section>
+
+  <!-- Affirming care -->
+  <section aria-labelledby="affirm-title">
+    <div class="wrap">
+      <p class="kicker">Affirming care, by default</p>
+      <h2 id="affirm-title">Neurodivergent traits are glimmers, the things that light you up.</h2>
+      <p class="affirm-lead">Never deficits. That belief shapes every shift we work.</p>
+
+      <div class="affirm">
+        <article class="gender">
+          <h3>Gender-affirming care</h3>
+          <p>Right name and pronouns, every shift, every time, without you having to ask twice. Workers who understand transition, identity and the health system around both.</p>
+          <ul>
+            <li>Pronouns respected, always</li>
+            <li>Support at appointments</li>
+            <li>LGBTIQA+ workers on staff</li>
+          </ul>
+        </article>
+        <article class="neuro">
+          <h3>Neuro-affirming care</h3>
+          <p>Sensory needs planned for before we arrive, communication your way, whether that is spoken, typed or AAC, and no pressure to mask. Your routines and interests are strengths we build on.</p>
+          <ul>
+            <li>Sensory plans, not surprises</li>
+            <li>Communication your way</li>
+            <li>No masking required</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="alt" aria-labelledby="team-title">
+    <div class="wrap">
+      <div class="team-head">
+        <div>
+          <p class="kicker">The team</p>
+          <h2 id="team-title">The people who answer the phone.</h2>
+        </div>
+        <a class="btn btn-primary" href="team.html">Meet the team</a>
+      </div>
+
+      <div class="gallery">
+        <img src="https://rainbowconnections.com.au/images/sm-P2065150.jpg" alt="Six team members laughing together among rainbow balloons and confetti">
+        <img src="https://rainbowconnections.com.au/images/sm-P2076157.jpg" alt="A team member swirling a rainbow silk flag in a full arc" loading="lazy">
+        <img src="https://rainbowconnections.com.au/images/sm-P2065164.jpg" alt="A team member celebrating with both arms up as confetti falls" loading="lazy">
+        <img src="https://rainbowconnections.com.au/images/sm-P2064649.jpg" alt="A team member holding up a large plush shark" loading="lazy">
+        <img src="https://rainbowconnections.com.au/images/sm-P2075653.jpg" alt="A team member with pink hair holding two progress pride flags" loading="lazy">
+        <img src="https://rainbowconnections.com.au/images/sm-P2064675.jpg" alt="A team member holding a transgender pride flag above their head" loading="lazy">
+      </div>
+
+      <figure class="quote">
+        <blockquote>
+          <p>Where do I start! Honestly Rainbow Connections has changed my life for the better, all the support workers are exceptional and truly love what they do! And they do it so well with a smile every time. My main worker is Cheyenne and she has been the light in my life I needed and couldn't produce myself. Will always recommend Rainbow Connections to anyone and everyone. All the love x</p>
+        </blockquote>
+        <figcaption><cite>T.L., participant</cite></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Contact band -->
+  <section aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <h2 id="contact-title">Come as you are. Stay in colour.</h2>
+          <p>New to the NDIS, switching providers, or referring someone in? It starts with one friendly conversation. No pressure, no jargon.</p>
+          <a class="btn btn-primary" href="get-support.html">Get support</a>
+        </div>
+        <div>
+          <ul class="phone-list">
+            <li><a href="tel:+61243131690">Office <span>02 4313 1690</span></a></li>
+            <li><a href="tel:+61422590867">Mobile <span>0422 590 867</span></a></li>
+            <li><a href="tel:+61422590938">Mobile <span>0422 590 938</span></a></li>
+            <li><a href="mailto:info@rainbowconnections.com.au">Email <small>info@rainbowconnections.com.au</small></a></li>
+          </ul>
+          <p style="margin-top:.9rem;font-size:.95rem;color:#e0d6e8">Monday to Friday, 9am to 5pm</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Acknowledgement of Country -->
+  <section class="alt" aria-labelledby="ack-title">
+    <div class="wrap ack">
+      <div>
+        <p class="kicker">Acknowledgement of Country</p>
+        <h2 id="ack-title">This always was Aboriginal land.</h2>
+        <p>Rainbow Connections acknowledges the Darkinjung, Awabakal and Worimi peoples as the Traditional Custodians of the lands and waters on which we live and work. We pay our respects to Elders past and present, and extend that respect to all Aboriginal and Torres Strait Islander people. Sovereignty was never ceded. This always was, and always will be, Aboriginal land.</p>
+        <div class="flags" aria-label="Flags">
+          <img src="https://rainbowconnections.com.au/images/flag-aboriginal.png" alt="Aboriginal flag">
+          <img src="https://rainbowconnections.com.au/images/flag-tsi.png" alt="Torres Strait Islander flag">
+          <img src="https://rainbowconnections.com.au/images/flag-progress-pride.png" alt="Progress Pride flag">
+        </div>
+      </div>
+      <figure>
+        <img class="ceremony" src="https://rainbowconnections.com.au/images/smoking-ceremony.jpg" alt="A smoking ceremony at a community festival, with eucalyptus leaves smouldering on the ground while a Rainbow Connections team member and community members stand in the smoke" loading="lazy">
+        <figcaption>A smoking ceremony at a community day we were proud to be part of.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <img src="https://rainbowconnections.com.au/images/RC_logo.png" alt="" width="44" height="44">
+          <span>Rainbow Connections<br>Disability Services</span>
+        </a>
+        <p style="margin:1rem 0 0">A registered NDIS provider run by support workers, for our community. Feminist, neurodivergent-affirming and LGBTIQA+ inclusive. Central Coast &amp; Newcastle, NSW.</p>
+        <div class="badges">
+          <img src="https://rainbowconnections.com.au/images/ndis-certified.png" alt="NDIS Certified by Global Compliance Certification">
+          <img src="https://rainbowconnections.com.au/images/acon-welcome-here.png" alt="ACON Welcome Here, an LGBTIQA+ safe place">
+        </div>
+      </div>
+      <nav aria-labelledby="f-explore">
+        <h2 id="f-explore">Explore</h2>
+        <ul>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="team.html">Meet the team</a></li>
+          <li><a href="services.html">Our services</a></li>
+          <li><a href="affirming-care.html">Affirming care</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="get-support.html">Get support</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="easy-read.html">Easy Read</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-guides">
+        <h2 id="f-guides">Guides &amp; policies</h2>
+        <ul>
+          <li><a href="ndis-support-categories.html">NDIS support categories</a></li>
+          <li><a href="ndis-participant-rights-and-safety.html">Rights and safety</a></li>
+          <li><a href="ndis-practice-standards.html">Provider quality</a></li>
+          <li><a href="ndis-telehealth-support.html">Telehealth support</a></li>
+          <li><a href="participant-rights.html">Participant rights</a></li>
+          <li><a href="safeguarding.html">Safeguarding commitment</a></li>
+          <li><a href="child-safety.html">Child safe commitment</a></li>
+          <li><a href="conflict-of-interest.html">Conflict of interest</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="complaints.html">Complaints procedure</a></li>
+          <li><a href="accessibility.html">Accessibility statement</a></li>
+          <li><a href="https://www.ndiscommission.gov.au/rules-and-standards/ndis-code-conduct">NDIS Code of Conduct</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Get in touch</h2>
+        <ul>
+          <li><a href="tel:+61243131690">02 4313 1690</a></li>
+          <li><a href="tel:+61422590867">0422 590 867</a></li>
+          <li><a href="tel:+61422590938">0422 590 938</a></li>
+          <li><a href="mailto:info@rainbowconnections.com.au">info@rainbowconnections.com.au</a></li>
+          <li><a href="mailto:feedback@rainbowconnections.com.au">feedback@rainbowconnections.com.au</a></li>
+          <li>Monday to Friday, 9am to 5pm</li>
+          <li>Central Coast &amp; Newcastle, NSW</li>
+        </ul>
+        <h2 style="margin-top:1.4rem">Follow</h2>
+        <ul>
+          <li><a href="https://www.facebook.com/rainbowconnectionsdisabilityservices/">Facebook</a></li>
+          <li><a href="https://www.instagram.com/rainbowconnectionsds/">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="legal">
+      <span>© 2026 Rainbow Connections Disability Services. All rights reserved.</span>
+      <span>ABN 31 664 046 842 · NDIS Provider No. 4050171208</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
