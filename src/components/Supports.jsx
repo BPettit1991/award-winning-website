@@ -55,7 +55,7 @@ const Supports = () => {
   return (
     <section id="supports" className="supports" aria-labelledby="supports-title">
       <div className="supports-head">
-        <h2 id="supports-title">What we can do together.</h2>
+        <h2 id="supports-title">What we can do <span className="rainbow">together.</span></h2>
         <p>
           Five kinds of support, across eight NDIS registration groups. Whatever your plan includes, we&apos;ll help
           you make the most of it.

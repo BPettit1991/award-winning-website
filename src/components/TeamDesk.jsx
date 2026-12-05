@@ -64,7 +64,7 @@ const TeamDesk = () => {
   return (
     <section ref={root} id="team" className="team" aria-labelledby="team-title">
       <div className="team-head">
-        <h2 id="team-title">The people who answer the phone.</h2>
+        <h2 id="team-title">The <span className="rainbow">people</span> who answer the phone.</h2>
         <p>
           Support workers run this place. Have a look around, then <a href={LINKS.team}>meet the team properly</a>.
         </p>

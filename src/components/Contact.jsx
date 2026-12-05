@@ -3,7 +3,7 @@ import { LINKS, SITE } from "../content";
 const Contact = () => (
   <section id="contact" className="contact" aria-labelledby="contact-title">
     <div className="contact-main">
-      <h2 id="contact-title">Come as you are. Stay in colour.</h2>
+      <h2 id="contact-title">Come as you are. <span className="rainbow">Stay in colour.</span></h2>
       <p>
         New to the NDIS, switching providers, or referring someone in? It starts with one friendly conversation. No
         pressure, no jargon.

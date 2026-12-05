@@ -3,7 +3,7 @@ import { FAQ, LINKS } from "../content";
 const Faq = () => (
   <section id="questions" className="faq" aria-labelledby="faq-title">
     <div className="faq-head">
-      <h2 id="faq-title">Straight answers, no jargon.</h2>
+      <h2 id="faq-title"><span className="rainbow">Straight answers,</span> no jargon.</h2>
       <p>
         Anything else, <a href={LINKS.contact}>just ask</a>. A real person answers.
       </p>

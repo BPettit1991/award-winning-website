@@ -51,7 +51,7 @@ const ColourReveal = () => {
   return (
     <section ref={root} className="reveal" aria-labelledby="reveal-title">
       <div className="reveal-pin">
-        <h2 id="reveal-title">This is us.</h2>
+        <h2 id="reveal-title">This is <span className="rainbow">us.</span></h2>
         <figure ref={frame} className="reveal-frame" onPointerMove={onMove}>
           <img className="reveal-grey" src={SRC} alt={ALT} width="976" height="651" loading="lazy" decoding="async" />
           <img className="reveal-colour" src={SRC} alt="" aria-hidden="true" width="976" height="651" loading="lazy" decoding="async" />

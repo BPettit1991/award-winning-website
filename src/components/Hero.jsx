@@ -26,7 +26,10 @@ const Hero = () => {
     <section ref={section} className="hero" aria-labelledby="hero-title">
       <div className="hero-pin">
         <div className="hero-rail">
-          <h1 id="hero-title">{HERO.title}</h1>
+          <h1 id="hero-title">
+            {HERO.title.replace(HERO.accent, "")}
+            <span className="rainbow">{HERO.accent}</span>
+          </h1>
           <p className="lede">{HERO.lede}</p>
           <div className="actions">
             <a className="btn btn-primary" href={LINKS.getSupport}>

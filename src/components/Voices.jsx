@@ -2,7 +2,7 @@ import { VOICES } from "../content";
 
 const Voices = () => (
   <section className="voices" aria-labelledby="voices-title">
-    <h2 id="voices-title">In their words.</h2>
+    <h2 id="voices-title">In <span className="rainbow">their words.</span></h2>
     <div className="voices-grid">
       {VOICES.map((v) => (
         <figure key={v.who}>

@@ -46,6 +46,7 @@ export const RAINBOW = ["#F06C90", "#F0B454", "#FCE460", "#C0D8A8", "#A8CCF0", "
 
 export const HERO = {
   title: "We see you in full colour.",
+  accent: "full colour.",
   lede: "We're the support workers who built the provider we always wished existed. Feminist, neuro-affirming and LGBTIQA+ inclusive. The whole of you, seen and backed, from day one.",
   facts: [
     ["Who we are", "Registered NDIS provider"],

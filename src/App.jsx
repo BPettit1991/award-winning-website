@@ -15,6 +15,13 @@ import Hud from "./components/Hud";
 
 const App = () => (
   <MotionProvider>
+    <div className="aurora" aria-hidden="true">
+      <i />
+      <i />
+      <i />
+      <i />
+      <i />
+    </div>
     <a className="skip" href="#main">
       Skip to main content
     </a>
