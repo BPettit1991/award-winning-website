@@ -7,7 +7,7 @@ import tailwind from "eslint-plugin-tailwindcss";
 
 export default [
   ...tailwind.configs["flat/recommended"],
-  { ignores: ["dist"] },
+  { ignores: ["dist", "dist-ssr", "runway"] },
   {
     files: ["**/*.{js,jsx}"],
     languageOptions: {
@@ -36,6 +36,8 @@ export default [
         { allowConstantExport: true },
       ],
       "react/prop-types": "off",
+      // Styles live in src/index.css as named classes, not Tailwind utilities.
+      "tailwindcss/no-custom-classname": "off",
     },
   },
 ];
