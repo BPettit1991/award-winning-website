@@ -423,6 +423,39 @@ const withPriceTable = async (main) => {
 
 // Easy Read pages used to be a dead end: one link back to the matching page and nothing else. Each now
 // ends with the main menu, in the same card style as the Easy Read topic list.
+// The Easy Read privacy page says, in plain words, that we keep a record of consent (the full policy
+// says the same). Its "Email us" button also dialled the phone on the live site; it now opens an email.
+const withConsentCard = (html) => {
+  const before =
+    '<section class="er-card">\n    <h2><span class="er-icon er-gold"';
+  const button = '<a class="er-btn" href="tel:+61243131690">';
+  if (
+    html.split(before).length !== 2 ||
+    html.split(button).length !== 2 ||
+    !html.includes("You can see it</h2>")
+  )
+    throw new Error(
+      "prerender: the Easy Read privacy page has changed, so the consent card has no place to go",
+    );
+  const card = `<section class="er-card">
+    <h2>${easyReadIcons.headingIcon("tick the box", 0)}What you said yes to</h2>
+    <p>Cookies are small files a website saves on your device.</p>
+    <p>You choose which cookies are OK.</p>
+    <p>We keep a note of what you chose.</p>
+    <p>We also keep a note when you tick the box on our enquiry form.</p>
+    <p>The note does not have your name in it.</p>
+    <p>It does not have your phone number or email.</p>
+    <p>You can see your note on our main website, under Cookie settings.</p>
+  </section>
+
+  `;
+  return html
+    .replace(before, () => card + before)
+    .replace(
+      button,
+      '<a class="er-btn" href="mailto:info@rainbowconnections.com.au">',
+    );
+};
 const EASY_READ_SITE_NAV = `
   <section class="er-card" data-nosnippet>
     <h2>Our main website</h2>
@@ -636,6 +669,7 @@ for (const file of statics) {
   if (file.startsWith("easy-read")) {
     if (html.split("</main>").length !== 2)
       throw new Error(`prerender: ${file} has no single <main>`);
+    if (file === "easy-read-privacy.html") html = withConsentCard(html);
     html = easyReadIcons.withLineIcons(html);
     if (!html.includes("er-pic"))
       throw new Error(`prerender: ${file} got no Easy Read pictures`);
