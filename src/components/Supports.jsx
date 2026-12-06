@@ -66,7 +66,7 @@ const Supports = () => {
         </div>
         <div className="picker-stage">
           {SUPPORTS.map((s, i) => (
-            <article
+            <div
               key={s.id}
               className="picker-panel"
               role="tabpanel"
@@ -86,7 +86,7 @@ const Supports = () => {
               <a href={`${LINKS.services}#${s.id}`}>
                 More about {s.name.toLowerCase()}
               </a>
-            </article>
+            </div>
           ))}
         </div>
       </div>

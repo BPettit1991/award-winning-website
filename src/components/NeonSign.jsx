@@ -31,7 +31,9 @@ const shuffled = (n) => {
   return order;
 };
 
-const NeonSign = ({ decorative = false }) => {
+// `small` is the header copy: same drawing from files a third of the size.
+const NeonSign = ({ decorative = false, small = false }) => {
+  const dir = small ? `${HERO_SIGN.dir}sm/` : HERO_SIGN.dir;
   const root = useRef(null);
   const { motionOk } = useMotion();
 
@@ -62,7 +64,7 @@ const NeonSign = ({ decorative = false }) => {
     >
       <img
         className="neon-off"
-        src={`${HERO_SIGN.dir}off.webp`}
+        src={`${dir}off.webp`}
         alt=""
         width={HERO_SIGN.width}
         height={HERO_SIGN.height}
@@ -86,17 +88,14 @@ const NeonSign = ({ decorative = false }) => {
           />
           <img
             className="neon-tube"
-            src={`${HERO_SIGN.dir}${p.id}.webp`}
+            src={`${dir}${p.id}.webp`}
             alt=""
             {...size(`${p.id}.webp`)}
             style={at(p.tube)}
           />
         </span>
       ))}
-      <span
-        className="neon-sheen"
-        style={{ "--mask": `url(${HERO_SIGN.dir}off.webp)` }}
-      >
+      <span className="neon-sheen" style={{ "--mask": `url(${dir}off.webp)` }}>
         <i />
       </span>
     </div>

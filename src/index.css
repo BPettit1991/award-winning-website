@@ -2184,3 +2184,13 @@ html[data-motion="on"] {
     animation-range: entry 0% cover 30%;
   }
 }
+
+/* Accessibility checks: the soft cookie buttons needed darker type, and the footer's settings button a
+   taller target. */
+html .legacy .cbtn-soft,
+html .legacy .cbtn-link {
+  color: #b01b5a;
+}
+.legal-button {
+  min-height: 1.5rem;
+}

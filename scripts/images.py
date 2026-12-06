@@ -42,6 +42,17 @@ for folder, _, files in os.walk(PUB):
                 os.remove(tmp)
         sizes[os.path.relpath(path, PUB).replace(os.sep, "/")] = list(im.size)
 
+# The header shows the neon sign at a fraction of the hero's size, so it gets its own small copies.
+NEON = os.path.join(PUB, "img", "rc", "neon")
+os.makedirs(os.path.join(NEON, "sm"), exist_ok=True)
+for name in sorted(os.listdir(NEON)):
+    # the glows are already tiny and go soft if shrunk
+    if not name.endswith(".webp") or name.endswith("-glow.webp"):
+        continue
+    im = Image.open(os.path.join(NEON, name))
+    small = im.resize((max(1, round(im.width / 3)), max(1, round(im.height / 3))), Image.LANCZOS)
+    small.save(os.path.join(NEON, "sm", name), "WEBP", quality=82, method=6)
+
 with open(os.path.join(ROOT, "site", "image-sizes.json"), "w") as f:
     json.dump(dict(sorted(sizes.items())), f, indent=1)
 print(f"{len(sizes)} images sized, {saved // 1024} KB saved")

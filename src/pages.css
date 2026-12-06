@@ -949,3 +949,15 @@ html.inner:has(.page-legacy main > .prose) .page-legacy .prose {
     padding-left: 0;
   }
 }
+
+/* Accessibility checks (contrast, links, targets). A link inside running text is underlined so it does
+   not rely on colour alone; component links (they carry a class) keep their own look. */
+html.inner .page-legacy :is(p, li, dd, td) a:not([class]),
+html.inner .page-legacy :is(.faq-intro, .form-note, .page-meta) a {
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+html.inner .page-legacy .side-card[style*="background"] :is(p, li, dd) {
+  color: #fff !important;
+}

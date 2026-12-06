@@ -6,14 +6,20 @@ import NeonSign from "./NeonSign";
 // on the home page the sign flies up from the hero to take the logo's place (Hero.jsx drives that),
 // on every other page it is simply there. `current` is the file name of the page being shown.
 const Header = ({ current = "", easyRead = LINKS.easyRead }) => {
-  // The Guides list opens without any script. This only tidies up: Escape or a click elsewhere closes it.
+  // The Guides list and the phone menu open without any script. This only tidies up: Escape or a click
+  // elsewhere closes them, and Escape hands the keyboard back to the button that opened them.
   const guides = useRef(null);
+  const menu = useRef(null);
   useEffect(() => {
     const close = (e) => {
-      const el = guides.current;
-      if (!el?.open) return;
-      if (e.type === "keydown" ? e.key === "Escape" : !el.contains(e.target))
+      for (const el of [guides.current, menu.current]) {
+        if (!el?.open) continue;
+        if (e.type === "keydown" ? e.key !== "Escape" : el.contains(e.target))
+          continue;
+        const inside = el.contains(document.activeElement);
         el.open = false;
+        if (e.type === "keydown" && inside) el.querySelector("summary").focus();
+      }
     };
     document.addEventListener("click", close);
     document.addEventListener("keydown", close);
@@ -32,9 +38,9 @@ const Header = ({ current = "", easyRead = LINKS.easyRead }) => {
   const inGuides = GUIDES.some(([, href]) => href === current);
   return (
     <>
-      <p className="easy-read">
+      <aside className="easy-read" aria-label="Easy Read version">
         This page is also available in <a href={easyRead}>Easy Read</a>
-      </p>
+      </aside>
       <header
         className={HERO_SIGN ? "site-header bar bar-night" : "site-header bar"}
       >
@@ -46,7 +52,7 @@ const Header = ({ current = "", easyRead = LINKS.easyRead }) => {
           <img src="/img/rc/RC_logo.png" alt="" width="400" height="200" />
           {HERO_SIGN && (
             <span className="brand-sign">
-              <NeonSign decorative />
+              <NeonSign decorative small />
             </span>
           )}
         </a>
@@ -76,7 +82,7 @@ const Header = ({ current = "", easyRead = LINKS.easyRead }) => {
           Get support
         </a>
         {/* Small screens: the same menu behind one button. <details> works without any script. */}
-        <details className="bar-menu">
+        <details className="bar-menu" ref={menu}>
           <summary>
             <span className="bar-menu-icon" aria-hidden="true" />
             Menu

@@ -166,7 +166,12 @@
   }
   function closeAll() {
     if (banner) banner.hidden = true;
-    if (modal) { modal.hidden = true; if (lastFocus) { lastFocus.focus(); lastFocus = null; } }
+    if (modal) {
+      modal.hidden = true;
+      /* Back to where the keyboard was, unless that was the banner, which has now gone. */
+      if (lastFocus && lastFocus.getClientRects().length) lastFocus.focus();
+      lastFocus = null;
+    }
   }
   function openModal() {
     var saved = readConsent();
@@ -199,6 +204,16 @@
   if (openSettingsInline) openSettingsInline.addEventListener('click', openModal);
   if (modal) {
     modal.addEventListener('click', function (e) { if (e.target === modal) closeAll(); });
-    window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeAll(); });
+    window.addEventListener('keydown', function (e) {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') { closeAll(); return; }
+      if (e.key !== 'Tab') return;
+      /* Keep the keyboard inside the settings box while it is open. */
+      var stops = modal.querySelectorAll('a[href], button, input, select, textarea');
+      var first = stops[0], last = stops[stops.length - 1];
+      if (!modal.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
   }
 })();
