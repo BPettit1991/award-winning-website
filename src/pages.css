@@ -816,3 +816,19 @@ html.inner .page-legacy :is(.svc-tag, .mono[style*="letter-spacing"]) {
   font-family: var(--mono);
   font-weight: 500;
 }
+
+/* One phrase of each page heading is in rainbow lettering, the same as the home page headings. */
+html.inner .page-legacy .grad-text {
+  background: var(--rainbow-bright);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: 0.08em 0.04em 0.14em;
+  margin: -0.08em -0.04em -0.14em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+html.inner[data-motion="on"] .page-legacy .grad-text {
+  animation: rainbow-pan 9s linear infinite;
+}

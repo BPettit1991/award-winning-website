@@ -3,17 +3,17 @@ import { COMMUNITY } from "../content";
 const Community = () => (
   <section id="community" className="community" aria-labelledby="community-title">
     <div className="community-text">
-      <h2 id="community-title">{COMMUNITY.title}</h2>
+      <h2 id="community-title">{COMMUNITY.title} <span className="rainbow">{COMMUNITY.accent}</span></h2>
       <p>{COMMUNITY.body}</p>
     </div>
     <figure>
       <img
         src="/img/rc/community-stall.jpg"
-        srcSet="/img/rc/community-stall-900.jpg 900w, /img/rc/community-stall.jpg 1800w"
+        srcSet="/img/rc/community-stall-900.jpg 900w, /img/rc/community-stall.jpg 1500w"
         sizes="(max-width: 900px) 100vw, 60vw"
         alt={COMMUNITY.alt}
-        width="1800"
-        height="1200"
+        width="1500"
+        height="1371"
         loading="lazy"
         decoding="async"
       />

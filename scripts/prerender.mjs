@@ -46,6 +46,26 @@ const withConsentBox = (main) => {
   return main.replace(anchor, consentBox + anchor);
 };
 
+// Every page heading carries one phrase in rainbow lettering, as the home page does. Most imported pages
+// already mark theirs with .grad-text; the policy pages do not, so theirs is picked here.
+const RAINBOW_WORDS = {
+  accessibility: "not by afterthought.",
+  "child-safety": "safe, heard and believed.",
+  complaints: "Tell us",
+  "conflict-of-interest": "Nothing else.",
+  "participant-rights": "Always.",
+  privacy: "handled with care.",
+  safeguarding: "No exceptions.",
+};
+const withRainbowWord = (slug, main) => {
+  const h1 = main.match(/<h1[^>]*>[\s\S]*?<\/h1>/);
+  if (!h1) throw new Error(`prerender: ${slug} has no <h1>`);
+  if (h1[0].includes("grad-text")) return main;
+  const words = RAINBOW_WORDS[slug];
+  if (!words || h1[0].split(words).length !== 2) throw new Error(`prerender: no rainbow phrase set for the ${slug} heading`);
+  return main.replace(h1[0], h1[0].replace(words, `<span class="grad-text">${words}</span>`));
+};
+
 // Home page
 const homePath = resolve(dist, "index.html");
 const home = await readFile(homePath, "utf8");
@@ -66,6 +86,7 @@ const files = (await readdir(resolve(root, "site/pages"))).filter((f) => f.endsW
 for (const file of files) {
   const page = JSON.parse(await readFile(resolve(root, "site/pages", file), "utf8"));
   if (page.slug === "get-support") page.main = withConsentBox(page.main);
+  page.main = withRainbowWord(page.slug, page.main);
   const url = `${SITE}/${page.slug}.html`;
   const head = [
     legacyCss,
