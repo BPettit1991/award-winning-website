@@ -1,4 +1,5 @@
 import { MotionProvider } from "./lib/motion";
+import Backdrop from "./components/Backdrop";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Manifesto from "./components/Manifesto";
@@ -15,13 +16,7 @@ import Hud from "./components/Hud";
 
 const App = () => (
   <MotionProvider>
-    <div className="aurora" aria-hidden="true">
-      <i />
-      <i />
-      <i />
-      <i />
-      <i />
-    </div>
+    <Backdrop />
     <a className="skip" href="#main">
       Skip to main content
     </a>

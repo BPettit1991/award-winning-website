@@ -353,71 +353,38 @@ html[data-motion="on"] .rainbow {
   }
 }
 
-/* aurora: soft colour drifting behind the light sections */
-.aurora {
+/* backdrop: big rainbow arcs in clean lines, drifting behind the page (Backdrop.jsx sets --sy as you scroll) */
+.backdrop {
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
 }
-.aurora i {
+.backdrop-arc {
   position: absolute;
-  width: 46vmax;
-  height: 46vmax;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--c) 0%, transparent 68%);
-  /* kept low so body text and the deep rainbow hold contrast wherever a blob drifts */
-  opacity: 0.42;
+  /* kept light so text holds its contrast wherever a line passes behind it */
+  opacity: 0.4;
+  rotate: var(--r);
+}
+.backdrop-arc svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+html[data-motion="on"] .backdrop-arc {
+  transform: translate3d(0, calc(var(--sy, 0) * var(--k) * 1vh), 0);
   will-change: transform;
 }
-.aurora i:nth-child(1) {
-  --c: var(--pink);
-  left: -12vmax;
-  top: -14vmax;
-  --dx: 26vmax;
-  --dy: 18vmax;
-  --t: 34s;
+html[data-motion="on"] .backdrop-arc svg {
+  animation: arc-drift var(--f) ease-in-out infinite alternate;
 }
-.aurora i:nth-child(2) {
-  --c: var(--sun);
-  right: -10vmax;
-  top: 4vmax;
-  --dx: -22vmax;
-  --dy: 24vmax;
-  --t: 41s;
-}
-.aurora i:nth-child(3) {
-  --c: var(--sky);
-  left: 18vmax;
-  bottom: -20vmax;
-  --dx: 24vmax;
-  --dy: -20vmax;
-  --t: 38s;
-}
-.aurora i:nth-child(4) {
-  --c: var(--leaf);
-  right: 6vmax;
-  bottom: -16vmax;
-  --dx: -28vmax;
-  --dy: -14vmax;
-  --t: 47s;
-}
-.aurora i:nth-child(5) {
-  --c: var(--mauve);
-  left: 34vmax;
-  top: 18vmax;
-  --dx: -16vmax;
-  --dy: 16vmax;
-  --t: 52s;
-  opacity: 0.34;
-}
-html[data-motion="on"] .aurora i {
-  animation: aurora-drift var(--t) ease-in-out infinite alternate;
-}
-@keyframes aurora-drift {
+@keyframes arc-drift {
+  from {
+    transform: translate(-3%, 2%) rotate(-5deg);
+  }
   to {
-    transform: translate(var(--dx), var(--dy)) scale(1.25);
+    transform: translate(3%, -2%) rotate(5deg);
   }
 }
 
@@ -497,7 +464,7 @@ html[data-motion="on"] .aurora i {
 .hero-film {
   position: relative;
   overflow-x: clip;
-  background: radial-gradient(120% 90% at 50% 28%, #24122f 0%, var(--night) 62%);
+  background: linear-gradient(#1d1027, var(--night) 70%);
   color: #fff;
 }
 .hero-film .hero-pin {

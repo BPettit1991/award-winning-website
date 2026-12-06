@@ -1,4 +1,5 @@
 import { MotionProvider } from "./lib/motion";
+import Backdrop from "./components/Backdrop";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Dock from "./components/Dock";
@@ -12,6 +13,7 @@ const Page = ({ page }) => (
         Skip to main content
       </a>
       <Header current={`${page.slug}.html`} easyRead={page.easyRead || undefined} />
+      <Backdrop />
       <div className="page-sky">
         <Sky />
       </div>
