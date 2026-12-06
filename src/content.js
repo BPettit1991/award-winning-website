@@ -48,14 +48,14 @@ export const HERO_SIGN = {
   height: 1034,
   label: "Rainbow Connections Disability Services",
   parts: [
-    { id: "band1", at: 3.0, flutter: 6.1, breathe: 9.7, blip: false, tube: [25.6, 6.571, 49.95], glow: [17.556, -10.444, 66.222] },
-    { id: "band2", at: 3.18, flutter: 5.3, breathe: 11.3, blip: false, tube: [27.075, 11.445, 45.375], glow: [18.444, -5.415, 62.222] },
-    { id: "band3", at: 3.36, flutter: 7.3, breathe: 8.9, blip: false, tube: [30.6, 16.58, 38.925], glow: [24.0, -0.774, 53.556] },
-    { id: "band4", at: 3.54, flutter: 3.9, breathe: 10.1, blip: false, tube: [38.525, 21.976, 26.7], glow: [31.556, 4.642, 41.333] },
-    { id: "word1", at: 2.3, flutter: 4.7, breathe: 7.9, blip: true, tube: [14.275, 30.548, 72.025], glow: [4.0, 15.472, 90.889] },
-    { id: "word2", at: 3.9, flutter: 4.3, breathe: 12.7, blip: true, tube: [4.9, 39.252, 88.675], glow: [-4.667, 37.134, 106.444] },
-    { id: "wings", at: 4.5, flutter: 8.3, breathe: 6.7, blip: false, tube: [2.35, 30.113, 95.3], glow: [-7.556, 15.086, 115.111] },
-    { id: "tag", at: 4.9, flutter: 3.1, breathe: 9.1, blip: true, tube: [16.8, 87.163, 74.675], glow: [8.444, 70.013, 90.889] },
+    { id: "band1", at: 3.0, flutter: 6.1, breathe: 9.7, blip: false, tube: [25.425, 6.31, 50.375], glow: [19.333, -7.736, 62.667] },
+    { id: "band2", at: 3.18, flutter: 5.3, breathe: 11.3, blip: false, tube: [26.85, 11.14, 45.775], glow: [20.222, -3.094, 58.667] },
+    { id: "band3", at: 3.36, flutter: 7.3, breathe: 8.9, blip: false, tube: [30.375, 16.319, 39.45], glow: [25.333, 2.321, 50.667] },
+    { id: "band4", at: 3.54, flutter: 3.9, breathe: 10.1, blip: false, tube: [38.275, 21.715, 27.2], glow: [33.333, 7.349, 37.778] },
+    { id: "word1", at: 2.3, flutter: 4.7, breathe: 7.9, blip: true, tube: [14.275, 30.548, 72.025], glow: [5.778, 18.954, 86.889] },
+    { id: "word2", at: 3.9, flutter: 4.3, breathe: 12.7, blip: true, tube: [4.9, 39.252, 88.675], glow: [-2.889, 37.907, 102.667] },
+    { id: "wings", at: 4.5, flutter: 8.3, breathe: 6.7, blip: false, tube: [2.2, 29.852, 95.6], glow: [-6.0, 17.793, 112.0] },
+    { id: "tag", at: 4.9, flutter: 3.1, breathe: 9.1, blip: true, tube: [16.725, 87.032, 74.825], glow: [10.444, 74.267, 86.444] },
   ],
 };
 
