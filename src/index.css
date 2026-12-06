@@ -1613,7 +1613,8 @@ html[data-motion="on"] .wordmark {
 }
 
 /* Buttons are squircles: a rounded square with smoothly curved corners, not a pill.
-   Browsers without corner-shape get an ordinary rounded rectangle of about the same look. */
+   Chrome and Edge draw the curve natively (corner-shape). Safari and iPhones do not have that yet, so
+   there the same curve is cut with clip-path: shape(). Anything older gets a plain rounded rectangle. */
 .btn,
 .bar-menu summary,
 .track-nav button,
@@ -1646,5 +1647,112 @@ html .legacy .cbtn-soft {
   .dock {
     border-radius: 2rem;
     corner-shape: squircle;
+  }
+}
+@supports (not (corner-shape: squircle)) and (clip-path: shape(from 0 0, line to 1px 1px)) {
+  :root {
+    /* --sq: how far each corner's curve reaches along the edge. --sk pulls the curve toward the corner. */
+    --sq: 1.25rem;
+    --sk: calc(var(--sq) * 0.09);
+    --squircle: shape(
+      from var(--sq) 0,
+      hline to calc(100% - var(--sq)),
+      curve to 100% var(--sq) with calc(100% - var(--sk)) 0 / 100% var(--sk),
+      vline to calc(100% - var(--sq)),
+      curve to calc(100% - var(--sq)) 100% with 100% calc(100% - var(--sk)) / calc(100% - var(--sk)) 100%,
+      hline to var(--sq),
+      curve to 0 calc(100% - var(--sq)) with var(--sk) 100% / 0 calc(100% - var(--sk)),
+      vline to var(--sq),
+      curve to var(--sq) 0 with 0 var(--sk) / var(--sk) 0,
+      close
+    );
+    /* the same outline with a second, smaller one cut out of it: a 2px line for outlined buttons */
+    --sb: 2px;
+    --si: calc(var(--sb) + (var(--sq) - var(--sb)) * 0.09);
+    --squircle-ring: shape(
+      evenodd from var(--sq) 0,
+      hline to calc(100% - var(--sq)),
+      curve to 100% var(--sq) with calc(100% - var(--sk)) 0 / 100% var(--sk),
+      vline to calc(100% - var(--sq)),
+      curve to calc(100% - var(--sq)) 100% with 100% calc(100% - var(--sk)) / calc(100% - var(--sk)) 100%,
+      hline to var(--sq),
+      curve to 0 calc(100% - var(--sq)) with var(--sk) 100% / 0 calc(100% - var(--sk)),
+      vline to var(--sq),
+      curve to var(--sq) 0 with 0 var(--sk) / var(--sk) 0,
+      close,
+      move to var(--sq) var(--sb),
+      hline to calc(100% - var(--sq)),
+      curve to calc(100% - var(--sb)) var(--sq) with calc(100% - var(--si)) var(--sb) / calc(100% - var(--sb)) var(--si),
+      vline to calc(100% - var(--sq)),
+      curve to calc(100% - var(--sq)) calc(100% - var(--sb)) with calc(100% - var(--sb)) calc(100% - var(--si)) /
+        calc(100% - var(--si)) calc(100% - var(--sb)),
+      hline to var(--sq),
+      curve to var(--sb) calc(100% - var(--sq)) with var(--si) calc(100% - var(--sb)) / var(--sb) calc(100% - var(--si)),
+      vline to var(--sq),
+      curve to var(--sq) var(--sb) with var(--sb) var(--si) / var(--si) var(--sb),
+      close
+    );
+  }
+  .btn,
+  .bar-menu summary,
+  .track-nav button,
+  .dock a,
+  .dock button,
+  html .legacy .btn,
+  html .legacy .btn-gold,
+  html .legacy .btn-soft,
+  html .legacy .cbtn-solid,
+  html .legacy .cbtn-soft {
+    border-radius: 0;
+    clip-path: var(--squircle);
+  }
+  /* Outlined buttons: a clipped CSS border would lose its corners, so the line is drawn as a ring instead. */
+  .btn:not(.btn-primary, .btn-light),
+  .bar-menu summary,
+  .track-nav button {
+    position: relative;
+    border-color: transparent;
+  }
+  .btn:not(.btn-primary, .btn-light, .legacy *)::after,
+  .bar-menu summary::after,
+  .track-nav button::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background: currentColor;
+    clip-path: var(--squircle-ring);
+    pointer-events: none;
+  }
+  html .legacy .btn-ghost,
+  html .legacy .btn-soft,
+  html .legacy .cbtn-soft {
+    border-color: transparent;
+  }
+  html .legacy .btn-ghost {
+    background: rgb(255 255 255 / 0.14);
+  }
+  /* A clip would also cut off the focus ring, so a focused button shows as a rounded rectangle with its ring. */
+  .btn:focus-visible,
+  .bar-menu summary:focus-visible,
+  .track-nav button:focus-visible,
+  .dock a:focus-visible,
+  .dock button:focus-visible,
+  html .legacy .btn:focus-visible,
+  html .legacy .btn-gold:focus-visible,
+  html .legacy .btn-soft:focus-visible,
+  html .legacy .cbtn-solid:focus-visible,
+  html .legacy .cbtn-soft:focus-visible {
+    clip-path: none;
+    border-radius: 0.9rem;
+  }
+  .btn:not(.btn-primary, .btn-light, .legacy *):focus-visible,
+  .bar-menu summary:focus-visible,
+  .track-nav button:focus-visible {
+    border-color: currentColor;
+  }
+  .btn:focus-visible::after,
+  .bar-menu summary:focus-visible::after,
+  .track-nav button:focus-visible::after {
+    content: none;
   }
 }
