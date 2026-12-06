@@ -1155,7 +1155,29 @@ article.arch {
   margin-bottom: 0.75rem;
 }
 .country {
-  max-width: 54rem;
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+.country-text p + p {
+  margin-top: 1rem;
+}
+.country-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+.country-photo figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+  color: #c9bdd1;
+}
+@media (min-width: 900px) {
+  .country {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 4rem;
+  }
 }
 .flags {
   display: flex;

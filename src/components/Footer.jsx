@@ -42,15 +42,30 @@ const FLAGS = [
 const Footer = () => (
   <footer className="site-footer">
     <section className="country" aria-labelledby="country-title">
-      <h2 id="country-title">Acknowledgement of Country</h2>
-      <p>{ACKNOWLEDGEMENT}</p>
-      <ul className="flags">
-        {FLAGS.map(([file, alt, w]) => (
-          <li key={file}>
-            <img src={`/img/rc/${file}`} alt={alt} width={w} height="337" loading="lazy" decoding="async" />
-          </li>
+      <div className="country-text">
+        <h2 id="country-title">Acknowledgement of Country</h2>
+        {ACKNOWLEDGEMENT.map((para) => (
+          <p key={para}>{para}</p>
         ))}
-      </ul>
+        <ul className="flags">
+          {FLAGS.map(([file, alt, w]) => (
+            <li key={file}>
+              <img src={`/img/rc/${file}`} alt={alt} width={w} height="337" loading="lazy" decoding="async" />
+            </li>
+          ))}
+        </ul>
+      </div>
+      <figure className="country-photo">
+        <img
+          src="/img/rc/smoking-ceremony.jpg"
+          alt="A smoking ceremony at a community festival: eucalyptus leaves smoulder on the ground as a Rainbow Connections team member and community members stand in the smoke"
+          width="1600"
+          height="1067"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Smoking ceremony at a community day we were proud to be part of.</figcaption>
+      </figure>
     </section>
     <div className="footer-cols">
       {COLS.map(([title, links]) => (

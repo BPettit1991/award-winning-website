@@ -230,8 +230,11 @@ export const FAQ = [
   },
 ];
 
-export const ACKNOWLEDGEMENT =
-  "Rainbow Connections acknowledges the Darkinjung, Awabakal and Worimi peoples as the Traditional Custodians of the lands and waters on which we live and work. We pay our respects to Elders past and present, and extend that respect to all Aboriginal and Torres Strait Islander people. Sovereignty was never ceded. This always was, and always will be, Aboriginal land.";
+export const ACKNOWLEDGEMENT = [
+  "Rainbow Connections acknowledges the Darkinjung, Awabakal and Worimi peoples as the Traditional Custodians of the lands and waters on which we live and work. We pay our respects to Elders past and present, and extend that respect to all Aboriginal and Torres Strait Islander people.",
+  "These are living cultures, among the oldest continuing cultures on earth, carried in story, ceremony, kinship and care for Country. The languages of this region, Darkinyung, Awabakal and Gathang, are being spoken, taught and brought back into daily use by their communities today.",
+  "Sovereignty was never ceded. This always was, and always will be, Aboriginal land.",
+];
 
 export const structuredData = () => {
   const org = {
