@@ -41,9 +41,6 @@ const Supports = () => {
               style={{ "--tint": RAINBOW[i] }}
               onClick={() => setActive(i)}
             >
-              <span className="picker-num" aria-hidden="true">
-                0{i + 1}
-              </span>
               {s.name}
             </button>
           ))}

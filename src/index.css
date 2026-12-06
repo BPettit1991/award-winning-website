@@ -1807,3 +1807,138 @@ html .legacy .cbtn-soft {
     content: none;
   }
 }
+
+/* Home page, brought into line with the inner pages: boxes come off, content sits on ruled lines,
+   and a bar of colour draws across each item as it scrolls into view. */
+.picker-panel {
+  min-height: 25rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem) 0 0;
+  border-top: 4px solid var(--tint);
+  border-radius: 0;
+  background: none;
+  color: #fff;
+}
+.picker-panel .codes {
+  color: #cfc4d8;
+}
+.picker-panel h3 {
+  color: var(--tint);
+  font-size: clamp(2.25rem, 4.6vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.picker-panel ul {
+  border-top: 1px solid rgb(255 255 255 / 0.3);
+}
+.picker-panel ul li {
+  border-bottom: 1px solid rgb(255 255 255 / 0.2);
+}
+.picker-panel > a {
+  color: #fff;
+}
+@media (max-width: 899px) {
+  .picker-tabs {
+    gap: 0 1.5rem;
+  }
+  .picker-tabs button,
+  .picker-tabs button:last-child {
+    padding: 0.5rem 0;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    font-family: var(--display);
+    font-weight: 600;
+    color: #cfc4d8;
+    clip-path: none;
+  }
+  .picker-tabs button[aria-selected="true"] {
+    padding-left: 0;
+    background: none;
+    border-color: var(--tint);
+    color: var(--tint);
+  }
+}
+
+article.arch {
+  position: relative;
+  padding: 1.75rem 0 0;
+  border-top: 1px solid rgb(42 18 48 / 0.25);
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+article.arch::before {
+  content: "";
+  position: absolute;
+  inset: -3px 0 auto;
+  height: 6px;
+  border-radius: 3px;
+  background: #ef6f94;
+  transform-origin: left;
+}
+article.arch-sky::before {
+  background: #4a9fdc;
+}
+.arch h3 {
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.arches {
+  align-items: start;
+}
+.desk {
+  border-radius: 6px;
+}
+.voices figure {
+  position: relative;
+}
+.voices figure::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0 auto;
+  height: 6px;
+  border-radius: 3px;
+  background: #ef6f94;
+  transform-origin: left;
+}
+.voices figure:nth-child(2n)::before { background: #f5a623; }
+.voices figure:nth-child(3n)::before { background: #4a9fdc; }
+.faq summary h3 {
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.faq summary:hover h3 {
+  transform: translateX(0.75rem);
+}
+html[data-motion="on"] {
+  @supports (animation-timeline: view()) {
+    article.arch::before,
+    .voices figure::before {
+      animation: home-line linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 40%;
+    }
+    .voices figure,
+    .faq details {
+      animation: home-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+  }
+}
+@keyframes home-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes home-rise {
+  from { opacity: 0.25; transform: translateY(1.25rem); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq summary h3 {
+    transition: none;
+  }
+  .faq summary:hover h3 {
+    transform: none;
+  }
+}
