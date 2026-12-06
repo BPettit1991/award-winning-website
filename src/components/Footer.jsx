@@ -45,7 +45,7 @@ const FLAGS = [
 ];
 
 const Footer = ({ cookies = false }) => (
-  <footer className="site-footer">
+  <footer className="site-footer" data-nosnippet="">
     <section className="country" aria-labelledby="country-title">
       <div className="country-text">
         <h2 id="country-title">Acknowledgement of Country</h2>
@@ -55,7 +55,14 @@ const Footer = ({ cookies = false }) => (
         <ul className="flags">
           {FLAGS.map(([file, alt, w]) => (
             <li key={file}>
-              <img src={`/img/rc/${file}`} alt={alt} width={w} height="600" loading="lazy" decoding="async" />
+              <img
+                src={`/img/rc/${file}`}
+                alt={alt}
+                width={w}
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
             </li>
           ))}
         </ul>
@@ -64,12 +71,14 @@ const Footer = ({ cookies = false }) => (
         <img
           src="/img/rc/smoking-ceremony.jpg"
           alt="A smoking ceremony at a community festival: eucalyptus leaves smoulder on the ground as a Rainbow Connections team member and community members stand in the smoke"
-          width="1600"
-          height="1067"
+          width="1400"
+          height="934"
           loading="lazy"
           decoding="async"
         />
-        <figcaption>Smoking ceremony at a community day we were proud to be part of.</figcaption>
+        <figcaption>
+          Smoking ceremony at a community day we were proud to be part of.
+        </figcaption>
       </figure>
     </section>
     <div className="footer-cols">
@@ -81,7 +90,8 @@ const Footer = ({ cookies = false }) => (
               <li key={href}>
                 {newTab ? (
                   <a href={href} target="_blank" rel="noopener">
-                    {label} <span className="sr-only">(opens in a new tab)</span>
+                    {label}{" "}
+                    <span className="sr-only">(opens in a new tab)</span>
                   </a>
                 ) : (
                   <a href={href}>{label}</a>
@@ -114,12 +124,17 @@ const Footer = ({ cookies = false }) => (
       Rainbow Connections
     </p>
     <p className="legal">
-      © 2026-2027 {SITE.name}. ABN {SITE.abn}. NDIS Provider No. {SITE.ndisProvider}. {SITE.region}.
+      © 2026-2027 {SITE.name}. ABN {SITE.abn}. NDIS Provider No.{" "}
+      {SITE.ndisProvider}. {SITE.region}.
       {/* js/main.js (from the live site) opens the cookie choices from this button */}
       {cookies && (
         <>
           {" "}
-          <button type="button" id="open-cookie-settings" className="legal-button">
+          <button
+            type="button"
+            id="open-cookie-settings"
+            className="legal-button"
+          >
             Cookie settings
           </button>
         </>

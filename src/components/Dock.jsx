@@ -29,7 +29,11 @@ const Dock = ({ easyRead = LINKS.easyRead }) => {
       </a>
       <button type="button" onClick={toggle} aria-pressed={paused}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          {paused ? <path d="M7 4v16l13-8L7 4Z" /> : <path d="M7 4v16M17 4v16" />}
+          {paused ? (
+            <path d="M7 4v16l13-8L7 4Z" />
+          ) : (
+            <path d="M7 4v16M17 4v16" />
+          )}
         </svg>
         <span>{paused ? "Play motion" : "Pause motion"}</span>
       </button>

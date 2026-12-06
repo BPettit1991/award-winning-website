@@ -7,7 +7,11 @@ const Hud = () => {
   const [colour, setColour] = useState(0);
 
   useEffect(() => {
-    const fmt = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", hour: "numeric", minute: "2-digit" });
+    const fmt = new Intl.DateTimeFormat("en-AU", {
+      timeZone: "Australia/Sydney",
+      hour: "numeric",
+      minute: "2-digit",
+    });
     const tick = () => setTime(fmt.format(new Date()));
     tick();
     const id = setInterval(tick, 30000);

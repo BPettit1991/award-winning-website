@@ -3,16 +3,23 @@ import { LINKS, SITE } from "../content";
 const Contact = () => (
   <section id="contact" className="contact" aria-labelledby="contact-title">
     <div className="contact-main">
-      <h2 id="contact-title">Come as you are. <span className="rainbow">Stay in colour.</span></h2>
+      <h2 id="contact-title">
+        Come as you are. <span className="rainbow">Stay in colour.</span>
+      </h2>
       <p>
-        New to the NDIS, switching providers, or referring someone in? It starts with one friendly conversation. No
-        pressure, no jargon.
+        New to the NDIS, switching providers, or referring someone in? It starts
+        with one friendly conversation. No pressure, no jargon.
       </p>
       <div className="actions">
         <a className="btn btn-light" href={LINKS.getSupport}>
           Get support
         </a>
-        <a className="btn btn-ghost" href={LINKS.intakeForm} target="_blank" rel="noopener">
+        <a
+          className="btn btn-ghost"
+          href={LINKS.intakeForm}
+          target="_blank"
+          rel="noopener"
+        >
           Open the intake form (new tab)
         </a>
       </div>

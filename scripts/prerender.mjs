@@ -6,20 +6,33 @@
 // dist/index.html is the home page. Every other page is one of site/pages/*.json (imported from the
 // live site by scripts/import-site.mjs) stamped into dist/page.html, the shared template.
 import { readFile, writeFile, readdir, rm } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { resolve, dirname } from "node:path";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = resolve(root, process.argv[2] || "dist");
-const { render, renderPage, jsonLd } = await import(pathToFileURL(resolve(root, "dist-ssr/entry-server.js")));
+const { render, renderPage, jsonLd } = await import(
+  pathToFileURL(resolve(root, "dist-ssr/entry-server.js"))
+);
 const SITE = "https://rainbowconnections.com.au";
 
-const attr = (s) => s.replace(/&(?!\w+;|#\d+;)/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const attr = (s) =>
+  s
+    .replace(/&(?!\w+;|#\d+;)/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;");
 const need = (template, markers, name) => {
-  for (const m of markers) if (!template.includes(m)) throw new Error(`prerender: ${m} is missing from ${name}`);
+  for (const m of markers)
+    if (!template.includes(m))
+      throw new Error(`prerender: ${m} is missing from ${name}`);
 };
 const fill = (template, values) =>
-  Object.entries(values).reduce((html, [marker, value]) => html.replaceAll(marker, () => value), template);
+  Object.entries(values).reduce(
+    (html, [marker, value]) => html.replaceAll(marker, () => value),
+    template,
+  );
 
 // The live site's stylesheet (fenced to .legacy), its cookie notice and the script that runs both.
 // The inner <div> stands in for the old <body class="theme-dark interior">.
@@ -28,7 +41,9 @@ const cookies = await readFile(resolve(root, "site/cookies.html"), "utf8");
 const tail = (scripts) =>
   [
     `<div class="legacy cookie-host"><div class="theme-dark interior">\n${cookies}</div></div>`,
-    ...["js/consent.js", "js/main.js", ...scripts].map((src) => `<script src="${src}" defer></script>`),
+    ...["js/consent.js", "js/main.js", ...scripts].map(
+      (src) => `<script src="${src}" defer></script>`,
+    ),
   ].join("\n    ");
 
 // The enquiry form collects personal details, so it carries a consent box that must be ticked before
@@ -40,9 +55,27 @@ const consentBox = `<div class="consent-check">
           </div>
 
           `;
+// Google once built this page's search snippet from the hidden "thanks" message and the spam trap's
+// label. Both stay in the page for the form to use, marked so they are never quoted in results.
+const withoutSnippetLeaks = (main) => {
+  const marks = [
+    '<div class="form-success" id="enquiry-success"',
+    '<div class="hp-field"',
+  ];
+  for (const m of marks)
+    if (main.split(m).length !== 2)
+      throw new Error("prerender: the enquiry form's hidden parts have moved");
+  return marks.reduce(
+    (html, m) => html.replace(m, `${m} data-nosnippet`),
+    main,
+  );
+};
 const withConsentBox = (main) => {
   const anchor = '<p class="form-error" id="enquiry-error"';
-  if (main.split(anchor).length !== 2) throw new Error("prerender: could not place the consent box on the enquiry form");
+  if (main.split(anchor).length !== 2)
+    throw new Error(
+      "prerender: could not place the consent box on the enquiry form",
+    );
   return main.replace(anchor, consentBox + anchor);
 };
 
@@ -62,31 +95,227 @@ const withRainbowWord = (slug, main) => {
   if (!h1) throw new Error(`prerender: ${slug} has no <h1>`);
   if (h1[0].includes("grad-text")) return main;
   const words = RAINBOW_WORDS[slug];
-  if (!words || h1[0].split(words).length !== 2) throw new Error(`prerender: no rainbow phrase set for the ${slug} heading`);
-  return main.replace(h1[0], h1[0].replace(words, `<span class="grad-text">${words}</span>`));
+  if (!words || h1[0].split(words).length !== 2)
+    throw new Error(`prerender: no rainbow phrase set for the ${slug} heading`);
+  return main.replace(
+    h1[0],
+    h1[0].replace(words, `<span class="grad-text">${words}</span>`),
+  );
 };
+
+// Search and sharing. Every image carries its real size (site/image-sizes.json, written by
+// scripts/images.py) so nothing jumps as photos arrive, and every page shares the same 1200x630 card.
+const sizes = JSON.parse(
+  await readFile(resolve(root, "site/image-sizes.json"), "utf8"),
+);
+const sized = (html) =>
+  html.replace(/<img\b[^>]*>/g, (tag) => {
+    if (/\swidth=/.test(tag)) return tag;
+    const size = sizes[tag.match(/\ssrc="\/?([^"]+)"/)?.[1]];
+    return size
+      ? tag.replace(/\s*\/?>$/, ` width="${size[0]}" height="${size[1]}">`)
+      : tag;
+  });
+const OG_IMAGE = [
+  `<meta property="og:image" content="${SITE}/img/rc/og-image.jpg" />`,
+  '<meta property="og:image:width" content="1200" />',
+  '<meta property="og:image:height" content="630" />',
+  '<meta property="og:image:alt" content="The Rainbow Connections team standing together under the Rainbow Connections logo, with two dogs at the front" />',
+];
+
+// Titles and descriptions that ran past what a search result shows.
+const SHORT_NAME = [
+  " | Rainbow Connections Disability Services",
+  " | Rainbow Connections",
+];
+const TITLES = {
+  about: "About Us: LGBTIQA+ Inclusive NDIS Provider | Rainbow Connections",
+  services:
+    "NDIS Support Services Central Coast & Newcastle | Rainbow Connections",
+  "affirming-care":
+    "Gender-Affirming & Neuro-Affirming NDIS Support | Rainbow Connections",
+  team: "Meet the Team: NDIS Support Workers | Rainbow Connections",
+  pricing: "NDIS Pricing and Price Guide | Rainbow Connections",
+  "get-support":
+    "Get NDIS Support, Central Coast & Newcastle | Rainbow Connections",
+  contact: "Contact Us: Central Coast & Newcastle | Rainbow Connections",
+  careers: "NDIS Support Worker Careers | Rainbow Connections",
+  "ndis-telehealth-support":
+    "How NDIS Telehealth Support Works | Rainbow Connections",
+  "ndis-participant-rights-and-safety":
+    "Your Rights and Safety on the NDIS | Rainbow Connections",
+};
+const DESCRIPTIONS = {
+  "ndis-support-categories":
+    "A plain-language guide to NDIS support budgets: Core, Capacity Building, Capital and Recurring. What each one funds, who benefits, and where we fit in.",
+};
+const withSearchText = (page) => {
+  page.title =
+    TITLES[page.slug] ||
+    (page.title.length > 62 ? page.title.replace(...SHORT_NAME) : page.title);
+  page.description = DESCRIPTIONS[page.slug] || page.description;
+  if (page.title.length > 70 || page.description.length > 160)
+    throw new Error(`prerender: ${page.slug} title or description is too long`);
+};
+
+// Each person's gallery came across with one alt repeated on all three photos. These say what is in each.
+const TEAM_ALTS = {
+  "natalie-rainbow":
+    "Natalie in a rainbow striped dress, holding a sparkly rainbow above their head",
+  "natalie-fan":
+    "Natalie smiling in front of balloons, holding a Rainbow Connections fan",
+  "natalie-sitting":
+    "Natalie sitting on the floor in a rainbow dress, with balloons and streamers behind",
+  "ben-flag":
+    "Ben standing barefoot and smiling, holding a rainbow pride flag at one side",
+  "ben-hug":
+    "Ben sitting cross-legged in front of a wall of balloons as confetti falls",
+  "ben-ball":
+    "Ben sitting cross-legged on the floor, holding a rainbow striped ball",
+  "cheyenne-wrap":
+    "Cheyenne wrapped in a rainbow pride flag, wearing a green frog hat",
+  "cheyenne-flag":
+    "Cheyenne holding a rainbow pride flag stretched out behind their shoulders",
+  "cheyenne-plushies":
+    "Cheyenne sitting on the floor with a handheld game, surrounded by three plush toys",
+  "indo-fan": "Indo sitting on the floor, holding up a Rainbow Connections fan",
+  "indo-confetti": "Indo sitting on the floor and looking up as confetti falls",
+  "indo-kneel": "Indo kneeling and smiling as bubbles float past",
+  "juno-bugs": "Juno laughing and holding up a book",
+  "juno-twilight":
+    "Juno holding a red and white felt mushroom out towards the camera",
+  "juno-confetti": "Juno smiling and holding a framed display of beetles",
+  "nic-dog": "Nic crouching beside a black and tan dog, one arm around it",
+  "nic-cape": "Nic holding a dark cape open wide with both arms",
+  "nic-portrait":
+    "Nic standing with a green coat draped over their arms, wearing layered necklaces and rings",
+  "tab-dog": "Tab crouching to pat a black dog",
+  "tab-rainbow":
+    "Tab smiling in a bright patterned shirt, with balloons behind",
+  "tab-fan":
+    "Tab holding an open Rainbow Connections fan in front of a wall of balloons",
+  "wendy-cape":
+    "Wendy holding a transgender pride flag up behind them with both arms",
+  "wendy-shark": "Wendy lifting a large plush shark into the air",
+  "wendy-fan":
+    "Wendy holding an open Rainbow Connections fan in front of balloons",
+};
+const withGalleryAlts = (main) => {
+  const seen = new Set();
+  const out = main.replace(
+    /<img src="images\/team\/([a-z0-9-]+)\.jpg" alt="[^"]+ photo shoot"/g,
+    (tag, file) => {
+      if (!TEAM_ALTS[file])
+        throw new Error(
+          `prerender: no alt text written for team photo ${file}`,
+        );
+      seen.add(file);
+      return `<img src="images/team/${file}.jpg" alt="${attr(TEAM_ALTS[file])}"`;
+    },
+  );
+  if (seen.size !== Object.keys(TEAM_ALTS).length)
+    throw new Error(
+      "prerender: the team gallery no longer matches its alt text list",
+    );
+  return out;
+};
+
+// Team cards: the photo sits beside the person's name, so the import leaves its alt empty. Name it for
+// image search, and drop the inline error handler, which the site's content security policy refuses.
+const withTeamAlts = (main) =>
+  main
+    .replace(/<button class="member-card"[\s\S]*?<\/button>/g, (card) => {
+      const name = card.match(/class="member-name">([^<]+)</)?.[1];
+      const role = card.match(/class="member-role">([^<]+)</)?.[1];
+      if (!name || !role)
+        throw new Error("prerender: a team card has no name or role");
+      return card.replace(
+        /alt="" loading="lazy" onerror="this.remove\(\)"/,
+        `alt="${attr(`${name}, ${role} at Rainbow Connections`)}" loading="lazy"`,
+      );
+    })
+    .replaceAll(' onerror="this.remove()"', "");
+
+// Last change of a source file, for the sitemap. Falls back to today outside a full git checkout.
+const today = new Date().toISOString().slice(0, 10);
+const lastChanged = (path) => {
+  try {
+    return (
+      execFileSync("git", ["log", "-1", "--format=%cs", "--", path], {
+        cwd: root,
+        encoding: "utf8",
+      }).trim() || today
+    );
+  } catch {
+    return today;
+  }
+};
+const PRIORITY = {
+  services: 0.9,
+  "get-support": 0.9,
+  about: 0.8,
+  team: 0.8,
+  "affirming-care": 0.8,
+  pricing: 0.8,
+  contact: 0.7,
+  careers: 0.7,
+};
+const sitemap = [{ loc: `${SITE}/`, lastmod: lastChanged("src"), priority: 1 }];
 
 // Home page
 const homePath = resolve(dist, "index.html");
 const home = await readFile(homePath, "utf8");
-need(home, ["<!--app-->", "<!--jsonld-->", "<!--head-->", "<!--tail-->"], "index.html");
+need(
+  home,
+  ["<!--app-->", "<!--jsonld-->", "<!--head-->", "<!--tail-->"],
+  "index.html",
+);
 const body = render();
-if (!body.includes("<h1")) throw new Error("prerender: rendered home page has no <h1>");
+if (!body.includes("<h1"))
+  throw new Error("prerender: rendered home page has no <h1>");
 const ld = `<script type="application/ld+json">${jsonLd().replace(/</g, "\\u003c")}</script>`;
 await writeFile(
   homePath,
-  fill(home, { "<!--app-->": body, "<!--jsonld-->": ld, "<!--head-->": legacyCss, "<!--tail-->": tail([]) })
+  fill(home, {
+    "<!--app-->": body,
+    "<!--jsonld-->": ld,
+    "<!--head-->": legacyCss,
+    "<!--tail-->": tail([]),
+  }),
 );
 
 // Every other page
 const templatePath = resolve(dist, "page.html");
 const template = await readFile(templatePath, "utf8");
-need(template, ["__TITLE__", "__DESCRIPTION__", "__ROOT__", "<!--app-->", "<!--head-->", "<!--tail-->"], "page.html");
-const files = (await readdir(resolve(root, "site/pages"))).filter((f) => f.endsWith(".json"));
+need(
+  template,
+  [
+    "__TITLE__",
+    "__DESCRIPTION__",
+    "__ROOT__",
+    "<!--app-->",
+    "<!--head-->",
+    "<!--tail-->",
+  ],
+  "page.html",
+);
+const files = (await readdir(resolve(root, "site/pages"))).filter((f) =>
+  f.endsWith(".json"),
+);
 for (const file of files) {
-  const page = JSON.parse(await readFile(resolve(root, "site/pages", file), "utf8"));
-  if (page.slug === "get-support") page.main = withConsentBox(page.main);
-  page.main = withRainbowWord(page.slug, page.main);
+  const page = JSON.parse(
+    await readFile(resolve(root, "site/pages", file), "utf8"),
+  );
+  if (page.slug === "get-support")
+    page.main = withoutSnippetLeaks(withConsentBox(page.main));
+  page.main = sized(withRainbowWord(page.slug, page.main));
+  if (page.slug === "team")
+    page.main = withGalleryAlts(withTeamAlts(page.main));
+  if (page.main.includes("onerror="))
+    throw new Error(
+      `prerender: ${page.slug} still has an inline event handler`,
+    );
+  withSearchText(page);
   const url = `${SITE}/${page.slug}.html`;
   const head = [
     legacyCss,
@@ -98,9 +327,11 @@ for (const file of files) {
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:title" content="${attr(page.title)}" />`,
     `<meta property="og:description" content="${attr(page.description)}" />`,
-    `<meta property="og:image" content="${SITE}/img/rc/team-full.jpg" />`,
+    ...OG_IMAGE,
     '<meta name="twitter:card" content="summary_large_image" />',
-    ...page.jsonLd.map((json) => `<script type="application/ld+json">${json}</script>`),
+    ...page.jsonLd.map(
+      (json) => `<script type="application/ld+json">${json}</script>`,
+    ),
   ].join("\n    ");
   const rootAttrs = `data-slug="${page.slug}" data-body-class="${page.bodyClass}" data-easy-read="${page.easyRead}"`;
   const html = fill(template, {
@@ -111,9 +342,111 @@ for (const file of files) {
     "<!--head-->": head,
     "<!--tail-->": tail(page.scripts),
   });
-  if (!html.includes("<h1")) throw new Error(`prerender: ${page.slug} has no <h1>`);
+  if (!html.includes("<h1"))
+    throw new Error(`prerender: ${page.slug} has no <h1>`);
   await writeFile(resolve(dist, `${page.slug}.html`), html);
+  if (!page.robots?.includes("noindex"))
+    sitemap.push({
+      loc: url,
+      lastmod: lastChanged(`site/pages/${file}`),
+      priority:
+        PRIORITY[page.slug] || (page.slug.startsWith("ndis-") ? 0.6 : 0.4),
+    });
 }
+
+// The Easy Read pages and the price guide are whole files copied from public/. Give them the same
+// share card, image sizes and a WebPage record as the rest.
+const statics = (await readdir(resolve(root, "public"))).filter((f) =>
+  f.endsWith(".html"),
+);
+for (const file of statics) {
+  const path = resolve(dist, file);
+  let html = await readFile(path, "utf8");
+  const url = `${SITE}/${file}`;
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  const description = html.match(
+    /<meta name="description" content="([^"]+)"/,
+  )?.[1];
+  if (
+    !title ||
+    !description ||
+    !html.includes(`<link rel="canonical" href="${url}">`)
+  )
+    throw new Error(
+      `prerender: ${file} is missing a title, description or canonical`,
+    );
+  const extra = [...OG_IMAGE];
+  if (!html.includes('name="robots"'))
+    extra.push(
+      '<meta name="robots" content="index, follow, max-image-preview:large" />',
+    );
+  if (!html.includes("twitter:card"))
+    extra.push('<meta name="twitter:card" content="summary_large_image" />');
+  if (!html.includes("application/ld+json")) {
+    const record = {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      url,
+      name: title.replace(/&amp;/g, "&"),
+      description: description.replace(/&amp;/g, "&"),
+      inLanguage: "en-AU",
+      isPartOf: { "@id": `${SITE}/#website` },
+      publisher: { "@id": `${SITE}/#organization` },
+    };
+    extra.push(
+      `<script type="application/ld+json">${JSON.stringify(record).replace(/</g, "\\u003c")}</script>`,
+    );
+  }
+  html = html.replace(/<meta property="og:image" content="[^"]*">\n/, "");
+  if (html.includes('property="og:image"'))
+    throw new Error(`prerender: ${file} kept its old share image`);
+  html = sized(html)
+    .replace(
+      /<footer class="er-foot"/,
+      '<footer class="er-foot" data-nosnippet',
+    )
+    .replace("</head>", `${extra.join("\n")}\n</head>`);
+  await writeFile(path, html);
+  sitemap.push({
+    loc: url,
+    lastmod: lastChanged(`public/${file}`),
+    priority: 0.5,
+  });
+}
+
+await writeFile(
+  resolve(dist, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap
+    .map(
+      (u) =>
+        `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod><priority>${u.priority.toFixed(1)}</priority></url>`,
+    )
+    .join("\n")}\n</urlset>\n`,
+);
+
+// Server rules for the Apache host: HTTPS, one hostname, security headers and caching. The content
+// security policy only lets inline scripts through by fingerprint, so those are worked out from the
+// pages just written.
+const hashes = new Set();
+for (const file of (await readdir(dist)).filter((f) => f.endsWith(".html"))) {
+  const html = await readFile(resolve(dist, file), "utf8");
+  for (const [, attrs, code] of html.matchAll(
+    /<script([^>]*)>([\s\S]*?)<\/script>/g,
+  ))
+    if (code.trim() && !attrs.includes("application/ld+json"))
+      hashes.add(
+        `'sha256-${createHash("sha256").update(code).digest("base64")}'`,
+      );
+}
+const htaccess = await readFile(resolve(root, "site/htaccess.txt"), "utf8");
+need(htaccess, ["__SCRIPT_HASHES__"], "site/htaccess.txt");
+await writeFile(
+  resolve(dist, ".htaccess"),
+  htaccess.replace("__SCRIPT_HASHES__", [...hashes].join(" ")),
+);
 await rm(templatePath);
 await rm(resolve(root, "dist-ssr"), { recursive: true });
-console.log(`prerendered the home page and ${files.length} other pages into ${dist}`);
+console.log(
+  `prerendered the home page and ${files.length} other pages into ${dist}; sitemap lists ${sitemap.length} pages`,
+);

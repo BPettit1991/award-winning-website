@@ -19,11 +19,20 @@ const Affirming = () => {
         gsap.fromTo(
           arch,
           { y: 60 + i * 70 },
-          { y: 0, ease: "none", scrollTrigger: { trigger: ".arches", start: "top 95%", end: "top 30%", scrub: 0.5 } }
+          {
+            y: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".arches",
+              start: "top 95%",
+              end: "top 30%",
+              scrub: 0.5,
+            },
+          },
         );
       });
     },
-    { scope: root, dependencies: [motionOk], revertOnUpdate: true }
+    { scope: root, dependencies: [motionOk], revertOnUpdate: true },
   );
 
   const [gender, neuro] = AFFIRMING.pillars;
@@ -40,7 +49,12 @@ const Affirming = () => {
   );
 
   return (
-    <section ref={root} id="affirming" className="affirming" aria-labelledby="affirming-title">
+    <section
+      ref={root}
+      id="affirming"
+      className="affirming"
+      aria-labelledby="affirming-title"
+    >
       <h2 id="affirming-title">{AFFIRMING.title}</h2>
       <div className="arches">
         <Pillar p={gender} tone="pink" />

@@ -7,7 +7,14 @@ import { Cloud } from "./Sky";
 // Every piece sits at its own depth. As the page scrolls, near pieces slide further than far ones, stars
 // turn, clouds drift sideways, and anything that leaves the top comes back in from the bottom, so the
 // background stays alive all the way down a long page instead of emptying after the first screens.
-const COLOURS = ["#f06c90", "#f0b454", "#fce460", "#c0d8a8", "#a8ccf0", "#cc78b4"];
+const COLOURS = [
+  "#f06c90",
+  "#f0b454",
+  "#fce460",
+  "#c0d8a8",
+  "#a8ccf0",
+  "#cc78b4",
+];
 
 // x in vw, y in vh, w in vmax. k: vh travelled per screen scrolled. spin: degrees per screen. dx: vw per screen.
 const ARCS = [
@@ -73,10 +80,22 @@ const SPAN = 260;
 const wrap = (v) => ((((v - TOP) % SPAN) + SPAN) % SPAN) + TOP;
 
 const Rainbow = () => (
-  <svg viewBox="0 0 200 104" focusable="false" fill="none" strokeWidth="5" strokeLinecap="round">
+  <svg
+    viewBox="0 0 200 104"
+    focusable="false"
+    fill="none"
+    strokeWidth="5"
+    strokeLinecap="round"
+  >
     {COLOURS.map((c, n) => {
       const r = 96 - n * 11;
-      return <path key={c} stroke={c} d={`M${100 - r} 100a${r} ${r} 0 0 1 ${r * 2} 0`} />;
+      return (
+        <path
+          key={c}
+          stroke={c}
+          d={`M${100 - r} 100a${r} ${r} 0 0 1 ${r * 2} 0`}
+        />
+      );
     })}
   </svg>
 );
@@ -92,14 +111,24 @@ const Heart = () => (
   </svg>
 );
 const Mini = () => (
-  <svg viewBox="0 0 100 56" focusable="false" fill="none" strokeWidth="9" strokeLinecap="round">
+  <svg
+    viewBox="0 0 100 56"
+    focusable="false"
+    fill="none"
+    strokeWidth="9"
+    strokeLinecap="round"
+  >
     <path stroke="#f06c90" d="M6 52a44 44 0 0 1 88 0" />
     <path stroke="#fce460" d="M20 52a30 30 0 0 1 60 0" />
     <path stroke="#a8ccf0" d="M34 52a16 16 0 0 1 32 0" />
   </svg>
 );
 
-const place = (p) => ({ left: `${p.x}vw`, top: `${p.y}vh`, width: `${p.w}vmax` });
+const place = (p) => ({
+  left: `${p.x}vw`,
+  top: `${p.y}vh`,
+  width: `${p.w}vmax`,
+});
 
 const Backdrop = () => {
   const ref = useRef(null);
@@ -158,37 +187,85 @@ const Backdrop = () => {
   return (
     <div className="backdrop" aria-hidden="true" ref={ref}>
       {CLOUDS.map((p) => (
-        <div key={`c${p.x}`} className="backdrop-cloud" data-y={p.y} data-k={p.k} data-dx={p.dx} style={place(p)}>
+        <div
+          key={`c${p.x}`}
+          className="backdrop-cloud"
+          data-y={p.y}
+          data-k={p.k}
+          data-dx={p.dx}
+          style={place(p)}
+        >
           <Cloud />
         </div>
       ))}
       {ARCS.map((p) => (
-        <div key={`a${p.x}`} className="backdrop-arc" data-y={p.y} data-k={p.k} style={{ ...place(p), "--r": `${p.r}deg`, "--f": `${p.f}s` }}>
+        <div
+          key={`a${p.x}`}
+          className="backdrop-arc"
+          data-y={p.y}
+          data-k={p.k}
+          style={{ ...place(p), "--r": `${p.r}deg`, "--f": `${p.f}s` }}
+        >
           <Rainbow />
         </div>
       ))}
       {STARS.map((p) => (
-        <div key={`s${p.x}`} className="backdrop-star" data-y={p.y} data-k={p.k} data-spin={p.spin} style={{ ...place(p), color: COLOURS[p.c] }}>
+        <div
+          key={`s${p.x}`}
+          className="backdrop-star"
+          data-y={p.y}
+          data-k={p.k}
+          data-spin={p.spin}
+          style={{ ...place(p), color: COLOURS[p.c] }}
+        >
           <Star />
         </div>
       ))}
       {BIG_STARS.map((p) => (
-        <div key={`b${p.x}`} className="backdrop-star backdrop-star-big" data-y={p.y} data-k={p.k} data-spin={p.spin} style={{ ...place(p), color: COLOURS[p.c] }}>
+        <div
+          key={`b${p.x}`}
+          className="backdrop-star backdrop-star-big"
+          data-y={p.y}
+          data-k={p.k}
+          data-spin={p.spin}
+          style={{ ...place(p), color: COLOURS[p.c] }}
+        >
           <Star />
         </div>
       ))}
       {MINIS.map((p) => (
-        <div key={`m${p.x}`} className="backdrop-mini" data-y={p.y} data-k={p.k} data-spin={p.spin} style={place(p)}>
+        <div
+          key={`m${p.x}`}
+          className="backdrop-mini"
+          data-y={p.y}
+          data-k={p.k}
+          data-spin={p.spin}
+          style={place(p)}
+        >
           <Mini />
         </div>
       ))}
       {HEARTS.map((p) => (
-        <div key={`h${p.x}`} className="backdrop-heart" data-y={p.y} data-k={p.k} data-tilt={p.tilt} style={{ ...place(p), color: COLOURS[p.c], rotate: `${p.tilt}deg` }}>
+        <div
+          key={`h${p.x}`}
+          className="backdrop-heart"
+          data-y={p.y}
+          data-k={p.k}
+          data-tilt={p.tilt}
+          style={{ ...place(p), color: COLOURS[p.c], rotate: `${p.tilt}deg` }}
+        >
           <Heart />
         </div>
       ))}
       {DOTS.map((p) => (
-        <div key={`d${p.x}`} className="backdrop-dot" data-y={p.y} data-k={p.k} data-streak="1" style={{ ...place(p), background: COLOURS[p.c] }} />
+        <div
+          key={`d${p.x}`}
+          className="backdrop-dot"
+          data-y={p.y}
+          data-k={p.k}
+          data-streak="1"
+          style={{ ...place(p), background: COLOURS[p.c] }}
+        />
       ))}
     </div>
   );

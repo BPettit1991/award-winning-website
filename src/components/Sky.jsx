@@ -24,7 +24,15 @@ const Sky = () => (
       <div
         key={c.l}
         className="sky-cloud"
-        style={{ left: c.l, top: c.t, width: c.w, "--dx": c.dx, "--dy": c.dy, "--o": c.o, "--f": `${c.f}s` }}
+        style={{
+          left: c.l,
+          top: c.t,
+          width: c.w,
+          "--dx": c.dx,
+          "--dy": c.dy,
+          "--o": c.o,
+          "--f": `${c.f}s`,
+        }}
       >
         <Cloud />
       </div>

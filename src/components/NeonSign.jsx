@@ -1,9 +1,15 @@
 import { useEffect, useRef } from "react";
 import { HERO_SIGN } from "../content";
 import { useMotion } from "../lib/motion";
+import SIZES from "../../site/image-sizes.json";
 
 // The logo as a neon sign. Unlit glass sits underneath; each part lights on its own clock (see index.css).
 // The hero shows it large; the header keeps a small copy that takes over once the big one has flown up.
+// Intrinsic size of one sign piece, so the browser knows its shape before the file arrives.
+const size = (file) => {
+  const [width, height] = SIZES[`img/rc/neon/${file}`];
+  return { width, height };
+};
 const at = ([x, y, w]) => ({ left: `${x}%`, top: `${y}%`, width: `${w}%` });
 
 // A loose tube: one piece at a time stutters, working round every piece in a shuffled order, with an
@@ -75,12 +81,14 @@ const NeonSign = ({ decorative = false }) => {
             className="neon-glow"
             src={`${HERO_SIGN.dir}${p.id}-glow.webp`}
             alt=""
+            {...size(`${p.id}-glow.webp`)}
             style={at(p.glow)}
           />
           <img
             className="neon-tube"
             src={`${HERO_SIGN.dir}${p.id}.webp`}
             alt=""
+            {...size(`${p.id}.webp`)}
             style={at(p.tube)}
           />
         </span>

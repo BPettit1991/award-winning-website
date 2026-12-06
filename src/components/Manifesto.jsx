@@ -26,11 +26,16 @@ const Manifesto = () => {
           opacity: 1,
           ease: "none",
           stagger: 0.1,
-          scrollTrigger: { trigger: root.current, start: "top 62%", end: "bottom 94%", scrub: 0.4 },
-        }
+          scrollTrigger: {
+            trigger: root.current,
+            start: "top 62%",
+            end: "bottom 94%",
+            scrub: 0.4,
+          },
+        },
       );
     },
-    { scope: root, dependencies: [motionOk], revertOnUpdate: true }
+    { scope: root, dependencies: [motionOk], revertOnUpdate: true },
   );
 
   return (
@@ -42,7 +47,13 @@ const Manifesto = () => {
         {MANIFESTO.map((sentence, s) => (
           <span key={sentence} className="sentence">
             {sentence.split(" ").map((w, i) => (
-              <span key={i} className="word" style={s === last ? { color: TINTS[i % TINTS.length] } : undefined}>
+              <span
+                key={i}
+                className="word"
+                style={
+                  s === last ? { color: TINTS[i % TINTS.length] } : undefined
+                }
+              >
                 {w}{" "}
               </span>
             ))}

@@ -9,7 +9,14 @@ const Supports = () => {
 
   const onKeyDown = (e) => {
     const last = SUPPORTS.length - 1;
-    const next = { ArrowDown: active + 1, ArrowRight: active + 1, ArrowUp: active - 1, ArrowLeft: active - 1, Home: 0, End: last }[e.key];
+    const next = {
+      ArrowDown: active + 1,
+      ArrowRight: active + 1,
+      ArrowUp: active - 1,
+      ArrowLeft: active - 1,
+      Home: 0,
+      End: last,
+    }[e.key];
     if (next === undefined) return;
     e.preventDefault();
     const to = (next + SUPPORTS.length) % SUPPORTS.length;
@@ -18,16 +25,28 @@ const Supports = () => {
   };
 
   return (
-    <section id="supports" className="supports" aria-labelledby="supports-title">
+    <section
+      id="supports"
+      className="supports"
+      aria-labelledby="supports-title"
+    >
       <div className="supports-head">
-        <h2 id="supports-title">What we can do <span className="rainbow">together.</span></h2>
+        <h2 id="supports-title">
+          What we can do <span className="rainbow">together.</span>
+        </h2>
         <p>
-          Five kinds of support, across eight NDIS registration groups. Whatever your plan includes, we&apos;ll help
-          you make the most of it.
+          Five kinds of support, across eight NDIS registration groups. Whatever
+          your plan includes, we&apos;ll help you make the most of it.
         </p>
       </div>
       <div className="picker">
-        <div className="picker-tabs" role="tablist" aria-label="Our supports" aria-orientation="vertical" onKeyDown={onKeyDown}>
+        <div
+          className="picker-tabs"
+          role="tablist"
+          aria-label="Our supports"
+          aria-orientation="vertical"
+          onKeyDown={onKeyDown}
+        >
           {SUPPORTS.map((s, i) => (
             <button
               key={s.id}
