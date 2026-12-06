@@ -8,16 +8,7 @@ html.inner body {
   background: #170d20;
   color: #ece7f0;
 }
-html.inner .backdrop-arc {
-  opacity: 0.11;
-}
-html.inner .backdrop-star,
-html.inner .backdrop-dot {
-  opacity: 0.2;
-}
-html.inner .backdrop-cloud {
-  opacity: 0.05;
-}
+
 /* the live site washed its page tops with a soft glow; the arcs do that job here */
 html.inner .page-legacy .page-hero {
   background: none;
@@ -40,7 +31,6 @@ html.inner .page-legacy .page-hero {
 /* the old <body> painted its own backdrop; here the page does */
 html.inner .page-legacy {
   position: relative;
-  z-index: 1;
   background: none;
 }
 html.inner .page-legacy::before,
@@ -693,14 +683,18 @@ html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:hover h3 {
    imported pages to follow it. The About "Who we are" band stays dark, like the supports band on home. */
 html.inner .page-legacy :is(.section:not(.plum-band):not(:has(> .cta-panel)), .prose) {
   --rule: rgb(42 18 48 / 0.3);
-  background: var(--paper);
+  /* see-through paper, so the moving background shows behind the words as it does on the home page */
+  --sheet: rgb(255 255 255 / 0.72);
+  position: relative;
+  z-index: 0;
+  background: var(--sheet);
   color: var(--ink);
 
   &.section-mist {
-    background: var(--desk);
+    --sheet: rgb(226 216 234 / 0.7);
   }
   &.prose {
-    box-shadow: 0 0 0 100vmax var(--paper);
+    box-shadow: 0 0 0 100vmax var(--sheet);
     clip-path: inset(0 -100vmax);
   }
   & *:not(:where(.btn, .btn *, .form-card, .form-card *, .member-dialog, .member-dialog *, .side-card[style*="background"], .side-card[style*="background"] *)) {
@@ -838,4 +832,42 @@ html.inner .page-legacy .grad-text {
 }
 html.inner[data-motion="on"] .page-legacy .grad-text {
   animation: rainbow-pan 9s linear infinite;
+}
+
+
+/* The moving background behind the whole page. The page itself is light, like the home page, and the
+   light sections above are see-through paper. The dark rooms (the page top, and the About "Who we are"
+   band) paint their night colour underneath the background pieces, then a veil over them, so the pieces
+   stay faint behind white type. Neither the page wrapper nor a dark room may become a stacking context
+   (no z-index, transform or opacity on them), or these two layers would rise above the background. */
+html.inner body {
+  background: var(--studio);
+}
+html.inner .page-legacy main > :is(.page-hero, .plum-band) {
+  position: relative;
+  background: none;
+  color: #ece7f0;
+}
+html.inner .page-legacy main > :is(.page-hero, .plum-band)::before,
+html.inner .page-legacy main > :is(.page-hero, .plum-band)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+html.inner .page-legacy main > :is(.page-hero, .plum-band)::before {
+  z-index: -2;
+  background: #170d20;
+}
+html.inner .page-legacy main > :is(.page-hero, .plum-band)::after {
+  z-index: -1;
+  background: rgb(23 13 32 / 0.72);
+}
+/* the header sits over the top of the first dark room; carry the night colour up behind it */
+html.inner .page-legacy main > .page-hero:first-child::before {
+  top: -40vh;
+}
+html.inner .page-legacy main > .section:has(> .cta-panel) {
+  position: relative;
+  z-index: 0;
 }
