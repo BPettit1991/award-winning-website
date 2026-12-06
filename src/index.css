@@ -1387,7 +1387,15 @@ article.arch {
 }
 .footer-cols a {
   text-decoration: none;
-  overflow-wrap: anywhere;
+}
+/* the email address stays on one line: its column is as wide as it needs, the others share the rest */
+.footer-cols a[href^="mailto:"] {
+  white-space: nowrap;
+}
+@media (min-width: 900px) {
+  .footer-cols {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) max-content minmax(0, 1fr);
+  }
 }
 .footer-cols a:hover {
   text-decoration: underline;
@@ -1603,6 +1611,9 @@ html[data-motion="on"] .wordmark {
   }
   .footer-cols {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer-cols nav:nth-of-type(3) {
+    grid-column: 1 / -1;
   }
   .badges {
     grid-column: 1 / -1;
