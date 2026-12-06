@@ -88,7 +88,7 @@ const Footer = () => (
       Rainbow Connections
     </p>
     <p className="legal">
-      © 2026 {SITE.name}. ABN {SITE.abn}. NDIS Provider No. {SITE.ndisProvider}. {SITE.region}.
+      © 2026-2027 {SITE.name}. ABN {SITE.abn}. NDIS Provider No. {SITE.ndisProvider}. {SITE.region}.
     </p>
   </footer>
 );

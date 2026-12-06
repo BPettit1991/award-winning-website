@@ -48,13 +48,13 @@ export const HERO_SIGN = {
   height: 1034,
   label: "Rainbow Connections Disability Services",
   parts: [
-    { id: "band1", at: 3.0, flutter: 6.1, breathe: 9.7, blip: false, tube: [25.2, 5.831, 51.275], glow: [20.667, -6.189, 60.0] },
-    { id: "band2", at: 3.18, flutter: 5.3, breathe: 11.3, blip: false, tube: [26.55, 10.705, 46.8], glow: [21.778, -1.547, 55.778] },
-    { id: "band3", at: 3.36, flutter: 7.3, breathe: 8.9, blip: false, tube: [32.125, 15.883, 38.425], glow: [28.0, 3.868, 46.444] },
-    { id: "band4", at: 3.54, flutter: 3.9, breathe: 10.1, blip: false, tube: [38.175, 21.279, 27.925], glow: [34.222, 9.283, 35.556] },
-    { id: "word1", at: 2.3, flutter: 4.7, breathe: 7.9, blip: true, tube: [13.925, 30.374, 72.375], glow: [6.889, 20.888, 83.556] },
+    { id: "band1", at: 3.0, flutter: 6.1, breathe: 9.7, blip: false, tube: [25.2, 5.309, 51.25], glow: [20.667, -6.189, 60.0] },
+    { id: "band2", at: 3.18, flutter: 5.3, breathe: 11.3, blip: false, tube: [26.5, 10.226, 46.825], glow: [21.778, -1.547, 55.778] },
+    { id: "band3", at: 3.36, flutter: 7.3, breathe: 8.9, blip: false, tube: [32.125, 15.753, 38.4], glow: [28.0, 3.868, 46.444] },
+    { id: "band4", at: 3.54, flutter: 3.9, breathe: 10.1, blip: false, tube: [38.175, 21.105, 27.9], glow: [34.222, 9.283, 35.556] },
+    { id: "word1", at: 2.3, flutter: 4.7, breathe: 7.9, blip: true, tube: [13.8, 30.418, 72.5], glow: [6.889, 20.888, 83.556] },
     { id: "word2", at: 3.9, flutter: 4.3, breathe: 12.7, blip: true, tube: [4.55, 39.252, 89.025], glow: [-1.778, 47.191, 100.0] },
-    { id: "wings", at: 4.5, flutter: 8.3, breathe: 6.7, blip: false, tube: [2.55, 30.374, 95.425], glow: [-3.556, 22.048, 107.111] },
+    { id: "wings", at: 4.5, flutter: 8.3, breathe: 6.7, blip: false, tube: [2.55, 30.418, 95.4], glow: [-3.556, 22.048, 107.111] },
     { id: "tag", at: 4.9, flutter: 3.1, breathe: 9.1, blip: true, tube: [16.45, 89.382, 63.775], glow: [12.0, 77.749, 72.0] },
   ],
 };
@@ -139,13 +139,8 @@ export const SUPPORTS = [
     name: "Community nursing care",
     codes: "NDIS 0114",
     blurb:
-      "Clinical support from qualified nurses, planned with you, your GP and your allied health team.",
-    looks: [
-      "Clinical care from registered nurses",
-      "Care coordinated with your health team",
-      "Delivered in your home or community",
-      "Clear plans you and your family understand",
-    ],
+      "Clinical support from registered nurses, planned with your GP and health team. Nursing places are limited right now, so ask us what we can offer.",
+    looks: ["Clinical care from registered nurses", "Care coordinated with your health team"],
   },
 ];
 
@@ -167,7 +162,7 @@ export const AFFIRMING = {
 };
 
 export const TEAM_PHOTOS = [
-  { src: "/img/rc/sm-P2065150.jpg", w: 800, h: 533, alt: "Six team members laughing among rainbow balloons and confetti", x: 4, y: 6, r: -5, size: 34 },
+  { src: "/img/rc/team-full.jpg", w: 2095, h: 848, alt: "Eight members of the Rainbow Connections team posing together, with two dogs sitting at the front", x: 2, y: 10, r: -5, size: 37 },
   { src: "/img/rc/sm-P2076157.jpg", w: 800, h: 1200, alt: "A team member swirling a rainbow silk flag in a full arc", x: 41, y: 0, r: 4, size: 19 },
   { src: "/img/rc/sm-P2065164.jpg", w: 800, h: 1200, alt: "A team member celebrating with both arms up as confetti falls", x: 77, y: 8, r: -3, size: 19 },
   { src: "/img/rc/sm-P2064649.jpg", w: 800, h: 533, alt: "A team member holding up a big plush shark", x: 60, y: 54, r: 6, size: 30 },
@@ -216,7 +211,7 @@ export const FAQ = [
   },
   {
     q: "Do you offer nursing support?",
-    a: "Yes. Our community nursing care is delivered by qualified, registered nurses and coordinated with your GP and allied health team for higher or more complex health needs.",
+    a: "Yes, in limited numbers at the moment. Community nursing care is delivered by registered nurses and coordinated with your GP and allied health team. Get in touch and we will tell you what we can offer right now.",
   },
   {
     q: "How do I get started with Rainbow Connections?",

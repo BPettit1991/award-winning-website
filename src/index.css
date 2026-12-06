@@ -441,14 +441,29 @@ html[data-motion="on"] .aurora i {
 .hero-film .stage {
   position: relative;
   z-index: 40;
+  aspect-ratio: 1800 / 1034;
+}
+/* Only one sign is ever drawn. The header copy stays out of the page until the big one lands,
+   and it is a plain lit sign: no glow drift and no travelling highlight at that size. */
+html:not([data-docked="true"]) .brand-sign .neon,
+html[data-motion="on"][data-docked="true"] .stage > .neon {
+  display: none;
+}
+html[data-motion="on"] .brand-sign .neon,
+html[data-motion="on"] .brand-sign .neon-glow {
+  animation: none;
+}
+html[data-motion="on"] .brand-sign .neon-part {
+  animation: neon-flutter var(--f) infinite;
+}
+html[data-motion="on"] .brand-sign .neon-sheen {
+  display: none;
 }
 html[data-motion="on"] .stage > .neon {
   transform: translate(var(--tx, 0), var(--ty, 0)) scale(var(--s, 1));
   will-change: transform;
 }
-html[data-motion="on"][data-docked="true"] .stage > .neon {
-  visibility: hidden;
-}
+
 /* The sign strikes after the clouds part, one piece at a time, then warms from a pale hum to full colour.
    Once lit it never sits still: each piece flutters and each glow breathes and shifts hue on its own
    clock, and a band of brighter light keeps travelling through the glass.
@@ -838,7 +853,7 @@ html[data-motion="on"] .reveal-pin {
   transform: perspective(1500px) translateY(calc(var(--a, 0) * var(--a, 0) * 26px))
     rotateY(calc(var(--d, 0) * -26deg)) rotateZ(calc(var(--d, 0) * 3.5deg))
     translateZ(calc(var(--a, 0) * -110px));
-  filter: brightness(calc(1 - var(--a, 0) * 0.13));
+  opacity: calc(1 - var(--a, 0) * 0.16);
   will-change: transform;
 }
 .support .codes {
