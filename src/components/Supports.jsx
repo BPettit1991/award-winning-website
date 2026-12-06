@@ -43,6 +43,36 @@ const Supports = () => {
     };
   }, [motionOk]);
 
+  // An ordinary mouse wheel only rolls up and down. While the pointer is over the track,
+  // each roll steps one card along; at either end the wheel goes back to scrolling the page.
+  useEffect(() => {
+    const el = scroller.current;
+    let last = 0;
+    const onWheel = (e) => {
+      if (e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+      const dir = Math.sign(e.deltaY);
+      const max = el.scrollWidth - el.clientWidth;
+      if ((dir < 0 && el.scrollLeft <= 2) || (dir > 0 && el.scrollLeft >= max - 2)) return;
+      e.preventDefault();
+      const now = performance.now();
+      if (now - last < 420) return;
+      last = now;
+      const cards = [...el.querySelectorAll(".support")];
+      const mid = el.scrollLeft + el.clientWidth / 2;
+      const at = cards.reduce(
+        (a, c, i) => (Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) < Math.abs(cards[a].offsetLeft + cards[a].offsetWidth / 2 - mid) ? i : a),
+        0
+      );
+      const card = cards[Math.min(Math.max(at + dir, 0), cards.length - 1)];
+      el.scrollTo({
+        left: card.offsetLeft + card.offsetWidth / 2 - el.clientWidth / 2,
+        behavior: motionOk ? "smooth" : "auto",
+      });
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [motionOk]);
+
   // A mouse has no sideways wheel, so let it drag the track like a touch screen would.
   const drag = (e) => {
     if (e.pointerType !== "mouse" || e.button !== 0) return;
