@@ -184,13 +184,25 @@ a {
   position: absolute;
   top: 50%;
   left: -0.25rem;
-  height: 150%;
+  height: 152%;
   aspect-ratio: 1800 / 1034;
   translate: 0 -50%;
   visibility: hidden;
 }
 html[data-docked="true"] .brand-sign {
   visibility: visible;
+}
+@media (min-width: 900px) {
+  /* a taller bar on wide screens so the sign can be large without leaving it */
+  html:has(.bar-night) {
+    --header-h: 11.25rem;
+  }
+  .bar-night {
+    padding-block: 2rem;
+  }
+  .brand-sign {
+    height: 185%;
+  }
 }
 .bar nav ul {
   display: flex;
@@ -396,7 +408,7 @@ html[data-motion="on"] .aurora i {
 }
 .hero-film .stage {
   order: -1;
-  width: min(100%, calc(46svh * 1800 / 1034), 68rem);
+  width: min(100%, calc(42svh * 1800 / 1034), 68rem);
   min-height: 0;
   margin-block: 0 clamp(0.75rem, 2vh, 1.5rem);
   border-radius: 0;
