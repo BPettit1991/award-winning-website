@@ -33,7 +33,18 @@ const HeroVideo = ({ motionOk }) => {
     else v.pause();
   }, [motionOk]);
   return (
-    <video ref={ref} className="stage-video" muted loop playsInline preload="metadata" poster={HERO_VIDEO.poster} aria-hidden="true">
+    <video
+      ref={ref}
+      className="stage-video"
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      poster={HERO_VIDEO.poster}
+      width={HERO_VIDEO.width}
+      height={HERO_VIDEO.height}
+      aria-hidden="true"
+    >
       {HERO_VIDEO.webm && <source src={HERO_VIDEO.webm} type="video/webm" />}
       <source src={HERO_VIDEO.mp4} type="video/mp4" />
     </video>

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { HERO, LINKS } from "../content";
+import { HERO, HERO_VIDEO, LINKS } from "../content";
 import RainbowStage from "./RainbowStage";
 
 const Hero = () => {
@@ -23,7 +23,7 @@ const Hero = () => {
   }, []);
 
   return (
-    <section ref={section} className="hero" aria-labelledby="hero-title">
+    <section ref={section} className={HERO_VIDEO ? "hero hero-film" : "hero"} aria-labelledby="hero-title">
       <div className="hero-pin">
         <div className="hero-rail">
           <h1 id="hero-title">

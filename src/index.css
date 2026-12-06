@@ -353,11 +353,31 @@ html[data-motion="on"] .aurora i {
 .stage[data-live="true"] .stage-poster {
   opacity: 0;
 }
+/* The logo film sits whole on white. Nothing in it follows the scroll, so the hero does not pin. */
+.hero-film .stage {
+  background: #fff;
+}
+.hero-film .stage-video {
+  inset: 0 clamp(0.5rem, 2vw, 2rem);
+  width: auto;
+  max-width: 100%;
+  margin: auto;
+  height: auto;
+  max-height: 100%;
+  aspect-ratio: 1164 / 616;
+  /* the film's white is a shade off pure white, so its edges are feathered into the stage */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(transparent, #000 9%, #000 91%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(transparent, #000 9%, #000 91%, transparent);
+  mask-composite: intersect;
+}
 @media (min-width: 900px) {
-  html[data-motion="on"] .hero {
+  html[data-motion="on"] .hero:not(.hero-film) {
     height: 175svh;
   }
-  html[data-motion="on"] .hero-pin {
+  html[data-motion="on"] .hero:not(.hero-film) .hero-pin {
     position: sticky;
     top: calc(var(--header-h) / 2);
     height: calc(100svh - var(--header-h));

@@ -38,9 +38,14 @@ export const LINKS = {
   intakeForm: "https://forms.office.com/r/H1qZmqtz2d",
 };
 
-// Set this once the hero film exists (see docs/hero-video-prompt.md).
-// Example: { mp4: "/video/rc-hero.mp4", webm: "/video/rc-hero.webm", poster: "/video/rc-hero.jpg" }
-export const HERO_VIDEO = null;
+// The animated logo film in the hero stage. Set to null to bring back the 3D rainbow.
+export const HERO_VIDEO = {
+  mp4: "/video/rc-hero.mp4",
+  webm: "/video/rc-hero.webm",
+  poster: "/video/rc-hero.jpg",
+  width: 1164,
+  height: 616,
+};
 
 export const RAINBOW = ["#F06C90", "#F0B454", "#FCE460", "#C0D8A8", "#A8CCF0", "#CC78B4"];
 
