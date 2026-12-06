@@ -145,20 +145,15 @@ html.inner [aria-labelledby="values2-h"] .tcard p {
   color: #f1eaf5;
 }
 
-/* About, "How we show up": six numbered commitments in two columns, ruled lines instead of boxes. */
+/* About, "How we show up": six commitments in two columns, each under a short bar of rainbow colour, ruled lines instead of boxes. */
 html.inner [aria-labelledby="how-h"] .card-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 0 clamp(2rem, 6vw, 5rem);
-  counter-reset: commitment;
 }
 html.inner [aria-labelledby="how-h"] .lcard {
-  counter-increment: commitment;
-  display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr);
-  column-gap: 0.75rem;
-  align-content: start;
-  padding: 1.75rem 0;
+  --tint: #ff7a90;
+  padding: 1.75rem 0 2rem;
   border: 0;
   border-top: 1px solid rgb(255 255 255 / 0.24);
   border-radius: 0;
@@ -166,13 +161,19 @@ html.inner [aria-labelledby="how-h"] .lcard {
   box-shadow: none;
   transform: none;
 }
+html.inner [aria-labelledby="how-h"] .lcard:nth-child(2) { --tint: #ffc24d; }
+html.inner [aria-labelledby="how-h"] .lcard:nth-child(3) { --tint: #fce460; }
+html.inner [aria-labelledby="how-h"] .lcard:nth-child(4) { --tint: #9fd39a; }
+html.inner [aria-labelledby="how-h"] .lcard:nth-child(5) { --tint: #7fe7ff; }
+html.inner [aria-labelledby="how-h"] .lcard:nth-child(6) { --tint: #c9a5f5; }
 html.inner [aria-labelledby="how-h"] .lcard::before {
-  content: "0" counter(commitment);
-  grid-row: 1 / span 2;
-  padding-top: 0.5rem;
-  font-family: var(--mono);
-  font-size: 0.875rem;
-  color: #ffc24d;
+  content: "";
+  display: block;
+  width: 2.75rem;
+  height: 5px;
+  margin-bottom: 1rem;
+  border-radius: 3px;
+  background: var(--tint);
 }
 html.inner [aria-labelledby="how-h"] .lcard h3 {
   margin: 0 0 0.5rem;
@@ -182,7 +183,6 @@ html.inner [aria-labelledby="how-h"] .lcard h3 {
   color: #fff;
 }
 html.inner [aria-labelledby="how-h"] .lcard p {
-  grid-column: 2;
   margin: 0;
   max-width: 30rem;
   font-size: 1.125rem;
