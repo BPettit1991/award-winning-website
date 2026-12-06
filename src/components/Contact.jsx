@@ -24,6 +24,14 @@ const Contact = () => (
           <a href={SITE.phoneHref}>{SITE.phone}</a>
         </dd>
       </div>
+      {SITE.mobiles.map((m) => (
+        <div key={m.href}>
+          <dt>{m.name}, mobile</dt>
+          <dd>
+            <a href={m.href}>{m.label}</a>
+          </dd>
+        </div>
+      ))}
       <div>
         <dt>Email</dt>
         <dd>

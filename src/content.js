@@ -8,8 +8,8 @@ export const SITE = {
   phone: "02 4313 1690",
   phoneHref: "tel:+61243131690",
   mobiles: [
-    { label: "0422 590 867", href: "tel:+61422590867" },
-    { label: "0422 590 938", href: "tel:+61422590938" },
+    { name: "Natalie", label: "0422 590 867", href: "tel:+61422590867" },
+    { name: "Ben", label: "0422 590 938", href: "tel:+61422590938" },
   ],
   email: "info@rainbowconnections.com.au",
   hours: "Monday to Friday, 9am to 5pm",

@@ -25,7 +25,7 @@ const COLS = [
     "Get in touch",
     [
       [SITE.phone, SITE.phoneHref],
-      ...SITE.mobiles.map((m) => [m.label, m.href]),
+      ...SITE.mobiles.map((m) => [`${m.name} ${m.label}`, m.href]),
       [SITE.email, `mailto:${SITE.email}`],
       ["Facebook", SITE.facebook],
       ["Instagram", SITE.instagram],
