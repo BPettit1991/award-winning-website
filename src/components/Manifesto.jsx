@@ -7,7 +7,8 @@ import { useMotion } from "../lib/motion";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const TINTS = ["#FFA9C0", "#FFC978", "#FCE460", "#C9E8B0", "#A8CCF0", "#E9B4DC"];
+// Light tones only: the section sits on the brand pink, where pink and mauve words would vanish.
+const TINTS = ["#fce460", "#ffffff", "#d9f0c4", "#cfe4fb", "#ffd591"];
 
 const Manifesto = () => {
   const root = useRef(null);

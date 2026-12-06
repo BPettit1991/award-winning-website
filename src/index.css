@@ -6,7 +6,8 @@
   --paper: #ffffff;
   --ink: #2a1230;
   --muted: #5c4764;
-  --plum: #632565;
+  /* the main brand colour: the logo's pink, deepened so white text on it passes 4.5:1 (4.9:1). It was plum (#632565). */
+  --plum: #d6246e;
   --night: #100b17;
   --pink: #f06c90;
   --peach: #f0b454;
@@ -149,7 +150,7 @@ a {
   padding: 0.5rem var(--gutter);
 }
 .easy-read a {
-  color: var(--sun);
+  color: #fff;
   font-weight: 700;
 }
 .bar {
@@ -331,10 +332,13 @@ html[data-docked="true"] .brand-sign {
   box-decoration-break: clone;
 }
 .supports .rainbow,
-.contact .rainbow,
-.hero-film .rainbow,
-.manifesto .rainbow {
+.hero-film .rainbow {
   background-image: var(--rainbow-bright);
+}
+/* on the brand pink: light tones only, so no word fades into the background */
+.contact .rainbow,
+.manifesto .rainbow {
+  background-image: linear-gradient(90deg, #fce460, #fff, #d9f0c4, #cfe4fb, #ffd591, #fce460);
 }
 html[data-motion="on"] .rainbow {
   animation: rainbow-pan 9s linear infinite;
@@ -855,7 +859,7 @@ html[data-motion="on"] .clouds {
   padding: clamp(6rem, 18vh, 13rem) var(--gutter);
 }
 .manifesto .kicker {
-  color: #f3d9ee;
+  color: #fff;
   margin-bottom: 2rem;
 }
 .manifesto-text {
@@ -1278,7 +1282,7 @@ article.arch {
   border-top: 1px solid rgb(255 255 255 / 0.4);
 }
 .contact-ways dt {
-  color: #f3d9ee;
+  color: #fff;
   font-size: 1rem;
 }
 .contact-ways dd {
@@ -1600,4 +1604,10 @@ html[data-motion="on"] .wordmark {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* the live site's own parts (cookie notice, cards on the inner pages) follow the same brand colour */
+.legacy {
+  --plum: #d6246e;
+  --plum-pressed: #b01b5a;
 }
