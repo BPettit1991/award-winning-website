@@ -109,9 +109,11 @@
     if (log.length > LOG_MAX) log = log.slice(log.length - LOG_MAX);
     write(LOG_KEY, log);
 
-    /* "choice" keeps the values the log has always used for cookie events, so older rows and newer rows
-       line up. The exact switches are in "analytics" and "preferences". */
-    var choice = event === 'cookies' ? (detail.analytics ? 'all' : 'essential') : event;
+    /* The log only accepts "all" or "essential" in "choice" and turns anything else away (tested
+       against the live flow). So "choice" always carries the cookie setting in force: the one just
+       made for a cookie event, the one already saved for any other event. What the record is about
+       is in "event", and the exact switches are in "analytics" and "preferences". */
+    var choice = (event === 'cookies' ? detail.analytics : has('analytics')) ? 'all' : 'essential';
     var queue = read(QUEUE_KEY, []);
     queue.push({
       recordId: entry.recordId,
