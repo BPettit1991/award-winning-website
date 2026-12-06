@@ -307,6 +307,17 @@ const CORRECTIONS = {
       `Office ${tel("+61243131690", "02 4313 1690")}<br>Natalie ${tel("+61422590867", "0422 590 867")}<br>Ben ${tel("+61422590938", "0422 590 938")}`,
     ],
   ],
+  // The site keeps a record of consent (public/js/consent.js), so the policy has to say so.
+  privacy: [
+    [
+      `any time via <button type="button" class="footer-cookie-btn" id="open-cookie-settings-inline" style="text-decoration:underline;font-weight:600;color:var(--link-rose)">Cookie settings</button>.</p>`,
+      `any time via <button type="button" class="footer-cookie-btn" id="open-cookie-settings-inline" style="text-decoration:underline;font-weight:600;color:var(--link-rose)">Cookie settings</button>.</p>
+
+    <h2>Our record of your consent</h2>
+    <p>When you make a cookie choice, or tick the consent box and send an enquiry, we keep a record that you did. It holds a random reference created in your browser, what you agreed to, which version of the wording you saw, the page you were on, and the date and time. It does not hold your name, email, phone number or IP address. An enquiry carries the same reference, so we can match it to the consent you gave. A copy of your own record stays on your device, where you can read it under Cookie settings. We keep these records so we can show what was agreed to, and we handle them under this policy.</p>`,
+    ],
+    ["Last updated: July 2026", "Last updated: December 2026"],
+  ],
   // We are not a Supported Independent Living provider, whatever outside directories say.
   services: [
     [
