@@ -1,6 +1,36 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { HERO, HERO_VIDEO, LINKS } from "../content";
 import RainbowStage from "./RainbowStage";
+
+const CLOUDS = 6;
+
+// Clouds cover the first screen and part to reveal the logo film. They play once, then leave the page.
+const Clouds = () => {
+  const [gone, setGone] = useState(false);
+  const ended = useRef(0);
+  if (gone) return null;
+  return (
+    <div
+      className="clouds"
+      aria-hidden="true"
+      onAnimationEnd={(e) => {
+        if (e.target.tagName.toLowerCase() !== "svg") return;
+        ended.current += 1;
+        if (ended.current >= CLOUDS) setGone(true);
+      }}
+    >
+      {Array.from({ length: CLOUDS }, (_, n) => (
+        <svg key={n} viewBox="0 0 200 110" focusable="false">
+          <circle cx="48" cy="70" r="34" />
+          <circle cx="88" cy="50" r="44" />
+          <circle cx="134" cy="58" r="38" />
+          <circle cx="166" cy="76" r="26" />
+          <rect x="22" y="68" width="166" height="38" rx="19" />
+        </svg>
+      ))}
+    </div>
+  );
+};
 
 const Hero = () => {
   const section = useRef(null);
@@ -53,6 +83,7 @@ const Hero = () => {
         </div>
         <RainbowStage progressRef={progress} />
       </div>
+      {HERO_VIDEO && <Clouds />}
     </section>
   );
 };

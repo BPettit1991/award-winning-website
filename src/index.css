@@ -390,6 +390,93 @@ html[data-motion="on"] .hero-film .stage-video {
   transform: translateY(calc(var(--p, 0) * 9vh)) scale(calc(1 - var(--p, 0) * 0.14));
   will-change: transform;
 }
+/* opening: clouds part to show the film. Only with motion on, so nothing is ever hidden behind them otherwise. */
+.hero-film {
+  position: relative;
+}
+.clouds {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: clip;
+  pointer-events: none;
+}
+html[data-motion="on"] .clouds {
+  display: block;
+}
+.clouds::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(255 255 255 / 0), #fff 9%, #fff 60%, rgb(255 255 255 / 0));
+  animation: cloud-veil 1.3s 0.5s ease-out both;
+}
+.clouds svg {
+  position: absolute;
+  left: var(--l);
+  top: var(--t);
+  width: var(--w);
+  height: auto;
+  fill: #fff;
+  filter: blur(0.5vmax) drop-shadow(0 1.6vmax 2.2vmax rgb(204 120 180 / 0.3));
+  animation: cloud-part 2.6s var(--d, 0.6s) cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+.clouds svg:nth-child(odd) {
+  --x: -115vmax;
+}
+.clouds svg:nth-child(even) {
+  --x: 115vmax;
+}
+.clouds svg:nth-child(1) {
+  --l: -22vw;
+  --t: -8%;
+  --w: 82vmax;
+}
+.clouds svg:nth-child(2) {
+  --l: 38vw;
+  --t: -12%;
+  --w: 88vmax;
+  --d: 0.7s;
+}
+.clouds svg:nth-child(3) {
+  --l: -34vw;
+  --t: 20%;
+  --w: 94vmax;
+  --d: 0.85s;
+}
+.clouds svg:nth-child(4) {
+  --l: 30vw;
+  --t: 24%;
+  --w: 98vmax;
+  --d: 0.75s;
+}
+.clouds svg:nth-child(5) {
+  --l: -18vw;
+  --t: 50%;
+  --w: 84vmax;
+  --d: 0.95s;
+}
+.clouds svg:nth-child(6) {
+  --l: 36vw;
+  --t: 54%;
+  --w: 90vmax;
+  --d: 1.05s;
+}
+@keyframes cloud-part {
+  70% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(var(--x)) scale(1.18);
+    opacity: 0;
+  }
+}
+@keyframes cloud-veil {
+  to {
+    opacity: 0;
+  }
+}
 .stage-halo {
   position: absolute;
   inset: 6% 14% 2%;

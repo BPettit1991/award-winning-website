@@ -8,6 +8,16 @@
       name="description"
       content="Registered NDIS provider on the Central Coast and in Newcastle. Feminist, neuro-affirming and LGBTIQA+ inclusive disability support, run by support workers."
     />
+    <script>
+      // Decide the motion setting before first paint so the opening plays from the first frame, not after a flash.
+      (function () {
+        var on = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+        try {
+          if (localStorage.getItem("rc-motion-paused") === "1") on = false;
+        } catch (e) {}
+        document.documentElement.dataset.motion = on ? "on" : "off";
+      })();
+    </script>
     <link rel="canonical" href="https://rainbowconnections.com.au/" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="theme-color" content="#632565" />
