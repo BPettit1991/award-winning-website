@@ -189,6 +189,112 @@ html.inner .page-legacy .jump-nav a:is(:hover, :focus-visible)::after {
   }
 }
 
+/* Team: the profile boxes come off. Each person is a photo with their name in large type underneath.
+   A bar in their colour sits under the photo and stretches across on hover or focus, the photo eases in,
+   and the name takes the colour. */
+html.inner .page-legacy .team-grid {
+  gap: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 2.5vw, 2rem);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+html.inner .page-legacy .member-card {
+  gap: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+  clip-path: none;
+}
+html.inner .page-legacy .member-card:is(:hover, :focus-visible) {
+  transform: none;
+  background: none;
+}
+html.inner .page-legacy .member-card .member-ava {
+  margin-bottom: 1.125rem;
+  border-radius: 4px;
+  box-shadow: none;
+  overflow: visible;
+}
+html.inner .page-legacy .member-card .member-ava img {
+  border-radius: 4px;
+  clip-path: inset(0 round 4px);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), clip-path 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html.inner .page-legacy .member-card .member-ava::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -0.75rem;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--hue);
+  transform: scaleX(0.18);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html.inner .page-legacy .member-card:is(:hover, :focus-visible) .member-ava::after {
+  transform: scaleX(1);
+}
+html.inner .page-legacy .member-card:is(:hover, :focus-visible) .member-ava img {
+  transform: scale(1.04);
+  clip-path: inset(2% round 4px);
+}
+html.inner .page-legacy .member-name {
+  font-size: clamp(1.875rem, 2.8vw, 2.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  transition: color 0.3s ease;
+}
+html.inner .page-legacy .member-card:is(:hover, :focus-visible) .member-name {
+  color: color-mix(in srgb, var(--hue) 75%, #fff);
+}
+html.inner .page-legacy .member-role {
+  margin-top: 0;
+  font-size: 1.0625rem;
+  color: #e6dcec;
+}
+html.inner .page-legacy .member-chips {
+  gap: 0 0.625rem;
+}
+html.inner .page-legacy .chip {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 0.8125rem;
+  color: rgb(255 255 255 / 0.72);
+}
+html.inner .page-legacy .chip + .chip::before {
+  content: "/";
+  margin-right: 0.625rem;
+  color: rgb(255 255 255 / 0.35);
+}
+html.inner .page-legacy .member-cta {
+  padding-top: 0.5rem;
+  font-size: 1rem;
+}
+html.inner .page-legacy .member-dialog-inner {
+  border-radius: 6px;
+}
+html.inner .page-legacy .member-dialog-head h2 {
+  font-size: clamp(2.25rem, 6vw, 3.25rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+html.inner .page-legacy .member-ava-lg,
+html.inner .page-legacy .member-gallery img {
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.inner .page-legacy .member-card .member-ava img,
+  html.inner .page-legacy .member-card .member-ava::after {
+    transition: none;
+  }
+  html.inner .page-legacy .member-card:is(:hover, :focus-visible) .member-ava img {
+    transform: none;
+    clip-path: inset(0 round 4px);
+  }
+}
+
 /* Services: each support is a wide row with its name in very large type. */
 html.inner .page-legacy .svc-article {
   padding: clamp(2rem, 4.5vw, 3.5rem) 0;
