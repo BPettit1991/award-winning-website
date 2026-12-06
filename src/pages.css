@@ -79,7 +79,7 @@ html.inner .page-legacy .svc-article {
   --tint: #ff7a90;
   position: relative;
   border: 0;
-  border-top: 1px solid rgb(255 255 255 / 0.2);
+  border-top: 1px solid var(--rule, rgb(255 255 255 / 0.2));
   border-radius: 0;
   background: none;
   box-shadow: none;
@@ -319,7 +319,7 @@ html.inner .page-legacy .svc-article .svc-blurb {
 html.inner .page-legacy .svc-includes {
   padding: 0 0 0 clamp(1.25rem, 3vw, 2.5rem);
   border: 0;
-  border-left: 1px solid rgb(255 255 255 / 0.2);
+  border-left: 1px solid var(--rule, rgb(255 255 255 / 0.2));
   border-radius: 0;
   background: none;
 }
@@ -346,7 +346,7 @@ html.inner .page-legacy .tcard-sky { --tint: #9ccdf0; }
 html.inner .page-legacy .tcard:has(> .tick) {
   padding: 1.125rem 0 !important;
   border-left: 0;
-  border-top: 1px solid rgb(255 255 255 / 0.2);
+  border-top: 1px solid var(--rule, rgb(255 255 255 / 0.2));
   font-size: 1.1875rem;
 }
 html.inner .page-legacy .tcard:has(> .tick):hover {
@@ -373,11 +373,11 @@ html.inner .page-legacy .notice {
 /* Questions: a ruled list in larger type. */
 html.inner .page-legacy .faq-list {
   gap: 0;
-  border-bottom: 1px solid rgb(255 255 255 / 0.2);
+  border-bottom: 1px solid var(--rule, rgb(255 255 255 / 0.2));
 }
 html.inner .page-legacy .faq-item {
   border: 0;
-  border-top: 1px solid rgb(255 255 255 / 0.2);
+  border-top: 1px solid var(--rule, rgb(255 255 255 / 0.2));
   border-radius: 0;
   background: none;
 }
@@ -432,14 +432,14 @@ html.inner .page-legacy .faq-a {
    screen; pointing at a row opens the lettering out a little. */
 html.inner #root[data-slug="about"] [aria-labelledby="who-h"] ul[role="list"] {
   display: block !important;
-  border-bottom: 1px solid rgb(255 255 255 / 0.28);
+  border-bottom: 1px solid var(--rule, rgb(255 255 255 / 0.28));
 }
 html.inner #root[data-slug="about"] [aria-labelledby="who-h"] .plum-card {
   --ink: #ffcc4e;
   display: block;
   padding: clamp(1.75rem, 4vw, 3rem) 0;
   border: 0;
-  border-top: 1px solid rgb(255 255 255 / 0.28);
+  border-top: 1px solid var(--rule, rgb(255 255 255 / 0.28));
   border-radius: 0;
   background: none;
   box-shadow: none;
@@ -592,7 +592,7 @@ html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .section-inner
    line in its own colour draws across the top; pointing at a row colours the name and nudges it across. */
 html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .card-grid {
   display: block;
-  border-bottom: 1px solid rgb(255 255 255 / 0.2);
+  border-bottom: 1px solid var(--rule, rgb(255 255 255 / 0.2));
 }
 html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard {
   --tint: #ff7a90;
@@ -603,7 +603,7 @@ html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard {
   align-items: center;
   padding: clamp(1.75rem, 3.5vw, 2.75rem) 0;
   border: 0;
-  border-top: 1px solid rgb(255 255 255 / 0.2);
+  border-top: 1px solid var(--rule, rgb(255 255 255 / 0.2));
   border-radius: 0;
   background: none;
   box-shadow: none;
@@ -680,3 +680,115 @@ html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:hover h3 {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
+
+/* The home page is the guide for the whole site: a dark hero, then light paper and lilac sections with
+   dark ink type, and a raspberry band for the closing call to action. Everything below re-colours the
+   imported pages to follow it. The About "Who we are" band stays dark, like the supports band on home. */
+html.inner .page-legacy :is(.section:not(.plum-band):not(:has(> .cta-panel)), .prose) {
+  --rule: rgb(42 18 48 / 0.3);
+  background: var(--paper);
+  color: var(--ink);
+
+  &.section-mist {
+    background: var(--desk);
+  }
+  &.prose {
+    box-shadow: 0 0 0 100vmax var(--paper);
+    clip-path: inset(0 -100vmax);
+  }
+  & *:not(:where(.btn, .btn *, .form-card, .form-card *, .member-dialog, .member-dialog *, .side-card[style*="background"], .side-card[style*="background"] *)) {
+    color: inherit !important;
+  }
+  & a:not(.btn):not(.lcard):not(:where(.form-card *, .member-dialog *, .side-card[style*="background"] *)) {
+    color: #b01b5a !important;
+  }
+  & :is(.lcard p, .svc-detail, .faq-a, .member-role, .page-eyebrow, .faq-intro) {
+    color: var(--muted) !important;
+  }
+  & :is(.lcard, .svc-article, .member-card) {
+    --tint: #ef6f94;
+  }
+  & :is(.lcard, .svc-article):nth-child(6n + 2) { --tint: #f08c2e; }
+  & :is(.lcard, .svc-article):nth-child(6n + 3) { --tint: #e2b100; }
+  & :is(.lcard, .svc-article):nth-child(6n + 4) { --tint: #3aa35a; }
+  & :is(.lcard, .svc-article):nth-child(6n + 5) { --tint: #3d96d8; }
+  & :is(.lcard, .svc-article):nth-child(6n) { --tint: #9b6bd6; }
+  & .lcard:hover :is(h2, h3),
+  & .svc-article:hover h2,
+  & .member-card:is(:hover, :focus-visible) .member-name,
+  & .faq-item summary:hover {
+    color: var(--plum) !important;
+  }
+  & [style*="--gold"] {
+    color: #b01b5a !important;
+  }
+  & .svc-tag {
+    background: rgb(42 18 48 / 0.08);
+  }
+  & .tcard:not(.side-card) { --tint: rgb(42 18 48 / 0.45); }
+  & .tcard-rose { --tint: #d6246e !important; }
+  & .tcard-leaf { --tint: #2b8a3e !important; }
+  & .tcard-sky { --tint: #1971c2 !important; }
+  & .side-card:not([style*="background"]) {
+    border-top-color: var(--tint, var(--ink));
+  }
+  & .btn-primary {
+    background: var(--plum);
+    color: #fff;
+  }
+  & .btn-soft {
+    background: none;
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  & .step-n {
+    border: 0;
+    background: var(--ink);
+    color: #fff !important;
+  }
+  & .notice-glass {
+    background: rgb(42 18 48 / 0.05);
+    border-color: var(--ink);
+  }
+  & .notice-rose { border-color: #d6246e; }
+  & .notice-green { border-color: #2b8a3e; }
+  & .notice-blue { border-color: #1971c2; }
+  & .notice-gold { border-color: #b86e00; }
+  & .icon-tile svg {
+    filter: saturate(1.8) brightness(0.6);
+  }
+  & .chip + .chip::before {
+    color: rgb(42 18 48 / 0.4);
+  }
+  & .form-card {
+    background: #1c1327;
+    color: #ece7f0;
+  }
+}
+html.inner .page-legacy .section:has(> .cta-panel) {
+  background: var(--plum);
+  padding-top: clamp(4rem, 9vw, 7rem) !important;
+  padding-bottom: clamp(4rem, 9vw, 7rem);
+}
+html.inner .page-legacy .section:has(> .cta-panel) *:not(.btn):not(.btn *) {
+  color: #fff !important;
+}
+html.inner .page-legacy .cta-panel h2 {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/* About, on light paper: bolder versions of the value and commitment colours so they read on white. */
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard-rose { color: #c2185b !important; }
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard-leaf { color: #2b8a3e !important; }
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard-sky { color: #1971c2 !important; }
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard p { color: var(--ink) !important; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard { --tint: #d6246e; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:nth-child(2) { --tint: #d9480f; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:nth-child(3) { --tint: #b86e00; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:nth-child(4) { --tint: #2b8a3e; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:nth-child(5) { --tint: #1971c2; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:nth-child(6) { --tint: #862e9c; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:hover h3 { color: var(--tint) !important; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard p { color: var(--ink) !important; }
