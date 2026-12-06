@@ -871,3 +871,12 @@ html.inner .page-legacy main > .section:has(> .cta-panel) {
   position: relative;
   z-index: 0;
 }
+
+/* Long reading pages (the policies and guides, which are written as one .prose article): the background
+   is eased right back so nothing competes with paragraphs of small text. */
+html.inner:has(.page-legacy main > .prose) .backdrop {
+  opacity: 0.4;
+}
+html.inner:has(.page-legacy main > .prose) .page-legacy .prose {
+  --sheet: rgb(255 255 255 / 0.8);
+}
