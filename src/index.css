@@ -610,6 +610,51 @@ html[data-motion="on"] .neon-glow {
     transform: translateX(235%);
   }
 }
+/* night clouds behind the hero. They hold still unless the page moves: scrolling slides each one
+   outward and up by its own amount, so the sky seems to open as you leave the first screen. */
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+.hero-film .hero-pin {
+  position: relative;
+  z-index: 1;
+}
+.sky-cloud {
+  position: absolute;
+  opacity: var(--o);
+}
+.sky-cloud svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: #cdb7ee;
+  filter: blur(1.1vmax);
+}
+html[data-motion="on"] .sky-cloud {
+  transform: translate3d(calc(var(--p, 0) * var(--dx) * 1vw), calc(var(--p, 0) * var(--dy) * 1vh), 0);
+  animation: sky-in 2.4s 1.5s ease-out both;
+  will-change: transform;
+}
+html[data-motion="on"] .sky-cloud svg {
+  animation: sky-drift var(--f) ease-in-out infinite alternate;
+}
+@keyframes sky-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sky-drift {
+  from {
+    transform: translateX(-2.5%);
+  }
+  to {
+    transform: translateX(2.5%);
+  }
+}
 /* opening: clouds part to show the sign. Only with motion on, so nothing is ever hidden behind them otherwise. */
 .clouds {
   display: none;
