@@ -1366,9 +1366,17 @@ article.arch {
   gap: 1.25rem;
   justify-content: flex-end;
 }
+.badges {
+  flex-wrap: wrap;
+  min-width: 0;
+}
 .badges img {
-  height: 5rem;
+  /* never wider than their column, so they cannot slide over the contact details beside them */
+  height: auto;
+  max-height: 5rem;
   width: auto;
+  max-width: 100%;
+  object-fit: contain;
   background: #fff;
   border-radius: 8px;
   padding: 0.4rem;
