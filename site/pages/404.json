@@ -1,0 +1,11 @@
+{
+  "slug": "404",
+  "title": "Page not found | Rainbow Connections Disability Services",
+  "description": "That page has wandered off. Head back to Rainbow Connections.",
+  "robots": "noindex",
+  "bodyClass": "theme-dark interior",
+  "easyRead": "",
+  "jsonLd": [],
+  "scripts": [],
+  "main": "\n\n  <section class=\"page-hero\" aria-labelledby=\"ph\">\n    <div class=\"page-hero-inner\">\n      <div class=\"spectrum-bar\" aria-hidden=\"true\"><span></span><span></span><span></span><span></span><span></span></div>\n      <p class=\"page-eyebrow mono\">404</p>\n      <h1 id=\"ph\">This page took <span class=\"grad-text\">a different path.</span></h1>\n      <p class=\"page-lede\">The link may be old, or the page has moved. No stress, everything you need is one click away.</p>\n      <div style=\"display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(26px,4vw,36px)\">\n        <a class=\"btn btn-primary\" href=\"index.html\">Back to the homepage</a>\n        <a class=\"btn btn-ghost\" href=\"get-support.html\">Get support</a>\n      </div>\n    </div>\n  </section>\n"
+}

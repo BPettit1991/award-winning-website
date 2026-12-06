@@ -1,0 +1,4 @@
+/* Easy Read: a picture beside each idea. Lines with no picture of their own sit under the one above. */
+.er-card p.er-line{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:center;max-width:62ch}
+.er-card p.er-more{padding-left:54px;display:block}
+.er-pic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:var(--plum)}

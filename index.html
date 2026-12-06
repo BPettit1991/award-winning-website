@@ -1,13 +1,51 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NDIS Provider Central Coast &amp; Newcastle | Rainbow Connections</title>
+    <meta
+      name="description"
+      content="Registered NDIS provider on the Central Coast and in Newcastle. Feminist, neuro-affirming and LGBTIQA+ inclusive disability support, run by support workers."
+    />
+    <script>
+      // Decide the motion setting before first paint so the opening plays from the first frame, not after a flash.
+      (function () {
+        var on = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+        try {
+          if (localStorage.getItem("rc-motion-paused") === "1") on = false;
+        } catch (e) {}
+        document.documentElement.dataset.motion = on ? "on" : "off";
+      })();
+    </script>
+    <link rel="canonical" href="https://rainbowconnections.com.au/" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="theme-color" content="#d6246e" />
+    <link rel="icon" type="image/png" href="/img/rc/favicon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_AU" />
+    <meta property="og:site_name" content="Rainbow Connections Disability Services" />
+    <meta property="og:url" content="https://rainbowconnections.com.au/" />
+    <meta property="og:title" content="NDIS Provider Central Coast &amp; Newcastle | Rainbow Connections" />
+    <meta
+      property="og:description"
+      content="Registered NDIS provider on the Central Coast and in Newcastle. Feminist, neuro-affirming and LGBTIQA+ inclusive disability support, run by support workers."
+    />
+    <meta property="og:image" content="https://rainbowconnections.com.au/img/rc/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Eight members of the Rainbow Connections team posing together against a white background, with two dogs sitting at the front"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!--jsonld-->
+    <!--head-->
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app--></div>
+    <!--tail-->
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -1,23 +1,43 @@
-import About from "./components/About";
+import { MotionProvider } from "./lib/motion";
+import Backdrop from "./components/Backdrop";
+import Header from "./components/Header";
 import Hero from "./components/Hero";
-import NavBar from "./components/Navbar";
-import Features from "./components/Features";
-import Story from "./components/Story";
+import Manifesto from "./components/Manifesto";
+import ColourReveal from "./components/ColourReveal";
+import Supports from "./components/Supports";
+import Affirming from "./components/Affirming";
+import Community from "./components/Community";
+import TeamDesk from "./components/TeamDesk";
+import Voices from "./components/Voices";
+import Faq from "./components/Faq";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import Dock from "./components/Dock";
+import Hud from "./components/Hud";
 
-function App() {
-  return (
-    <main className="relative min-h-screen w-screen overflow-x-hidden">
-      <NavBar />
+const App = () => (
+  <MotionProvider>
+    <Backdrop />
+    <a className="skip" href="#main">
+      Skip to main content
+    </a>
+    <Header current="index.html" />
+    <main id="main">
       <Hero />
-      <About />
-      <Features />
-      <Story />
+      <Manifesto />
+      <ColourReveal />
+      <Supports />
+      <Affirming />
+      <Community />
+      <TeamDesk />
+      <Voices />
+      <Faq />
       <Contact />
-      <Footer />
     </main>
-  );
-}
+    <Footer cookies />
+    <Hud />
+    <Dock />
+  </MotionProvider>
+);
 
 export default App;
