@@ -3,7 +3,7 @@ import { useMotion } from "../lib/motion";
 import { Cloud } from "./Sky";
 
 // The page's moving background, fixed behind everything: big rainbow arcs drawn as clean lines (the logo's
-// rainbow, not a glow), with the logo's stars, a few soft clouds and confetti dots between them.
+// rainbow, not a glow), with the logo's stars, hearts, little rainbows, soft clouds and confetti dots between them.
 // Every piece sits at its own depth. As the page scrolls, near pieces slide further than far ones, stars
 // turn, clouds drift sideways, and anything that leaves the top comes back in from the bottom, so the
 // background stays alive all the way down a long page instead of emptying after the first screens.
@@ -29,6 +29,26 @@ const STARS = [
   { x: 40, y: 140, w: 2.4, k: -66, spin: 100, c: 4 },
   { x: 12, y: 128, w: 1.9, k: -88, spin: -90, c: 1 },
 ];
+// Bigger showpiece stars, hearts from the stall banner, and little three-band rainbows.
+const BIG_STARS = [
+  { x: 76, y: 30, w: 5.5, k: -38, spin: 60, c: 2 },
+  { x: 10, y: 52, w: 4.6, k: -56, spin: -80, c: 5 },
+  { x: 54, y: 122, w: 6.2, k: -46, spin: 50, c: 0 },
+  { x: 90, y: 150, w: 4.2, k: -62, spin: -100, c: 4 },
+];
+const HEARTS = [
+  { x: 28, y: 30, w: 2.4, k: -84, tilt: 16, c: 0 },
+  { x: 62, y: 58, w: 1.8, k: -100, tilt: -22, c: 5 },
+  { x: 86, y: 86, w: 2.8, k: -72, tilt: 12, c: 1 },
+  { x: 16, y: 108, w: 2, k: -92, tilt: -14, c: 4 },
+  { x: 46, y: 160, w: 2.6, k: -78, tilt: 20, c: 0 },
+];
+const MINIS = [
+  { x: 38, y: 50, w: 7, k: -64, spin: 30 },
+  { x: 80, y: 4, w: 6, k: -90, spin: -45 },
+  { x: 2, y: 150, w: 8, k: -54, spin: 38 },
+  { x: 60, y: 98, w: 5.5, k: -106, spin: -28 },
+];
 const DOTS = [
   { x: 24, y: 44, w: 0.9, k: -120, c: 0 },
   { x: 52, y: 6, w: 0.7, k: -134, c: 4 },
@@ -36,6 +56,10 @@ const DOTS = [
   { x: 88, y: 112, w: 0.8, k: -128, c: 5 },
   { x: 3, y: 96, w: 1, k: -104, c: 3 },
   { x: 78, y: 40, w: 0.6, k: -142, c: 1 },
+  { x: 36, y: 132, w: 1.2, k: -116, c: 5 },
+  { x: 14, y: 12, w: 0.8, k: -138, c: 1 },
+  { x: 94, y: 30, w: 1, k: -124, c: 0 },
+  { x: 58, y: 158, w: 0.7, k: -146, c: 3 },
 ];
 const CLOUDS = [
   { x: -6, y: 34, w: 30, k: -12, dx: 5 },
@@ -62,6 +86,19 @@ const Star = () => (
   </svg>
 );
 
+const Heart = () => (
+  <svg viewBox="0 0 100 92" focusable="false">
+    <path d="M50 90C20 66 2 48 2 28 2 12 14 2 27 2c9 0 18 5 23 14C55 7 64 2 73 2c13 0 25 10 25 26 0 20-18 38-48 62Z" />
+  </svg>
+);
+const Mini = () => (
+  <svg viewBox="0 0 100 56" focusable="false" fill="none" strokeWidth="9" strokeLinecap="round">
+    <path stroke="#f06c90" d="M6 52a44 44 0 0 1 88 0" />
+    <path stroke="#fce460" d="M20 52a30 30 0 0 1 60 0" />
+    <path stroke="#a8ccf0" d="M34 52a16 16 0 0 1 32 0" />
+  </svg>
+);
+
 const place = (p) => ({ left: `${p.x}vw`, top: `${p.y}vh`, width: `${p.w}vmax` });
 
 const Backdrop = () => {
@@ -75,21 +112,35 @@ const Backdrop = () => {
       k: Number(el.dataset.k),
       spin: Number(el.dataset.spin || 0),
       dx: Number(el.dataset.dx || 0),
+      tilt: Number(el.dataset.tilt || 0),
+      streak: el.dataset.streak === "1",
     }));
     if (!motionOk) {
       pieces.forEach((p) => (p.el.style.transform = ""));
       return undefined;
     }
+    // Scroll speed is felt too: while the page is moving, dots stretch into streaks, hearts lean into
+    // the movement and stars spin a little further. It eases back to rest when the scrolling stops.
     let frame = 0;
+    let last = window.scrollY / window.innerHeight;
+    let vel = 0;
     const set = () => {
       frame = 0;
       const sy = window.scrollY / window.innerHeight;
+      vel += (sy - last - vel) * 0.25;
+      last = sy;
+      const v = Math.max(-0.12, Math.min(0.12, vel));
       for (const p of pieces) {
         const y = wrap(p.y + sy * p.k) - p.y;
         // clouds sway sideways instead of running off the edge
         const x = p.dx ? Math.sin(sy * 0.9) * p.dx : 0;
-        p.el.style.transform = `translate3d(${x.toFixed(2)}vw, ${y.toFixed(2)}vh, 0)${p.spin ? ` rotate(${(sy * p.spin).toFixed(1)}deg)` : ""}`;
+        let t = `translate3d(${x.toFixed(2)}vw, ${y.toFixed(2)}vh, 0)`;
+        if (p.spin) t += ` rotate(${(sy * p.spin + v * 260).toFixed(1)}deg)`;
+        if (p.tilt) t += ` rotate(${(p.tilt + v * 340).toFixed(1)}deg)`;
+        if (p.streak) t += ` scaleY(${(1 + Math.abs(v) * 22).toFixed(2)})`;
+        p.el.style.transform = t;
       }
+      if (Math.abs(vel) > 0.0005) frame = requestAnimationFrame(set);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(set);
@@ -121,8 +172,23 @@ const Backdrop = () => {
           <Star />
         </div>
       ))}
+      {BIG_STARS.map((p) => (
+        <div key={`b${p.x}`} className="backdrop-star backdrop-star-big" data-y={p.y} data-k={p.k} data-spin={p.spin} style={{ ...place(p), color: COLOURS[p.c] }}>
+          <Star />
+        </div>
+      ))}
+      {MINIS.map((p) => (
+        <div key={`m${p.x}`} className="backdrop-mini" data-y={p.y} data-k={p.k} data-spin={p.spin} style={place(p)}>
+          <Mini />
+        </div>
+      ))}
+      {HEARTS.map((p) => (
+        <div key={`h${p.x}`} className="backdrop-heart" data-y={p.y} data-k={p.k} data-tilt={p.tilt} style={{ ...place(p), color: COLOURS[p.c], rotate: `${p.tilt}deg` }}>
+          <Heart />
+        </div>
+      ))}
       {DOTS.map((p) => (
-        <div key={`d${p.x}`} className="backdrop-dot" data-y={p.y} data-k={p.k} style={{ ...place(p), background: COLOURS[p.c] }} />
+        <div key={`d${p.x}`} className="backdrop-dot" data-y={p.y} data-k={p.k} data-streak="1" style={{ ...place(p), background: COLOURS[p.c] }} />
       ))}
     </div>
   );

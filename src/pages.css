@@ -684,14 +684,14 @@ html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:hover h3 {
 html.inner .page-legacy :is(.section:not(.plum-band):not(:has(> .cta-panel)), .prose) {
   --rule: rgb(42 18 48 / 0.3);
   /* see-through paper, so the moving background shows behind the words as it does on the home page */
-  --sheet: rgb(255 255 255 / 0.72);
+  --sheet: rgb(255 255 255 / 0.62);
   position: relative;
   z-index: 0;
   background: var(--sheet);
   color: var(--ink);
 
   &.section-mist {
-    --sheet: rgb(226 216 234 / 0.7);
+    --sheet: rgb(226 216 234 / 0.58);
   }
   &.prose {
     box-shadow: 0 0 0 100vmax var(--sheet);
@@ -861,7 +861,7 @@ html.inner .page-legacy main > :is(.page-hero, .plum-band)::before {
 }
 html.inner .page-legacy main > :is(.page-hero, .plum-band)::after {
   z-index: -1;
-  background: rgb(23 13 32 / 0.72);
+  background: rgb(23 13 32 / 0.58);
 }
 /* the header sits over the top of the first dark room; carry the night colour up behind it */
 html.inner .page-legacy main > .page-hero:first-child::before {
