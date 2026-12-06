@@ -1,0 +1,963 @@
+/* Every page other than the home page. The words and their layout come from the live site
+   (public/css/legacy.css, generated); this file sits them inside the new night sky. */
+html.inner {
+  --dock: 1;
+  scroll-padding-top: 7rem;
+}
+html.inner body {
+  background: #170d20;
+  color: #ece7f0;
+}
+
+/* the live site washed its page tops with a soft glow; the arcs do that job here */
+html.inner .page-legacy .page-hero {
+  background: none;
+}
+
+/* a few slow clouds behind the top of the page, the same ones as the home page */
+.page-sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: min(100vh, 56rem);
+  z-index: 0;
+  overflow: clip;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+
+/* the old <body> painted its own backdrop; here the page does */
+html.inner .page-legacy {
+  position: relative;
+  background: none;
+}
+html.inner .page-legacy::before,
+html.inner .page-legacy::after {
+  content: none;
+}
+/* the live site names its fonts differently; point it at the ones this site ships */
+.legacy {
+  --font-display: var(--display);
+  --font-body: var(--body);
+  --font-mono: var(--mono);
+}
+.page-legacy > main {
+  display: block;
+  min-height: 60vh;
+}
+html.inner .page-legacy .page-hero {
+  background: none;
+  padding-top: clamp(3rem, 8vw, 6rem);
+}
+html.inner .page-legacy h1,
+html.inner .page-legacy h2,
+html.inner .page-legacy h3 {
+  font-family: var(--display);
+}
+html.inner .page-legacy :focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+html.inner .site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Shared editorial style for every inner page: boxes come off, content sits on ruled lines, headings
+   get bigger, and a line of rainbow colour draws across each item as it scrolls into view.
+   The About page sections further down build on these with their own larger layouts. */
+html.inner .page-legacy .card-grid {
+  gap: 0 1.125rem;
+}
+html.inner .page-legacy .lcard,
+html.inner .page-legacy .svc-article {
+  --tint: #ff7a90;
+  position: relative;
+  border: 0;
+  border-top: 1px solid var(--rule, rgb(255 255 255 / 0.2));
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+html.inner .page-legacy .lcard {
+  padding: 1.75rem 0 2rem !important;
+  color: inherit;
+  text-decoration: none;
+}
+html.inner .page-legacy :is(.lcard, .svc-article):hover {
+  transform: none;
+}
+html.inner .page-legacy :is(.lcard, .svc-article):nth-child(6n + 2) { --tint: #ffc24d; }
+html.inner .page-legacy :is(.lcard, .svc-article):nth-child(6n + 3) { --tint: #fce460; }
+html.inner .page-legacy :is(.lcard, .svc-article):nth-child(6n + 4) { --tint: #9fd39a; }
+html.inner .page-legacy :is(.lcard, .svc-article):nth-child(6n + 5) { --tint: #7fe7ff; }
+html.inner .page-legacy :is(.lcard, .svc-article):nth-child(6n) { --tint: #c9a5f5; }
+html.inner .page-legacy :is(.lcard, .svc-article)::before {
+  content: "";
+  position: absolute;
+  inset: -2px 0 auto;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--tint);
+  transform-origin: left;
+}
+html.inner .page-legacy .lcard :is(h2, h3) {
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  transition: color 0.3s ease;
+}
+html.inner .page-legacy .lcard:hover :is(h2, h3) {
+  color: var(--tint);
+}
+html.inner .page-legacy .lcard p {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+/* Jump links at the top of the long pages: plain text links instead of pills. The coloured dot becomes a
+   short bar under each label that stretches to full width when the link is pointed at or focused. */
+html.inner .page-legacy .jump-nav {
+  gap: 0.25rem clamp(1.5rem, 3vw, 2.5rem);
+}
+html.inner .page-legacy .jump-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 0 0.875rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  clip-path: none;
+  font-family: var(--display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+html.inner .page-legacy .jump-nav a::before {
+  content: none;
+}
+html.inner .page-legacy .jump-nav a::after {
+  content: "\2193";
+  position: static;
+  inset: auto;
+  width: auto;
+  height: auto;
+  border: 0;
+  background: none;
+  clip-path: none;
+  font-family: var(--body);
+  font-weight: 400;
+  color: rgb(255 255 255 / 0.6);
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.3s ease;
+}
+html.inner .page-legacy .jump-nav .jn-dot {
+  position: absolute;
+  inset: auto 0 0.375rem;
+  width: auto;
+  height: 3px;
+  margin: 0;
+  border-radius: 2px;
+  transform: scaleX(0.22);
+  transform-origin: left;
+  animation: none;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html.inner .page-legacy .jump-nav a:is(:hover, :focus-visible) {
+  background: none;
+  color: #fff;
+}
+html.inner .page-legacy .jump-nav a:is(:hover, :focus-visible) .jn-dot {
+  transform: scaleX(1);
+}
+html.inner .page-legacy .jump-nav a:is(:hover, :focus-visible)::after {
+  transform: translateY(0.25rem);
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.inner .page-legacy .jump-nav .jn-dot,
+  html.inner .page-legacy .jump-nav a::after {
+    transition: none;
+  }
+}
+
+/* Team: the profile boxes come off. Each person is a photo with their name in large type underneath.
+   A bar in their colour sits under the photo and stretches across on hover or focus, the photo eases in,
+   and the name takes the colour. */
+html.inner .page-legacy .team-grid {
+  gap: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 2.5vw, 2rem);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+html.inner .page-legacy .member-card {
+  gap: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+  clip-path: none;
+}
+html.inner .page-legacy .member-card:is(:hover, :focus-visible) {
+  transform: none;
+  background: none;
+}
+html.inner .page-legacy .member-card .member-ava {
+  margin-bottom: 1.125rem;
+  border-radius: 4px;
+  box-shadow: none;
+  overflow: visible;
+}
+html.inner .page-legacy .member-card .member-ava img {
+  border-radius: 4px;
+  clip-path: inset(0 round 4px);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), clip-path 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html.inner .page-legacy .member-card .member-ava::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -0.75rem;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--hue);
+  transform: scaleX(0.18);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html.inner .page-legacy .member-card:is(:hover, :focus-visible) .member-ava::after {
+  transform: scaleX(1);
+}
+html.inner .page-legacy .member-card:is(:hover, :focus-visible) .member-ava img {
+  transform: scale(1.04);
+  clip-path: inset(2% round 4px);
+}
+html.inner .page-legacy .member-name {
+  font-size: clamp(1.875rem, 2.8vw, 2.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  transition: color 0.3s ease;
+}
+html.inner .page-legacy .member-card:is(:hover, :focus-visible) .member-name {
+  color: color-mix(in srgb, var(--hue) 75%, #fff);
+}
+html.inner .page-legacy .member-role {
+  margin-top: 0;
+  font-size: 1.0625rem;
+  color: #e6dcec;
+}
+html.inner .page-legacy .member-chips {
+  gap: 0 0.625rem;
+}
+html.inner .page-legacy .chip {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 0.8125rem;
+  color: rgb(255 255 255 / 0.72);
+}
+html.inner .page-legacy .chip + .chip::before {
+  content: "/";
+  margin-right: 0.625rem;
+  color: rgb(255 255 255 / 0.35);
+}
+html.inner .page-legacy .member-cta {
+  padding-top: 0.5rem;
+  font-size: 1rem;
+}
+html.inner .page-legacy .member-dialog-inner {
+  border-radius: 6px;
+}
+html.inner .page-legacy .member-dialog-head h2 {
+  font-size: clamp(2.25rem, 6vw, 3.25rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+html.inner .page-legacy .member-ava-lg,
+html.inner .page-legacy .member-gallery img {
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.inner .page-legacy .member-card .member-ava img,
+  html.inner .page-legacy .member-card .member-ava::after {
+    transition: none;
+  }
+  html.inner .page-legacy .member-card:is(:hover, :focus-visible) .member-ava img {
+    transform: none;
+    clip-path: inset(0 round 4px);
+  }
+}
+
+/* Services: each support is a wide row with its name in very large type. */
+html.inner .page-legacy .svc-article {
+  padding: clamp(2rem, 4.5vw, 3.5rem) 0;
+}
+html.inner .page-legacy .svc-article .svc-bar {
+  display: none;
+}
+html.inner .page-legacy .svc-article h2 {
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  transition: color 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html.inner .page-legacy .svc-article:hover h2 {
+  color: var(--tint);
+  transform: translateX(0.75rem);
+}
+html.inner .page-legacy .svc-article .svc-blurb {
+  font-size: 1.1875rem;
+  line-height: 1.55;
+}
+html.inner .page-legacy .svc-includes {
+  padding: 0 0 0 clamp(1.25rem, 3vw, 2.5rem);
+  border: 0;
+  border-left: 1px solid var(--rule, rgb(255 255 255 / 0.2));
+  border-radius: 0;
+  background: none;
+}
+
+/* Statement cards become quotes on a coloured rule; checklist rows sit on hairlines. */
+html.inner .page-legacy .tcard:not(.side-card) {
+  --tint: rgb(255 255 255 / 0.4);
+  padding: 0.25rem 0 0.25rem 1.25rem !important;
+  border: 0;
+  border-left: 3px solid var(--tint);
+  border-radius: 0 !important;
+  background: none;
+  box-shadow: none;
+  font-size: 1.0625rem;
+  transition: border-left-width 0.3s ease, padding-left 0.3s ease;
+}
+html.inner .page-legacy .tcard:not(.side-card):hover {
+  transform: none;
+  border-left-width: 8px;
+}
+html.inner .page-legacy .tcard-rose { --tint: #f7b6d2; }
+html.inner .page-legacy .tcard-leaf { --tint: #9fd39a; }
+html.inner .page-legacy .tcard-sky { --tint: #9ccdf0; }
+html.inner .page-legacy .tcard:has(> .tick) {
+  padding: 1.125rem 0 !important;
+  border-left: 0;
+  border-top: 1px solid var(--rule, rgb(255 255 255 / 0.2));
+  font-size: 1.1875rem;
+}
+html.inner .page-legacy .tcard:has(> .tick):hover {
+  border-left-width: 0;
+}
+
+/* Side cards and notices lose their rounded boxes: a rule of colour and plain type. */
+html.inner .page-legacy .side-card:not([style*="background"]) {
+  padding: 1.5rem 0 0 !important;
+  border: 0;
+  border-top: 3px solid var(--tint, rgb(255 255 255 / 0.4));
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+html.inner .page-legacy .side-card:hover {
+  transform: none;
+}
+html.inner .page-legacy .notice {
+  border-width: 0 0 0 4px;
+  border-radius: 0;
+}
+
+/* Questions: a ruled list in larger type. */
+html.inner .page-legacy .faq-list {
+  gap: 0;
+  border-bottom: 1px solid var(--rule, rgb(255 255 255 / 0.2));
+}
+html.inner .page-legacy .faq-item {
+  border: 0;
+  border-top: 1px solid var(--rule, rgb(255 255 255 / 0.2));
+  border-radius: 0;
+  background: none;
+}
+html.inner .page-legacy .faq-item summary {
+  padding: 1.375rem 0;
+  font-size: clamp(1.125rem, 1.7vw, 1.375rem);
+  letter-spacing: -0.01em;
+  transition: padding-left 0.3s ease, color 0.3s ease;
+}
+html.inner .page-legacy .faq-item summary:hover {
+  padding-left: 0.75rem;
+}
+html.inner .page-legacy .faq-item[open] summary {
+  border-bottom: 0;
+}
+html.inner .page-legacy .faq-a {
+  max-width: 42rem;
+  padding: 0 0 1.5rem;
+  font-size: 1.0625rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html.inner .page-legacy :is(.lcard, .svc-article)::before {
+      animation: commitment-line linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 40%;
+    }
+    html.inner .page-legacy :is(.lcard, .svc-article, .faq-item) {
+      animation: row-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.inner .page-legacy :is(.lcard, .svc-article, .tcard, .faq-item) *,
+  html.inner .page-legacy .tcard {
+    transition: none;
+  }
+  html.inner .page-legacy .svc-article:hover h2 {
+    transform: none;
+  }
+}
+@keyframes row-rise {
+  from { opacity: 0.25; transform: translateY(1.25rem); }
+  to { opacity: 1; transform: none; }
+}
+
+/* About, "Who we are, out loud": three statements set very large, each with its sentence tucked to the
+   right beneath it. The name starts pale and fills with its colour from left to right as it scrolls up the
+   screen; pointing at a row opens the lettering out a little. */
+html.inner #root[data-slug="about"] [aria-labelledby="who-h"] ul[role="list"] {
+  display: block !important;
+  border-bottom: 1px solid var(--rule, rgb(255 255 255 / 0.28));
+}
+html.inner #root[data-slug="about"] [aria-labelledby="who-h"] .plum-card {
+  --ink: #ffcc4e;
+  display: block;
+  padding: clamp(1.75rem, 4vw, 3rem) 0;
+  border: 0;
+  border-top: 1px solid var(--rule, rgb(255 255 255 / 0.28));
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+html.inner #root[data-slug="about"] [aria-labelledby="who-h"] .plum-card:nth-child(2) { --ink: #f5b6cd; }
+html.inner #root[data-slug="about"] [aria-labelledby="who-h"] .plum-card:nth-child(3) { --ink: #acd6f2; }
+html.inner #root[data-slug="about"] [aria-labelledby="who-h"] .plum-card h3 {
+  display: inline;
+  margin: 0;
+  font-size: clamp(2.25rem, 7.2vw, 5.25rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+  color: transparent !important;
+  background: linear-gradient(90deg, var(--ink) 50%, rgb(255 255 255 / 0.32) 50%) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: letter-spacing 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html.inner #root[data-slug="about"] [aria-labelledby="who-h"] .plum-card p {
+  margin: 1.25rem 0 0 auto;
+  max-width: 30rem;
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  color: #f1eaf5;
+}
+html.inner #root[data-slug="about"] [aria-labelledby="who-h"] .plum-card:hover h3 {
+  letter-spacing: -0.01em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html.inner #root[data-slug="about"] [aria-labelledby="who-h"] .plum-card h3 {
+      animation: who-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 50%;
+    }
+    html.inner #root[data-slug="about"] [aria-labelledby="who-h"] .plum-card p {
+      animation: who-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 35%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.inner #root[data-slug="about"] [aria-labelledby="who-h"] .plum-card h3 {
+    transition: none;
+  }
+}
+@keyframes who-fill {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+@keyframes who-rise {
+  from { opacity: 0.25; transform: translateY(1rem); }
+  to { opacity: 1; transform: none; }
+}
+
+/* About, "Our three values": open columns with the value in large type. Pointing at or tapping one
+   brings it forward: it lifts, a line draws under the word, and the other two fade back. */
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .section-inner > div {
+  gap: clamp(1.75rem, 4vw, 3rem) !important;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard {
+  padding: 0.5rem 0 0 !important;
+  border: 0;
+  border-radius: 0 !important;
+  background: none;
+  box-shadow: none;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.35s ease;
+}
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard-rose { color: #f7b6d2; }
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard-leaf { color: #9fd39a; }
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard-sky { color: #9ccdf0; }
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard h3 {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 1rem !important;
+  padding-bottom: 0.5rem;
+  font-size: clamp(1.875rem, 3.2vw, 2.625rem) !important;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard h3::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 5px;
+  border-radius: 3px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard p {
+  max-width: 24rem;
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  color: #f1eaf5;
+}
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard:hover {
+  transform: translateY(-0.5rem);
+}
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard:hover h3::after {
+  transform: scaleX(1);
+}
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .section-inner > div:has(.tcard:hover) .tcard:not(:hover) {
+  opacity: 0.45;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard,
+  html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard h3::after {
+    transition: none;
+  }
+  html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard:hover {
+    transform: none;
+  }
+}
+
+/* Touch screens have no pointer to hover with, so there each value takes its turn as it scrolls past the
+   middle of the screen. Browsers without scroll timelines show the plain list. */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard {
+      animation: value-turn linear both;
+      animation-timeline: view();
+      animation-range: cover 15% cover 85%;
+    }
+    html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard h3::after {
+      animation: value-line linear both;
+      animation-timeline: view();
+      animation-range: cover 15% cover 85%;
+    }
+  }
+}
+@keyframes value-turn {
+  0%, 100% { opacity: 0.45; }
+  35%, 65% { opacity: 1; }
+}
+@keyframes value-line {
+  0%, 100% { transform: scaleX(0); }
+  35%, 65% { transform: scaleX(1); }
+}
+
+/* About, "How we show up": six commitments as a large editorial list. Each row has the commitment in big
+   type beside its sentence. As a row scrolls into the middle of the screen it comes to full strength and a
+   line in its own colour draws across the top; pointing at a row colours the name and nudges it across. */
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .card-grid {
+  display: block;
+  border-bottom: 1px solid var(--rule, rgb(255 255 255 / 0.2));
+}
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard {
+  --tint: #ff7a90;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 0.75rem clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem) 0;
+  border: 0;
+  border-top: 1px solid var(--rule, rgb(255 255 255 / 0.2));
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  animation: none;
+  opacity: 1;
+}
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:nth-child(2) { --tint: #ffc24d; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:nth-child(3) { --tint: #fce460; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:nth-child(4) { --tint: #9fd39a; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:nth-child(5) { --tint: #7fe7ff; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:nth-child(6) { --tint: #c9a5f5; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard::before {
+  content: "";
+  position: absolute;
+  inset: -2px 0 auto;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--tint);
+  transform-origin: left;
+}
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard h3 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #fff;
+  transition: color 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard p {
+  margin: 0;
+  max-width: 30rem;
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  color: #f1eaf5;
+}
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:hover h3 {
+  color: var(--tint);
+  transform: translateX(0.75rem);
+}
+@media (max-width: 799px) {
+  html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard h3,
+    html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard p {
+      animation: commitment-turn linear both;
+      animation-timeline: view();
+      animation-range: cover 10% cover 90%;
+    }
+    html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard::before {
+      animation: commitment-line linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard h3 {
+    transition: none;
+  }
+  html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:hover h3 {
+    transform: none;
+  }
+}
+@keyframes commitment-turn {
+  0%, 100% { opacity: 0.4; }
+  30%, 70% { opacity: 1; }
+}
+@keyframes commitment-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* The home page is the guide for the whole site: a dark hero, then light paper and lilac sections with
+   dark ink type, and a raspberry band for the closing call to action. Everything below re-colours the
+   imported pages to follow it. The About "Who we are" band stays dark, like the supports band on home. */
+html.inner .page-legacy :is(.section:not(.plum-band):not(:has(> .cta-panel)), .prose) {
+  --rule: rgb(42 18 48 / 0.3);
+  /* see-through paper, so the moving background shows behind the words as it does on the home page */
+  --sheet: rgb(255 255 255 / 0.62);
+  position: relative;
+  z-index: 0;
+  background: var(--sheet);
+  color: var(--ink);
+
+  &.section-mist {
+    --sheet: rgb(226 216 234 / 0.58);
+  }
+  &.prose {
+    box-shadow: 0 0 0 100vmax var(--sheet);
+    clip-path: inset(0 -100vmax);
+  }
+  & *:not(:where(.btn, .btn *, .form-card, .form-card *, .member-dialog, .member-dialog *, .side-card[style*="background"], .side-card[style*="background"] *)) {
+    color: inherit !important;
+  }
+  & a:not(.btn):not(.lcard):not(:where(.form-card *, .member-dialog *, .side-card[style*="background"] *)) {
+    color: #b01b5a !important;
+  }
+  & :is(.lcard p, .svc-detail, .faq-a, .member-role, .page-eyebrow, .faq-intro) {
+    color: var(--muted) !important;
+  }
+  & :is(.lcard, .svc-article, .member-card) {
+    --tint: #ef6f94;
+  }
+  & :is(.lcard, .svc-article):nth-child(6n + 2) { --tint: #f08c2e; }
+  & :is(.lcard, .svc-article):nth-child(6n + 3) { --tint: #e2b100; }
+  & :is(.lcard, .svc-article):nth-child(6n + 4) { --tint: #3aa35a; }
+  & :is(.lcard, .svc-article):nth-child(6n + 5) { --tint: #3d96d8; }
+  & :is(.lcard, .svc-article):nth-child(6n) { --tint: #9b6bd6; }
+  & .lcard:hover :is(h2, h3),
+  & .svc-article:hover h2,
+  & .member-card:is(:hover, :focus-visible) .member-name,
+  & .faq-item summary:hover {
+    color: var(--plum) !important;
+  }
+  & [style*="--gold"] {
+    color: #b01b5a !important;
+  }
+  & .svc-tag {
+    background: rgb(42 18 48 / 0.08);
+  }
+  & .tcard:not(.side-card) { --tint: rgb(42 18 48 / 0.45); }
+  & .tcard-rose { --tint: #d6246e !important; }
+  & .tcard-leaf { --tint: #2b8a3e !important; }
+  & .tcard-sky { --tint: #1971c2 !important; }
+  & .side-card:not([style*="background"]) {
+    border-top-color: var(--tint, var(--ink));
+  }
+  & .btn-primary {
+    background: var(--plum);
+    color: #fff;
+  }
+  & .btn-soft {
+    background: none;
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  & .step-n {
+    border: 0;
+    background: var(--ink);
+    color: #fff !important;
+  }
+  & .notice-glass {
+    background: rgb(42 18 48 / 0.05);
+    border-color: var(--ink);
+  }
+  & .notice-rose { border-color: #d6246e; }
+  & .notice-green { border-color: #2b8a3e; }
+  & .notice-blue { border-color: #1971c2; }
+  & .notice-gold { border-color: #b86e00; }
+  & .icon-tile svg {
+    filter: saturate(1.8) brightness(0.6);
+  }
+  & .chip + .chip::before {
+    color: rgb(42 18 48 / 0.4);
+  }
+  & .form-card {
+    background: #1c1327;
+    color: #ece7f0;
+  }
+}
+html.inner .page-legacy .section:has(> .cta-panel) {
+  background: var(--plum);
+  padding-top: clamp(4rem, 9vw, 7rem) !important;
+  padding-bottom: clamp(4rem, 9vw, 7rem);
+}
+html.inner .page-legacy .section:has(> .cta-panel) *:not(.btn):not(.btn *) {
+  color: #fff !important;
+}
+html.inner .page-legacy .cta-panel h2 {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/* About, on light paper: bolder versions of the value and commitment colours so they read on white. */
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard-rose { color: #c2185b !important; }
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard-leaf { color: #2b8a3e !important; }
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard-sky { color: #1971c2 !important; }
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard p { color: var(--ink) !important; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard { --tint: #d6246e; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:nth-child(2) { --tint: #d9480f; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:nth-child(3) { --tint: #b86e00; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:nth-child(4) { --tint: #2b8a3e; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:nth-child(5) { --tint: #1971c2; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:nth-child(6) { --tint: #862e9c; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:hover h3 { color: var(--tint) !important; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard p { color: var(--ink) !important; }
+
+/* No eyebrows anywhere: the small label lines and the short bars above headings are removed. */
+html.inner .page-legacy :is(.page-eyebrow, .spectrum-bar, .svc-bar) {
+  display: none;
+}
+
+/* Numbers use the same typefaces as the home page: phone numbers and other figures in the text face,
+   prices in the heading face. No monospaced face is used anywhere on the site. */
+html.inner .page-legacy,
+html.inner .cookie-host {
+  --font-mono: var(--body);
+}
+html.inner .page-legacy .mono {
+  letter-spacing: 0;
+  font-weight: 600;
+}
+html.inner .page-legacy [style*="--font-mono"] {
+  font-family: var(--display) !important;
+  letter-spacing: -0.02em;
+}
+html.inner .page-legacy :is(.svc-tag, .mono[style*="letter-spacing"]) {
+  font-family: var(--mono);
+  font-weight: 500;
+}
+
+/* One phrase of each page heading is in rainbow lettering, the same as the home page headings. */
+html.inner .page-legacy .grad-text {
+  background: var(--rainbow-bright);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: 0.08em 0.04em 0.14em;
+  margin: -0.08em -0.04em -0.14em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+html.inner[data-motion="on"] .page-legacy .grad-text {
+  animation: rainbow-pan 9s linear infinite;
+}
+
+
+/* The moving background behind the whole page. The page itself is light, like the home page, and the
+   light sections above are see-through paper. The dark rooms (the page top, and the About "Who we are"
+   band) paint their night colour underneath the background pieces, then a veil over them, so the pieces
+   stay faint behind white type. Neither the page wrapper nor a dark room may become a stacking context
+   (no z-index, transform or opacity on them), or these two layers would rise above the background. */
+html.inner body {
+  background: var(--studio);
+}
+html.inner .page-legacy main > :is(.page-hero, .plum-band) {
+  position: relative;
+  background: none;
+  color: #ece7f0;
+}
+html.inner .page-legacy main > :is(.page-hero, .plum-band)::before,
+html.inner .page-legacy main > :is(.page-hero, .plum-band)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+html.inner .page-legacy main > :is(.page-hero, .plum-band)::before {
+  z-index: -2;
+  background: #170d20;
+}
+html.inner .page-legacy main > :is(.page-hero, .plum-band)::after {
+  z-index: -1;
+  background: rgb(23 13 32 / 0.58);
+}
+/* the header sits over the top of the first dark room; carry the night colour up behind it */
+html.inner .page-legacy main > .page-hero:first-child::before {
+  top: -40vh;
+}
+html.inner .page-legacy main > .section:has(> .cta-panel) {
+  position: relative;
+  z-index: 0;
+}
+
+/* Long reading pages (the policies and guides, which are written as one .prose article): the background
+   is eased right back so nothing competes with paragraphs of small text. */
+html.inner:has(.page-legacy main > .prose) .backdrop {
+  opacity: 0.4;
+}
+html.inner:has(.page-legacy main > .prose) .page-legacy .prose {
+  --sheet: rgb(255 255 255 / 0.8);
+}
+
+/* pricing: the whole price table, in the page */
+.price-table-wrap {
+  margin: 1.5rem 0 1.25rem;
+  border: 1px solid rgb(45 20 60 / 0.16);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.85);
+  overflow: hidden;
+}
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #2a1633;
+  font-size: 1.05rem;
+}
+.price-table th,
+.price-table td {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  vertical-align: top;
+}
+.price-table thead th {
+  background: rgb(45 20 60 / 0.1);
+  font-size: 0.95rem;
+}
+.price-table tbody tr + tr {
+  border-top: 1px solid rgb(45 20 60 / 0.12);
+}
+.price-table tbody th {
+  font-weight: 700;
+}
+.price-table td {
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: right;
+}
+.price-table thead th:last-child {
+  text-align: right;
+}
+.price-code,
+.price-desc {
+  display: block;
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: #5b4763;
+}
+.price-code {
+  font-weight: 600;
+  margin-bottom: 0.15rem;
+}
+.price-desc {
+  margin-top: 0.2rem;
+  font-size: 0.95rem;
+}
+.price-note {
+  max-width: 70ch;
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+}
+@media (max-width: 480px) {
+  .price-table th,
+  .price-table td {
+    padding: 0.85rem 0.9rem;
+  }
+  .price-table td {
+    font-size: 0.95rem;
+    padding-left: 0;
+  }
+}
+
+/* Accessibility checks (contrast, links, targets). A link inside running text is underlined so it does
+   not rely on colour alone; component links (they carry a class) keep their own look. */
+html.inner .page-legacy :is(p, li, dd, td) a:not([class]),
+html.inner .page-legacy :is(.faq-intro, .form-note, .page-meta) a {
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+html.inner .page-legacy .side-card[style*="background"] :is(p, li, dd) {
+  color: #fff !important;
+}
