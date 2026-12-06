@@ -17,7 +17,7 @@ const COLS = [
     [
       ["Privacy policy", LINKS.privacy],
       ["Complaints procedure", LINKS.complaints],
-      ["Anon feedback", LINKS.anonFeedback, true],
+      ["Anonymous feedback", LINKS.anonFeedback, true],
       ["Accessibility statement", LINKS.accessibility],
       ["Easy Read", LINKS.easyRead],
     ],
