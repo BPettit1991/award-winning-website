@@ -359,6 +359,32 @@ const withPriceTable = async (main) => {
   return out;
 };
 
+// Easy Read pages used to be a dead end: one link back to the matching page and nothing else. Each now
+// ends with the main menu, in the same card style as the Easy Read topic list.
+const EASY_READ_SITE_NAV = `
+  <section class="er-card" data-nosnippet>
+    <h2>Our main website</h2>
+    <p>These pages have more information.</p>
+    <p>They use harder words.</p>
+    <nav class="er-topics" aria-label="Main website">
+      ${[
+        ["Home", "index.html"],
+        ["About us", "about.html"],
+        ["Meet the team", "team.html"],
+        ["Our services", "services.html"],
+        ["Affirming care", "affirming-care.html"],
+        ["Pricing", "pricing.html"],
+        ["NDIS guides", "ndis-support-categories.html"],
+        ["Careers", "careers.html"],
+        ["Contact us", "contact.html"],
+        ["Get support", "get-support.html"],
+      ]
+        .map(([label, href]) => `<a class="er-topic" href="${href}">${label}</a>`)
+        .join("\n      ")}
+    </nav>
+  </section>
+`;
+
 // Home page
 const homePath = resolve(dist, "index.html");
 const home = await readFile(homePath, "utf8");
@@ -516,6 +542,10 @@ for (const file of statics) {
   html = html.replace(/<meta property="og:image" content="[^"]*">\n/, "");
   if (html.includes('property="og:image"'))
     throw new Error(`prerender: ${file} kept its old share image`);
+  if (file.startsWith("easy-read")) {
+    if (html.split("</main>").length !== 2) throw new Error(`prerender: ${file} has no single <main>`);
+    html = html.replace("</main>", `${EASY_READ_SITE_NAV}</main>`);
+  }
   html = sized(html)
     .replace(
       /<footer class="er-foot"/,
