@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-AU" class="inner" data-docked="true">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>__TITLE__</title>
+    <meta name="description" content="__DESCRIPTION__" />
+    <script>
+      // Decide the motion setting before first paint.
+      (function () {
+        var on = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+        try {
+          if (localStorage.getItem("rc-motion-paused") === "1") on = false;
+        } catch (e) {}
+        document.documentElement.dataset.motion = on ? "on" : "off";
+      })();
+    </script>
+    <meta name="theme-color" content="#632565" />
+    <link rel="icon" type="image/png" href="/img/rc/RC_logo.png" />
+    <!--head-->
+  </head>
+  <body>
+    <div id="root" __ROOT__><!--app--></div>
+    <!--tail-->
+    <script type="module" src="/src/page-main.jsx"></script>
+  </body>
+</html>

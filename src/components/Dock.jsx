@@ -3,7 +3,7 @@ import { useMotion } from "../lib/motion";
 
 // A small always-there dock, borrowed from the desktop metaphor: the four things
 // people most often need, reachable from anywhere on the page.
-const Dock = () => {
+const Dock = ({ easyRead = LINKS.easyRead }) => {
   const { paused, toggle } = useMotion();
   return (
     <nav className="dock" aria-label="Quick actions">
@@ -21,7 +21,7 @@ const Dock = () => {
         </svg>
         <span>Get support</span>
       </a>
-      <a href={LINKS.easyRead}>
+      <a href={easyRead}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2Zm0 0v14" />
         </svg>

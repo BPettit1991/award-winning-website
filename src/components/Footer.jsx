@@ -15,6 +15,10 @@ const COLS = [
   [
     "Policies",
     [
+      ["Participant rights", "participant-rights.html"],
+      ["Safeguarding commitment", "safeguarding.html"],
+      ["Child safe commitment", "child-safety.html"],
+      ["Conflict of interest", "conflict-of-interest.html"],
       ["Privacy policy", LINKS.privacy],
       ["Complaints procedure", LINKS.complaints],
       ["Anonymous feedback", LINKS.anonFeedback, true],
@@ -40,7 +44,7 @@ const FLAGS = [
   ["flag-progress-pride.svg", "Progress Pride flag", 1080],
 ];
 
-const Footer = () => (
+const Footer = ({ cookies = false }) => (
   <footer className="site-footer">
     <section className="country" aria-labelledby="country-title">
       <div className="country-text">
@@ -111,6 +115,15 @@ const Footer = () => (
     </p>
     <p className="legal">
       © 2026-2027 {SITE.name}. ABN {SITE.abn}. NDIS Provider No. {SITE.ndisProvider}. {SITE.region}.
+      {/* js/main.js (from the live site) opens the cookie choices from this button */}
+      {cookies && (
+        <>
+          {" "}
+          <button type="button" id="open-cookie-settings" className="legal-button">
+            Cookie settings
+          </button>
+        </>
+      )}
     </p>
   </footer>
 );

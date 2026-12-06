@@ -25,7 +25,7 @@ const App = () => (
     <a className="skip" href="#main">
       Skip to main content
     </a>
-    <Header />
+    <Header current="index.html" />
     <main id="main">
       <Hero />
       <Manifesto />
@@ -37,7 +37,7 @@ const App = () => (
       <Faq />
       <Contact />
     </main>
-    <Footer />
+    <Footer cookies />
     <Hud />
     <Dock />
   </MotionProvider>

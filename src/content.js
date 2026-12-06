@@ -20,7 +20,18 @@ export const SITE = {
   instagram: "https://www.instagram.com/rainbowconnectionsds/",
 };
 
-const page = (path) => `${SITE.url}/${path}`;
+// Pages of this site link to each other by file name, so the links work wherever the site is served from.
+const page = (path) => path;
+
+// The main menu, the same on every page.
+export const NAV = [
+  ["About", "about.html"],
+  ["Meet the team", "team.html"],
+  ["Our services", "services.html"],
+  ["Affirming care", "affirming-care.html"],
+  ["Pricing", "pricing.html"],
+  ["Contact", "contact.html"],
+];
 
 export const LINKS = {
   getSupport: page("get-support.html"),
@@ -30,6 +41,7 @@ export const LINKS = {
   about: page("about.html"),
   pricing: page("pricing.html"),
   contact: page("contact.html"),
+  home: page("index.html"),
   careers: page("careers.html"),
   easyRead: page("easy-read.html"),
   privacy: page("privacy.html"),
@@ -284,7 +296,7 @@ export const structuredData = () => {
           "@type": "Service",
           name: s.name,
           description: s.blurb,
-          url: `${LINKS.services}#${s.id}`,
+          url: `${SITE.url}/${LINKS.services}#${s.id}`,
           provider: { "@id": `${SITE.url}/#organisation` },
           areaServed: "Central Coast and Newcastle, NSW",
         },

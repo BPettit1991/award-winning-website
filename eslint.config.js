@@ -7,7 +7,8 @@ import tailwind from "eslint-plugin-tailwindcss";
 
 export default [
   ...tailwind.configs["flat/recommended"],
-  { ignores: ["dist", "dist-ssr", "runway"] },
+  // public/js is the live site's own script, copied in by scripts/import-site.mjs
+  { ignores: ["dist", "dist-ssr", "runway", "public/js"] },
   {
     files: ["**/*.{js,jsx}"],
     languageOptions: {

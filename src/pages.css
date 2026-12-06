@@ -1,0 +1,66 @@
+/* Every page other than the home page. The words and their layout come from the live site
+   (public/css/legacy.css, generated); this file sits them inside the new night sky. */
+html.inner {
+  --dock: 1;
+  scroll-padding-top: 7rem;
+}
+html.inner body {
+  background:
+    radial-gradient(90rem 50rem at 85% -8rem, rgb(185 104 199 / 0.22), transparent 62%),
+    radial-gradient(70rem 42rem at -10% 4rem, rgb(240 108 144 / 0.14), transparent 58%),
+    #170d20;
+  background-repeat: no-repeat;
+  color: #ece7f0;
+}
+
+/* a few slow clouds behind the top of the page, the same ones as the home page */
+.page-sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: min(100vh, 56rem);
+  z-index: 0;
+  overflow: clip;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+
+/* the old <body> painted its own backdrop; here the page does */
+html.inner .page-legacy {
+  position: relative;
+  z-index: 1;
+  background: none;
+}
+html.inner .page-legacy::before,
+html.inner .page-legacy::after {
+  content: none;
+}
+/* the live site names its fonts differently; point it at the ones this site ships */
+.legacy {
+  --font-display: var(--display);
+  --font-body: var(--body);
+  --font-mono: var(--mono);
+}
+.page-legacy > main {
+  display: block;
+  min-height: 60vh;
+}
+html.inner .page-legacy .page-hero {
+  background: none;
+  padding-top: clamp(3rem, 8vw, 6rem);
+}
+html.inner .page-legacy h1,
+html.inner .page-legacy h2,
+html.inner .page-legacy h3 {
+  font-family: var(--display);
+}
+html.inner .page-legacy :focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+html.inner .site-footer {
+  position: relative;
+  z-index: 1;
+}

@@ -1,0 +1,115 @@
+/* Get Support enquiry form.
+   Posts JSON to the Rainbow Connections intake flow (Power Automate → SharePoint).
+   Contract: field names map 1:1 to the SharePoint backend; {"ok":true} → success,
+   {"ok":false,"error":"..."} → failure with the flow's message shown inline.
+   The flow answers CORS preflight and pins Access-Control-Allow-Origin to
+   https://rainbowconnections.com.au, so local previews show the error state by design.
+   No data is stored on this web server. */
+(function () {
+  'use strict';
+
+  var ENDPOINT = 'https://defaultdeefe0b452b34afe877612784d9f11.89.environment.api.powerplatform.com/powerautomate/automations/direct/cu/07/workflows/2e4ad9b69c13430ea3560757b4999bd0/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=sMFttBMIqokeaUkHAQagn4gCuy3V7YnH5BMKsnlWn7w';
+
+  var form = document.getElementById('enquiry-form');
+  if (!form) return;
+
+  var success = document.getElementById('enquiry-success');
+  var successName = document.getElementById('enquiry-name');
+  var errorEl = document.getElementById('enquiry-error');
+  var submitBtn = document.getElementById('enquiry-submit');
+  var resetBtn = document.getElementById('enquiry-reset');
+  var fieldErrs = {
+    name: document.getElementById('err-name'),
+    email: document.getElementById('err-email')
+  };
+
+  function clearErrors() {
+    errorEl.hidden = true;
+    Object.keys(fieldErrs).forEach(function (k) {
+      if (fieldErrs[k]) fieldErrs[k].hidden = true;
+      if (form[k]) form[k].removeAttribute('aria-invalid');
+    });
+  }
+
+  function fieldError(key, msg) {
+    var input = form[key], el = fieldErrs[key];
+    if (el) { el.textContent = msg; el.hidden = false; }
+    if (input) input.setAttribute('aria-invalid', 'true');
+    return input;
+  }
+
+  function panelError(msg) {
+    errorEl.textContent = msg;
+    errorEl.hidden = false;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearErrors();
+
+    /* honeypot: bots fill it, humans never see it */
+    if (form.website.value) {
+      success.hidden = false;
+      form.hidden = true;
+      return;
+    }
+
+    var name = form.name.value.trim();
+    var email = form.email.value.trim();
+    var firstInvalid = null;
+    if (!name) firstInvalid = fieldError('name', 'Please tell us your name so we know who we’re talking to.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      var bad = fieldError('email', 'Please enter a valid email address so we can reply.');
+      if (!firstInvalid) firstInvalid = bad;
+    }
+    if (firstInvalid) { firstInvalid.focus(); return; }
+
+    var payload = {
+      name: name,
+      pronouns: form.pronouns.value.trim(),
+      email: email,
+      phone: form.phone.value.trim(),
+      role: (form.querySelector('input[name="role"]:checked') || {}).value || 'participant',
+      plan: form.plan.value,
+      message: form.message.value.trim(),
+      website: ''
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      return r.json().catch(function () { return { ok: r.ok }; });
+    }).then(function (result) {
+      if (!result || result.ok !== true) {
+        panelError(result && result.error
+          ? result.error
+          : 'Something went wrong sending your enquiry. Please email us at info@rainbowconnections.com.au or call 02 4313 1690.');
+        return;
+      }
+      successName.textContent = name.split(' ')[0];
+      form.hidden = true;
+      success.hidden = false;
+      try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (err) {}
+    }).catch(function () {
+      panelError('Something went wrong sending your enquiry. Please email us at info@rainbowconnections.com.au or call 02 4313 1690.');
+    }).finally(function () {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send enquiry';
+    });
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      form.reset();
+      clearErrors();
+      form.hidden = false;
+      success.hidden = true;
+      form.name.focus();
+    });
+  }
+})();

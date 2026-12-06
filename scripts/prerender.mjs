@@ -1,23 +1,82 @@
-// Renders the page to static HTML after the client build, so search engines and
-// AI answer engines (most of which do not run JavaScript) receive the full content
-// and the structured data. Run by `npm run build`.
-import { readFile, writeFile, rm } from "node:fs/promises";
+// Renders every page to static HTML after the client build, so search engines and AI answer engines
+// (most of which do not run JavaScript) receive the full content and the structured data.
+// Run by `npm run build`. Pass another output folder as the first argument to prerender a build
+// made with `vite build --outDir`.
+//
+// dist/index.html is the home page. Every other page is one of site/pages/*.json (imported from the
+// live site by scripts/import-site.mjs) stamped into dist/page.html, the shared template.
+import { readFile, writeFile, readdir, rm } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { resolve, dirname } from "node:path";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const htmlPath = resolve(root, "dist/index.html");
-const { render, jsonLd } = await import(pathToFileURL(resolve(root, "dist-ssr/entry-server.js")));
+const dist = resolve(root, process.argv[2] || "dist");
+const { render, renderPage, jsonLd } = await import(pathToFileURL(resolve(root, "dist-ssr/entry-server.js")));
+const SITE = "https://rainbowconnections.com.au";
 
-const template = await readFile(htmlPath, "utf8");
-for (const marker of ["<!--app-->", "<!--jsonld-->"]) {
-  if (!template.includes(marker)) throw new Error(`prerender: ${marker} is missing from index.html`);
-}
+const attr = (s) => s.replace(/&(?!\w+;|#\d+;)/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const need = (template, markers, name) => {
+  for (const m of markers) if (!template.includes(m)) throw new Error(`prerender: ${m} is missing from ${name}`);
+};
+const fill = (template, values) =>
+  Object.entries(values).reduce((html, [marker, value]) => html.replaceAll(marker, () => value), template);
 
+// The live site's stylesheet (fenced to .legacy), its cookie notice and the script that runs both.
+// The inner <div> stands in for the old <body class="theme-dark interior">.
+const legacyCss = '<link rel="stylesheet" href="css/legacy.css" />';
+const cookies = await readFile(resolve(root, "site/cookies.html"), "utf8");
+const tail = (scripts) =>
+  [
+    `<div class="legacy cookie-host"><div class="theme-dark interior">\n${cookies}</div></div>`,
+    ...["js/main.js", ...scripts].map((src) => `<script src="${src}" defer></script>`),
+  ].join("\n    ");
+
+// Home page
+const homePath = resolve(dist, "index.html");
+const home = await readFile(homePath, "utf8");
+need(home, ["<!--app-->", "<!--jsonld-->", "<!--head-->", "<!--tail-->"], "index.html");
 const body = render();
-if (!body.includes("<h1")) throw new Error("prerender: rendered page has no <h1>");
-
+if (!body.includes("<h1")) throw new Error("prerender: rendered home page has no <h1>");
 const ld = `<script type="application/ld+json">${jsonLd().replace(/</g, "\\u003c")}</script>`;
-await writeFile(htmlPath, template.replace("<!--app-->", body).replace("<!--jsonld-->", ld));
+await writeFile(
+  homePath,
+  fill(home, { "<!--app-->": body, "<!--jsonld-->": ld, "<!--head-->": legacyCss, "<!--tail-->": tail([]) })
+);
+
+// Every other page
+const templatePath = resolve(dist, "page.html");
+const template = await readFile(templatePath, "utf8");
+need(template, ["__TITLE__", "__DESCRIPTION__", "__ROOT__", "<!--app-->", "<!--head-->", "<!--tail-->"], "page.html");
+const files = (await readdir(resolve(root, "site/pages"))).filter((f) => f.endsWith(".json"));
+for (const file of files) {
+  const page = JSON.parse(await readFile(resolve(root, "site/pages", file), "utf8"));
+  const url = `${SITE}/${page.slug}.html`;
+  const head = [
+    legacyCss,
+    `<link rel="canonical" href="${url}" />`,
+    `<meta name="robots" content="${page.robots || "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}" />`,
+    '<meta property="og:type" content="website" />',
+    '<meta property="og:locale" content="en_AU" />',
+    '<meta property="og:site_name" content="Rainbow Connections Disability Services" />',
+    `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:title" content="${attr(page.title)}" />`,
+    `<meta property="og:description" content="${attr(page.description)}" />`,
+    `<meta property="og:image" content="${SITE}/img/rc/team-full.jpg" />`,
+    '<meta name="twitter:card" content="summary_large_image" />',
+    ...page.jsonLd.map((json) => `<script type="application/ld+json">${json}</script>`),
+  ].join("\n    ");
+  const rootAttrs = `data-slug="${page.slug}" data-body-class="${page.bodyClass}" data-easy-read="${page.easyRead}"`;
+  const html = fill(template, {
+    __TITLE__: page.title,
+    __DESCRIPTION__: attr(page.description),
+    __ROOT__: rootAttrs,
+    "<!--app-->": renderPage(page),
+    "<!--head-->": head,
+    "<!--tail-->": tail(page.scripts),
+  });
+  if (!html.includes("<h1")) throw new Error(`prerender: ${page.slug} has no <h1>`);
+  await writeFile(resolve(dist, `${page.slug}.html`), html);
+}
+await rm(templatePath);
 await rm(resolve(root, "dist-ssr"), { recursive: true });
-console.log(`prerendered dist/index.html (${(body.length / 1024).toFixed(1)} kB of HTML)`);
+console.log(`prerendered the home page and ${files.length} other pages into ${dist}`);
