@@ -246,10 +246,11 @@ export const FAQ = [
 ];
 
 export const ACKNOWLEDGEMENT = [
-  "Rainbow Connections acknowledges the Darkinjung, Awabakal and Worimi peoples as the Traditional Custodians of the lands, waters and skies where we live and work. We pay our respects to Elders past and present, and extend that respect to all Aboriginal and Torres Strait Islander peoples.",
+  "Rainbow Connections acknowledges the Traditional Custodians of the lands, waters and skies where we live and work: the Darkinjung people on the Central Coast, and the Awabakal and Worimi peoples in Newcastle and the Hunter. Our work also takes us onto the Country of neighbouring nations, and we acknowledge and respect each of them.",
+  "We pay our respects to Elders past and present, and to every Aboriginal and Torres Strait Islander person who works with us, is supported by us, or is reading this.",
   "Aboriginal peoples have cared for this Country for many thousands of years, and continue to. Knowledge is passed from Elders to younger generations through story, song and ceremony, and the rock engravings, shell middens and ceremonial places across the region hold that history.",
   "These are living cultures, among the oldest continuing cultures on earth. The Darkinyung, Awabakal and Gathang languages are being reawakened and taught by their communities today.",
-  "We also honour Aboriginal and Torres Strait Islander LGBTIQA+ peoples, including Sistergirls and Brotherboys, who have always been part of their communities.",
+  "We honour Aboriginal and Torres Strait Islander people with disability, their families and carers. We honour Aboriginal and Torres Strait Islander LGBTIQA+ peoples, including Sistergirls and Brotherboys, who have always been part of their communities.",
   "Sovereignty was never ceded. This always was, and always will be, Aboriginal land.",
 ];
 
