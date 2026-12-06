@@ -4,6 +4,22 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 const MotionContext = createContext({ motionOk: false, paused: false, toggle: () => {} });
 const KEY = "rc-motion-paused";
 
+// Storage can be blocked (private mode, embedded frames). The choice then lasts for the visit only.
+const readPaused = () => {
+  try {
+    return window.localStorage.getItem(KEY) === "1";
+  } catch {
+    return false;
+  }
+};
+const writePaused = (paused) => {
+  try {
+    window.localStorage.setItem(KEY, paused ? "1" : "0");
+  } catch {
+    // nothing to do: the in-memory state still applies
+  }
+};
+
 // Motion runs only when the visitor has not asked the OS for reduced motion
 // and has not pressed "Pause motion" in the dock. Server render assumes no motion,
 // so the page is complete and readable before any script runs.
@@ -15,7 +31,7 @@ export const MotionProvider = ({ children }) => {
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReduced(mq.matches);
-    setPaused(window.localStorage.getItem(KEY) === "1");
+    setPaused(readPaused());
     setReady(true);
     const onChange = (e) => setReduced(e.matches);
     mq.addEventListener("change", onChange);
@@ -37,7 +53,7 @@ export const MotionProvider = ({ children }) => {
       toggle: () =>
         setPaused((p) => {
           const next = reduced ? false : !p;
-          window.localStorage.setItem(KEY, next ? "1" : "0");
+          writePaused(next);
           if (reduced) setReduced(false);
           return next;
         }),
