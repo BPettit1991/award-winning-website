@@ -917,6 +917,31 @@ html[data-motion="on"] .reveal-pin {
   padding-block: 1.5rem 5.5rem;
 }
 
+@media (max-width: 699px) {
+  /* phones: the wide team photo is shown at over half the screen's height and pans as you scroll */
+  html[data-motion="on"] .reveal {
+    height: 300svh;
+  }
+  html[data-motion="on"] .reveal-pin {
+    /* clear the header, which stays on screen */
+    padding-top: 6.5rem;
+    gap: 1rem;
+  }
+  html[data-motion="on"] .reveal-frame {
+    --pan: 0;
+    container-type: inline-size;
+    height: 58svh;
+    background: #fff;
+  }
+  html[data-motion="on"] .reveal-frame img {
+    width: auto;
+    max-width: none;
+    height: 100%;
+    right: auto;
+    transform: translateX(calc(var(--pan) * (100cqw - 100%)));
+  }
+}
+
 /* supports: bright posters on a curve in a dark room */
 .supports {
   background: var(--night);

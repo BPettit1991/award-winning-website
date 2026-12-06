@@ -28,6 +28,17 @@ const ColourReveal = () => {
           scrollTrigger: { trigger: root.current, start: "top top", end: "bottom bottom", scrub: 0.3 },
         }
       );
+      // On phones the photo is shown tall, wider than the screen, and slides across as you scroll
+      // so everyone gets seen at a proper size (index.css reads --pan there and ignores it elsewhere).
+      gsap.fromTo(
+        frame.current,
+        { "--pan": 0 },
+        {
+          "--pan": 1,
+          ease: "none",
+          scrollTrigger: { trigger: root.current, start: "top top", end: "bottom bottom", scrub: 0.3 },
+        }
+      );
       gsap.fromTo(
         frame.current,
         { scale: 0.86 },
