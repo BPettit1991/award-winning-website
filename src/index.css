@@ -365,23 +365,59 @@ html[data-motion="on"] .rainbow {
   overflow: hidden;
   pointer-events: none;
 }
-.backdrop-arc {
+.backdrop > * {
   position: absolute;
-  /* kept light so text holds its contrast wherever a line passes behind it */
-  opacity: 0.4;
-  rotate: var(--r);
+  will-change: transform;
 }
-.backdrop-arc svg {
+.backdrop svg {
   display: block;
   width: 100%;
   height: auto;
 }
-html[data-motion="on"] .backdrop-arc {
-  transform: translate3d(0, calc(var(--sy, 0) * var(--k) * 1vh), 0);
-  will-change: transform;
+.backdrop-arc {
+  /* kept light so text holds its contrast wherever a line passes behind it */
+  opacity: 0.4;
+}
+.backdrop-arc svg {
+  rotate: var(--r);
+}
+.backdrop-star {
+  opacity: 0.55;
+}
+.backdrop-star svg {
+  fill: currentColor;
+}
+.backdrop-dot {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0.5;
+}
+.backdrop-cloud {
+  opacity: 0.1;
+}
+.backdrop-cloud svg {
+  fill: #b9a3e0;
+  filter: blur(1vmax);
 }
 html[data-motion="on"] .backdrop-arc svg {
   animation: arc-drift var(--f) ease-in-out infinite alternate;
+}
+html[data-motion="on"] .backdrop-star svg {
+  animation: star-twinkle 3.6s ease-in-out infinite alternate;
+}
+html[data-motion="on"] .backdrop-star:nth-child(odd) svg {
+  animation-duration: 5.2s;
+  animation-delay: -2s;
+}
+@keyframes star-twinkle {
+  from {
+    scale: 0.7;
+    opacity: 0.55;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
 }
 @keyframes arc-drift {
   from {

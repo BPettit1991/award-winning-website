@@ -11,6 +11,13 @@ html.inner body {
 html.inner .backdrop-arc {
   opacity: 0.11;
 }
+html.inner .backdrop-star,
+html.inner .backdrop-dot {
+  opacity: 0.2;
+}
+html.inner .backdrop-cloud {
+  opacity: 0.05;
+}
 /* the live site washed its page tops with a soft glow; the arcs do that job here */
 html.inner .page-legacy .page-hero {
   background: none;
