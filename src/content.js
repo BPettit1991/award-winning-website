@@ -48,10 +48,10 @@ export const HERO_SIGN = {
   height: 1034,
   label: "Rainbow Connections Disability Services",
   parts: [
-    { id: "band1", at: 3.0, flutter: 6.1, breathe: 9.7, blip: false, tube: [25.2, 5.309, 51.25], glow: [20.667, -6.189, 60.0] },
-    { id: "band2", at: 3.18, flutter: 5.3, breathe: 11.3, blip: false, tube: [26.5, 10.226, 46.825], glow: [21.778, -1.547, 55.778] },
-    { id: "band3", at: 3.36, flutter: 7.3, breathe: 8.9, blip: false, tube: [32.125, 15.753, 38.4], glow: [28.0, 3.868, 46.444] },
-    { id: "band4", at: 3.54, flutter: 3.9, breathe: 10.1, blip: false, tube: [38.175, 21.105, 27.9], glow: [34.222, 9.283, 35.556] },
+    { id: "band1", at: 3.0, flutter: 6.1, breathe: 9.7, blip: false, tube: [24.95, 5.701, 51.625], glow: [20.667, -6.576, 60.0] },
+    { id: "band2", at: 3.18, flutter: 5.3, breathe: 11.3, blip: false, tube: [26.325, 10.313, 47.25], glow: [21.556, -1.547, 56.0] },
+    { id: "band3", at: 3.36, flutter: 7.3, breathe: 8.9, blip: false, tube: [32.15, 15.579, 38.275], glow: [28.0, 3.868, 46.444] },
+    { id: "band4", at: 3.54, flutter: 3.9, breathe: 10.1, blip: false, tube: [38.175, 21.105, 27.875], glow: [34.222, 9.283, 35.556] },
     { id: "word1", at: 2.3, flutter: 4.7, breathe: 7.9, blip: true, tube: [13.8, 30.418, 72.5], glow: [6.889, 20.888, 83.556] },
     { id: "word2", at: 3.9, flutter: 4.3, breathe: 12.7, blip: true, tube: [4.55, 39.252, 89.025], glow: [-1.778, 47.191, 100.0] },
     { id: "wings", at: 4.5, flutter: 8.3, breathe: 6.7, blip: false, tube: [2.55, 30.418, 95.4], glow: [-3.556, 22.048, 107.111] },
@@ -162,12 +162,15 @@ export const AFFIRMING = {
 };
 
 export const TEAM_PHOTOS = [
-  { src: "/img/rc/team-full.jpg", w: 2095, h: 848, alt: "Eight members of the Rainbow Connections team posing together, with two dogs sitting at the front", x: 2, y: 10, r: -5, size: 37 },
-  { src: "/img/rc/sm-P2076157.jpg", w: 800, h: 1200, alt: "A team member swirling a rainbow silk flag in a full arc", x: 41, y: 0, r: 4, size: 19 },
-  { src: "/img/rc/sm-P2065164.jpg", w: 800, h: 1200, alt: "A team member celebrating with both arms up as confetti falls", x: 77, y: 8, r: -3, size: 19 },
-  { src: "/img/rc/sm-P2064649.jpg", w: 800, h: 533, alt: "A team member holding up a big plush shark", x: 60, y: 54, r: 6, size: 30 },
-  { src: "/img/rc/sm-P2075653.jpg", w: 800, h: 533, alt: "A team member with pink hair holding two progress pride flags", x: 10, y: 52, r: 3, size: 31 },
-  { src: "/img/rc/sm-P2064675.jpg", w: 800, h: 1200, alt: "A team member holding a transgender pride flag above their head", x: 43, y: 40, r: -6, size: 16 },
+  { src: "/img/rc/team-balloons-duo.jpg", w: 900, h: 600, alt: "Two team members laughing among bright balloons", x: 2, y: 4, r: -5, size: 26 },
+  { src: "/img/rc/team-with-shepherd.jpg", w: 700, h: 1050, alt: "A team member crouching with an arm around a German shepherd", x: 31, y: 2, r: 4, size: 14 },
+  { src: "/img/rc/team-pride-flag.jpg", w: 900, h: 600, alt: "A team member holding a rainbow pride flag wide behind them", x: 48, y: 5, r: -3, size: 25 },
+  { src: "/img/rc/team-confetti.jpg", w: 700, h: 1050, alt: "A team member sitting cross-legged in falling confetti in front of a wall of balloons", x: 79, y: 3, r: 5, size: 15 },
+  { src: "/img/rc/team-ribbons.jpg", w: 900, h: 600, alt: "A team member in a rainbow dress twirling rainbow silk ribbons", x: 27, y: 37, r: -4, size: 26 },
+  { src: "/img/rc/team-portrait-stripes.jpg", w: 700, h: 1050, alt: "A team member in a striped band shirt, hands in pockets, looking to one side", x: 57, y: 40, r: 6, size: 13 },
+  { src: "/img/rc/team-dog-in-hat.jpg", w: 900, h: 600, alt: "A team member offering a treat to a black dog wearing a pink cowboy hat", x: 73, y: 48, r: -3, size: 24 },
+  { src: "/img/rc/team-plushies.jpg", w: 900, h: 600, alt: "A team member with green and blue hair playing a handheld console, with three plush toys beside them", x: 4, y: 50, r: 3, size: 27 },
+  { src: "/img/rc/team-hats-duo.jpg", w: 900, h: 600, alt: "Two team members, one in a frog hat and one in a mushroom hat, in front of balloons", x: 40, y: 68, r: 2, size: 23 },
 ];
 
 export const VOICES = [

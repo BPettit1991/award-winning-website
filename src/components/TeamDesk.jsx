@@ -7,7 +7,7 @@ import { useMotion } from "../lib/motion";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const PHOTOS = TEAM_PHOTOS.filter((p) => !p.src.includes("P2064675"));
+const PHOTOS = TEAM_PHOTOS;
 
 const TeamDesk = () => {
   const root = useRef(null);
