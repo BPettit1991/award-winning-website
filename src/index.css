@@ -184,7 +184,7 @@ a {
   position: absolute;
   top: 50%;
   left: -0.25rem;
-  height: 152%;
+  height: 126%;
   aspect-ratio: 1800 / 1034;
   translate: 0 -50%;
   visibility: hidden;
@@ -193,15 +193,15 @@ html[data-docked="true"] .brand-sign {
   visibility: visible;
 }
 @media (min-width: 900px) {
-  /* a taller bar on wide screens so the sign can be large without leaving it */
+  /* a slightly taller bar on wide screens, with the sign at about four fifths of its height */
   html:has(.bar-night) {
-    --header-h: 11.25rem;
+    --header-h: 10.25rem;
   }
   .bar-night {
-    padding-block: 2rem;
+    padding-block: 1.5rem;
   }
   .brand-sign {
-    height: 185%;
+    height: 136%;
   }
 }
 .bar nav ul {

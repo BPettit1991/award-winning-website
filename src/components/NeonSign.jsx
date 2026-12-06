@@ -1,31 +1,98 @@
+import { useEffect, useRef } from "react";
 import { HERO_SIGN } from "../content";
+import { useMotion } from "../lib/motion";
 
 // The logo as a neon sign. Unlit glass sits underneath; each part lights on its own clock (see index.css).
 // The hero shows it large; the header keeps a small copy that takes over once the big one has flown up.
 const at = ([x, y, w]) => ({ left: `${x}%`, top: `${y}%`, width: `${w}%` });
 
-const NeonSign = ({ decorative = false }) => (
-  <div
-    className="neon"
-    role={decorative ? undefined : "img"}
-    aria-label={decorative ? undefined : HERO_SIGN.label}
-    aria-hidden={decorative ? "true" : undefined}
-  >
-    <img className="neon-off" src={`${HERO_SIGN.dir}off.webp`} alt="" width={HERO_SIGN.width} height={HERO_SIGN.height} />
-    {HERO_SIGN.parts.map((p) => (
+// A loose tube: one piece at a time stutters, working round every piece in a shuffled order, with an
+// uneven wait between them. One piece and two dips at a time, then at least 1.3 seconds of rest,
+// so it stays well under three flashes a second.
+const STUTTER = [
+  { opacity: 1 },
+  { opacity: 0.15, offset: 0.18 },
+  { opacity: 0.85, offset: 0.4 },
+  { opacity: 0.3, offset: 0.62 },
+  { opacity: 1 },
+];
+const shuffled = (n) => {
+  const order = Array.from({ length: n }, (_, i) => i);
+  for (let i = n - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+};
+
+const NeonSign = ({ decorative = false }) => {
+  const root = useRef(null);
+  const { motionOk } = useMotion();
+
+  useEffect(() => {
+    if (!motionOk) return undefined;
+    const parts = root.current.querySelectorAll(".neon-part");
+    let queue = [];
+    let timer = 0;
+    const next = () => {
+      if (!queue.length) queue = shuffled(parts.length);
+      const part = parts[queue.pop()];
+      if (!document.hidden && part.animate)
+        part.animate(STUTTER, { duration: 520, easing: "steps(8, end)" });
+      timer = setTimeout(next, 1300 + Math.random() * 3200);
+    };
+    // wait until the sign has finished striking
+    timer = setTimeout(next, 8500);
+    return () => clearTimeout(timer);
+  }, [motionOk]);
+
+  return (
+    <div
+      ref={root}
+      className="neon"
+      role={decorative ? undefined : "img"}
+      aria-label={decorative ? undefined : HERO_SIGN.label}
+      aria-hidden={decorative ? "true" : undefined}
+    >
+      <img
+        className="neon-off"
+        src={`${HERO_SIGN.dir}off.webp`}
+        alt=""
+        width={HERO_SIGN.width}
+        height={HERO_SIGN.height}
+      />
+      {HERO_SIGN.parts.map((p) => (
+        <span
+          key={p.id}
+          className={p.blip ? "neon-part neon-blip" : "neon-part"}
+          style={{
+            "--d": `${p.at}s`,
+            "--f": `${p.flutter}s`,
+            "--g": `${p.breathe}s`,
+          }}
+        >
+          <img
+            className="neon-glow"
+            src={`${HERO_SIGN.dir}${p.id}-glow.webp`}
+            alt=""
+            style={at(p.glow)}
+          />
+          <img
+            className="neon-tube"
+            src={`${HERO_SIGN.dir}${p.id}.webp`}
+            alt=""
+            style={at(p.tube)}
+          />
+        </span>
+      ))}
       <span
-        key={p.id}
-        className={p.blip ? "neon-part neon-blip" : "neon-part"}
-        style={{ "--d": `${p.at}s`, "--f": `${p.flutter}s`, "--g": `${p.breathe}s` }}
+        className="neon-sheen"
+        style={{ "--mask": `url(${HERO_SIGN.dir}off.webp)` }}
       >
-        <img className="neon-glow" src={`${HERO_SIGN.dir}${p.id}-glow.webp`} alt="" style={at(p.glow)} />
-        <img className="neon-tube" src={`${HERO_SIGN.dir}${p.id}.webp`} alt="" style={at(p.tube)} />
+        <i />
       </span>
-    ))}
-    <span className="neon-sheen" style={{ "--mask": `url(${HERO_SIGN.dir}off.webp)` }}>
-      <i />
-    </span>
-  </div>
-);
+    </div>
+  );
+};
 
 export default NeonSign;
