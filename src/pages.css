@@ -68,14 +68,198 @@ html.inner .site-footer {
   z-index: 1;
 }
 
+/* Shared editorial style for every inner page: boxes come off, content sits on ruled lines, headings
+   get bigger, and a line of rainbow colour draws across each item as it scrolls into view.
+   The About page sections further down build on these with their own larger layouts. */
+html.inner .page-legacy .card-grid {
+  gap: 0 1.125rem;
+}
+html.inner .page-legacy .lcard,
+html.inner .page-legacy .svc-article {
+  --tint: #ff7a90;
+  position: relative;
+  border: 0;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+html.inner .page-legacy .lcard {
+  padding: 1.75rem 0 2rem !important;
+  color: inherit;
+  text-decoration: none;
+}
+html.inner .page-legacy :is(.lcard, .svc-article):hover {
+  transform: none;
+}
+html.inner .page-legacy :is(.lcard, .svc-article):nth-child(6n + 2) { --tint: #ffc24d; }
+html.inner .page-legacy :is(.lcard, .svc-article):nth-child(6n + 3) { --tint: #fce460; }
+html.inner .page-legacy :is(.lcard, .svc-article):nth-child(6n + 4) { --tint: #9fd39a; }
+html.inner .page-legacy :is(.lcard, .svc-article):nth-child(6n + 5) { --tint: #7fe7ff; }
+html.inner .page-legacy :is(.lcard, .svc-article):nth-child(6n) { --tint: #c9a5f5; }
+html.inner .page-legacy :is(.lcard, .svc-article)::before {
+  content: "";
+  position: absolute;
+  inset: -2px 0 auto;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--tint);
+  transform-origin: left;
+}
+html.inner .page-legacy .lcard :is(h2, h3) {
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  transition: color 0.3s ease;
+}
+html.inner .page-legacy .lcard:hover :is(h2, h3) {
+  color: var(--tint);
+}
+html.inner .page-legacy .lcard p {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+/* Services: each support is a wide row with its name in very large type. */
+html.inner .page-legacy .svc-article {
+  padding: clamp(2rem, 4.5vw, 3.5rem) 0;
+}
+html.inner .page-legacy .svc-article .svc-bar {
+  display: none;
+}
+html.inner .page-legacy .svc-article h2 {
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  transition: color 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html.inner .page-legacy .svc-article:hover h2 {
+  color: var(--tint);
+  transform: translateX(0.75rem);
+}
+html.inner .page-legacy .svc-article .svc-blurb {
+  font-size: 1.1875rem;
+  line-height: 1.55;
+}
+html.inner .page-legacy .svc-includes {
+  padding: 0 0 0 clamp(1.25rem, 3vw, 2.5rem);
+  border: 0;
+  border-left: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 0;
+  background: none;
+}
+
+/* Statement cards become quotes on a coloured rule; checklist rows sit on hairlines. */
+html.inner .page-legacy .tcard:not(.side-card) {
+  --tint: rgb(255 255 255 / 0.4);
+  padding: 0.25rem 0 0.25rem 1.25rem !important;
+  border: 0;
+  border-left: 3px solid var(--tint);
+  border-radius: 0 !important;
+  background: none;
+  box-shadow: none;
+  font-size: 1.0625rem;
+  transition: border-left-width 0.3s ease, padding-left 0.3s ease;
+}
+html.inner .page-legacy .tcard:not(.side-card):hover {
+  transform: none;
+  border-left-width: 8px;
+}
+html.inner .page-legacy .tcard-rose { --tint: #f7b6d2; }
+html.inner .page-legacy .tcard-leaf { --tint: #9fd39a; }
+html.inner .page-legacy .tcard-sky { --tint: #9ccdf0; }
+html.inner .page-legacy .tcard:has(> .tick) {
+  padding: 1.125rem 0 !important;
+  border-left: 0;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+  font-size: 1.1875rem;
+}
+html.inner .page-legacy .tcard:has(> .tick):hover {
+  border-left-width: 0;
+}
+
+/* Side cards and notices lose their rounded boxes: a rule of colour and plain type. */
+html.inner .page-legacy .side-card:not([style*="background"]) {
+  padding: 1.5rem 0 0 !important;
+  border: 0;
+  border-top: 3px solid var(--tint, rgb(255 255 255 / 0.4));
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+html.inner .page-legacy .side-card:hover {
+  transform: none;
+}
+html.inner .page-legacy .notice {
+  border-width: 0 0 0 4px;
+  border-radius: 0;
+}
+
+/* Questions: a ruled list in larger type. */
+html.inner .page-legacy .faq-list {
+  gap: 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.2);
+}
+html.inner .page-legacy .faq-item {
+  border: 0;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 0;
+  background: none;
+}
+html.inner .page-legacy .faq-item summary {
+  padding: 1.375rem 0;
+  font-size: clamp(1.125rem, 1.7vw, 1.375rem);
+  letter-spacing: -0.01em;
+  transition: padding-left 0.3s ease, color 0.3s ease;
+}
+html.inner .page-legacy .faq-item summary:hover {
+  padding-left: 0.75rem;
+}
+html.inner .page-legacy .faq-item[open] summary {
+  border-bottom: 0;
+}
+html.inner .page-legacy .faq-a {
+  max-width: 42rem;
+  padding: 0 0 1.5rem;
+  font-size: 1.0625rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html.inner .page-legacy :is(.lcard, .svc-article)::before {
+      animation: commitment-line linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 40%;
+    }
+    html.inner .page-legacy :is(.lcard, .svc-article, .faq-item) {
+      animation: row-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.inner .page-legacy :is(.lcard, .svc-article, .tcard, .faq-item) *,
+  html.inner .page-legacy .tcard {
+    transition: none;
+  }
+  html.inner .page-legacy .svc-article:hover h2 {
+    transform: none;
+  }
+}
+@keyframes row-rise {
+  from { opacity: 0.25; transform: translateY(1.25rem); }
+  to { opacity: 1; transform: none; }
+}
+
 /* About, "Who we are, out loud": three statements set very large, each with its sentence tucked to the
    right beneath it. The name starts pale and fills with its colour from left to right as it scrolls up the
    screen; pointing at a row opens the lettering out a little. */
-html.inner [aria-labelledby="who-h"] ul[role="list"] {
+html.inner #root[data-slug="about"] [aria-labelledby="who-h"] ul[role="list"] {
   display: block !important;
   border-bottom: 1px solid rgb(255 255 255 / 0.28);
 }
-html.inner [aria-labelledby="who-h"] .plum-card {
+html.inner #root[data-slug="about"] [aria-labelledby="who-h"] .plum-card {
   --ink: #ffcc4e;
   display: block;
   padding: clamp(1.75rem, 4vw, 3rem) 0;
@@ -86,9 +270,9 @@ html.inner [aria-labelledby="who-h"] .plum-card {
   box-shadow: none;
   transform: none;
 }
-html.inner [aria-labelledby="who-h"] .plum-card:nth-child(2) { --ink: #f5b6cd; }
-html.inner [aria-labelledby="who-h"] .plum-card:nth-child(3) { --ink: #acd6f2; }
-html.inner [aria-labelledby="who-h"] .plum-card h3 {
+html.inner #root[data-slug="about"] [aria-labelledby="who-h"] .plum-card:nth-child(2) { --ink: #f5b6cd; }
+html.inner #root[data-slug="about"] [aria-labelledby="who-h"] .plum-card:nth-child(3) { --ink: #acd6f2; }
+html.inner #root[data-slug="about"] [aria-labelledby="who-h"] .plum-card h3 {
   display: inline;
   margin: 0;
   font-size: clamp(2.25rem, 7.2vw, 5.25rem);
@@ -103,24 +287,24 @@ html.inner [aria-labelledby="who-h"] .plum-card h3 {
   box-decoration-break: clone;
   transition: letter-spacing 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-html.inner [aria-labelledby="who-h"] .plum-card p {
+html.inner #root[data-slug="about"] [aria-labelledby="who-h"] .plum-card p {
   margin: 1.25rem 0 0 auto;
   max-width: 30rem;
   font-size: 1.1875rem;
   line-height: 1.55;
   color: #f1eaf5;
 }
-html.inner [aria-labelledby="who-h"] .plum-card:hover h3 {
+html.inner #root[data-slug="about"] [aria-labelledby="who-h"] .plum-card:hover h3 {
   letter-spacing: -0.01em;
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    html.inner [aria-labelledby="who-h"] .plum-card h3 {
+    html.inner #root[data-slug="about"] [aria-labelledby="who-h"] .plum-card h3 {
       animation: who-fill linear both;
       animation-timeline: view();
       animation-range: entry 60% cover 50%;
     }
-    html.inner [aria-labelledby="who-h"] .plum-card p {
+    html.inner #root[data-slug="about"] [aria-labelledby="who-h"] .plum-card p {
       animation: who-rise linear both;
       animation-timeline: view();
       animation-range: entry 40% cover 35%;
@@ -128,7 +312,7 @@ html.inner [aria-labelledby="who-h"] .plum-card:hover h3 {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  html.inner [aria-labelledby="who-h"] .plum-card h3 {
+  html.inner #root[data-slug="about"] [aria-labelledby="who-h"] .plum-card h3 {
     transition: none;
   }
 }
@@ -143,11 +327,11 @@ html.inner [aria-labelledby="who-h"] .plum-card:hover h3 {
 
 /* About, "Our three values": open columns with the value in large type. Pointing at or tapping one
    brings it forward: it lifts, a line draws under the word, and the other two fade back. */
-html.inner [aria-labelledby="values2-h"] .section-inner > div {
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .section-inner > div {
   gap: clamp(1.75rem, 4vw, 3rem) !important;
   margin-top: clamp(1.5rem, 3vw, 2.5rem);
 }
-html.inner [aria-labelledby="values2-h"] .tcard {
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard {
   padding: 0.5rem 0 0 !important;
   border: 0;
   border-radius: 0 !important;
@@ -155,10 +339,10 @@ html.inner [aria-labelledby="values2-h"] .tcard {
   box-shadow: none;
   transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.35s ease;
 }
-html.inner [aria-labelledby="values2-h"] .tcard-rose { color: #f7b6d2; }
-html.inner [aria-labelledby="values2-h"] .tcard-leaf { color: #9fd39a; }
-html.inner [aria-labelledby="values2-h"] .tcard-sky { color: #9ccdf0; }
-html.inner [aria-labelledby="values2-h"] .tcard h3 {
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard-rose { color: #f7b6d2; }
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard-leaf { color: #9fd39a; }
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard-sky { color: #9ccdf0; }
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard h3 {
   position: relative;
   display: inline-block;
   margin: 0 0 1rem !important;
@@ -167,7 +351,7 @@ html.inner [aria-labelledby="values2-h"] .tcard h3 {
   line-height: 1.05;
   letter-spacing: -0.03em;
 }
-html.inner [aria-labelledby="values2-h"] .tcard h3::after {
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard h3::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
@@ -178,27 +362,27 @@ html.inner [aria-labelledby="values2-h"] .tcard h3::after {
   transform-origin: left;
   transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-html.inner [aria-labelledby="values2-h"] .tcard p {
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard p {
   max-width: 24rem;
   font-size: 1.1875rem;
   line-height: 1.55;
   color: #f1eaf5;
 }
-html.inner [aria-labelledby="values2-h"] .tcard:hover {
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard:hover {
   transform: translateY(-0.5rem);
 }
-html.inner [aria-labelledby="values2-h"] .tcard:hover h3::after {
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard:hover h3::after {
   transform: scaleX(1);
 }
-html.inner [aria-labelledby="values2-h"] .section-inner > div:has(.tcard:hover) .tcard:not(:hover) {
+html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .section-inner > div:has(.tcard:hover) .tcard:not(:hover) {
   opacity: 0.45;
 }
 @media (prefers-reduced-motion: reduce) {
-  html.inner [aria-labelledby="values2-h"] .tcard,
-  html.inner [aria-labelledby="values2-h"] .tcard h3::after {
+  html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard,
+  html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard h3::after {
     transition: none;
   }
-  html.inner [aria-labelledby="values2-h"] .tcard:hover {
+  html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard:hover {
     transform: none;
   }
 }
@@ -207,12 +391,12 @@ html.inner [aria-labelledby="values2-h"] .section-inner > div:has(.tcard:hover) 
    middle of the screen. Browsers without scroll timelines show the plain list. */
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    html.inner [aria-labelledby="values2-h"] .tcard {
+    html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard {
       animation: value-turn linear both;
       animation-timeline: view();
       animation-range: cover 15% cover 85%;
     }
-    html.inner [aria-labelledby="values2-h"] .tcard h3::after {
+    html.inner #root[data-slug="about"] [aria-labelledby="values2-h"] .tcard h3::after {
       animation: value-line linear both;
       animation-timeline: view();
       animation-range: cover 15% cover 85%;
@@ -231,11 +415,11 @@ html.inner [aria-labelledby="values2-h"] .section-inner > div:has(.tcard:hover) 
 /* About, "How we show up": six commitments as a large editorial list. Each row has the commitment in big
    type beside its sentence. As a row scrolls into the middle of the screen it comes to full strength and a
    line in its own colour draws across the top; pointing at a row colours the name and nudges it across. */
-html.inner [aria-labelledby="how-h"] .card-grid {
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .card-grid {
   display: block;
   border-bottom: 1px solid rgb(255 255 255 / 0.2);
 }
-html.inner [aria-labelledby="how-h"] .lcard {
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard {
   --tint: #ff7a90;
   position: relative;
   display: grid;
@@ -249,13 +433,15 @@ html.inner [aria-labelledby="how-h"] .lcard {
   background: none;
   box-shadow: none;
   transform: none;
+  animation: none;
+  opacity: 1;
 }
-html.inner [aria-labelledby="how-h"] .lcard:nth-child(2) { --tint: #ffc24d; }
-html.inner [aria-labelledby="how-h"] .lcard:nth-child(3) { --tint: #fce460; }
-html.inner [aria-labelledby="how-h"] .lcard:nth-child(4) { --tint: #9fd39a; }
-html.inner [aria-labelledby="how-h"] .lcard:nth-child(5) { --tint: #7fe7ff; }
-html.inner [aria-labelledby="how-h"] .lcard:nth-child(6) { --tint: #c9a5f5; }
-html.inner [aria-labelledby="how-h"] .lcard::before {
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:nth-child(2) { --tint: #ffc24d; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:nth-child(3) { --tint: #fce460; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:nth-child(4) { --tint: #9fd39a; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:nth-child(5) { --tint: #7fe7ff; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:nth-child(6) { --tint: #c9a5f5; }
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard::before {
   content: "";
   position: absolute;
   inset: -2px 0 auto;
@@ -264,7 +450,7 @@ html.inner [aria-labelledby="how-h"] .lcard::before {
   background: var(--tint);
   transform-origin: left;
 }
-html.inner [aria-labelledby="how-h"] .lcard h3 {
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard h3 {
   margin: 0;
   font-size: clamp(2rem, 5vw, 4rem);
   line-height: 1;
@@ -272,31 +458,31 @@ html.inner [aria-labelledby="how-h"] .lcard h3 {
   color: #fff;
   transition: color 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-html.inner [aria-labelledby="how-h"] .lcard p {
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard p {
   margin: 0;
   max-width: 30rem;
   font-size: 1.1875rem;
   line-height: 1.55;
   color: #f1eaf5;
 }
-html.inner [aria-labelledby="how-h"] .lcard:hover h3 {
+html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:hover h3 {
   color: var(--tint);
   transform: translateX(0.75rem);
 }
 @media (max-width: 799px) {
-  html.inner [aria-labelledby="how-h"] .lcard {
+  html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard {
     grid-template-columns: 1fr;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    html.inner [aria-labelledby="how-h"] .lcard h3,
-    html.inner [aria-labelledby="how-h"] .lcard p {
+    html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard h3,
+    html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard p {
       animation: commitment-turn linear both;
       animation-timeline: view();
       animation-range: cover 10% cover 90%;
     }
-    html.inner [aria-labelledby="how-h"] .lcard::before {
+    html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard::before {
       animation: commitment-line linear both;
       animation-timeline: view();
       animation-range: entry 20% cover 45%;
@@ -304,10 +490,10 @@ html.inner [aria-labelledby="how-h"] .lcard:hover h3 {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  html.inner [aria-labelledby="how-h"] .lcard h3 {
+  html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard h3 {
     transition: none;
   }
-  html.inner [aria-labelledby="how-h"] .lcard:hover h3 {
+  html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:hover h3 {
     transform: none;
   }
 }
