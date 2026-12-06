@@ -231,10 +231,10 @@ export const FAQ = [
 ];
 
 export const ACKNOWLEDGEMENT = [
-  "Rainbow Connections acknowledges the Darkinjung, Awabakal and Worimi peoples as the Traditional Custodians of the lands and waters on which we live and work. We pay our respects to Elders past and present, and extend that respect to all Aboriginal and Torres Strait Islander people.",
-  "For thousands of years, people here have lived in clan groups, fishing and gathering by season so Country could recover, and passing knowledge down through story, song and ceremony. Rock engravings, shell middens and ceremonial places across the region still hold that history.",
-  "These are living cultures, among the oldest continuing cultures on earth. The languages of this region, Darkinyung, Awabakal and Gathang, are being revived and taught by their communities today.",
-  "Sistergirls, Brotherboys and other gender diverse and queer mob are part of First Nations communities, and always have been. We honour them here too.",
+  "Rainbow Connections acknowledges the Darkinjung, Awabakal and Worimi peoples as the Traditional Custodians of the lands, waters and skies where we live and work. We pay our respects to Elders past and present, and extend that respect to all Aboriginal and Torres Strait Islander peoples.",
+  "Aboriginal peoples have cared for this Country for many thousands of years, and continue to. Knowledge is passed from Elders to younger generations through story, song and ceremony, and the rock engravings, shell middens and ceremonial places across the region hold that history.",
+  "These are living cultures, among the oldest continuing cultures on earth. The Darkinyung, Awabakal and Gathang languages are being reawakened and taught by their communities today.",
+  "We also honour Aboriginal and Torres Strait Islander LGBTIQA+ peoples, including Sistergirls and Brotherboys, who have always been part of their communities.",
   "Sovereignty was never ceded. This always was, and always will be, Aboriginal land.",
 ];
 
