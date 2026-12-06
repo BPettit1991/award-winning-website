@@ -263,6 +263,51 @@ const PRIORITY = {
 };
 const sitemap = [{ loc: `${SITE}/`, lastmod: lastChanged("src"), priority: 1 }];
 
+// Corrections to the imported pages, as confirmed by the business. Kept here so a fresh import cannot
+// undo them; the build fails if the original wording has moved.
+const tel = (number, label, extra = "") => `<a href="tel:${number}" class="mono"${extra}>${label}</a>`;
+const BOLD = ' style="font-weight:600"';
+const CORRECTIONS = {
+  team: [
+    // Tab is accredited in art therapy, but art therapy is not a service we offer.
+    [
+      "Tab is a compassionate and creative art therapist who brings",
+      "Tab is a compassionate and creative support worker, and an accredited art therapist, who brings",
+    ],
+    [
+      "expressing themselves.</p>\n        <h3>Things I love</h3>\n        <ul class=\"love-list\" role=\"list\">\n          <li>My dogs Toast and Niles</li>",
+      "expressing themselves. Rainbow Connections does not offer art therapy as a service, but Tab's training shapes how she supports people every day.</p>\n        <h3>Things I love</h3>\n        <ul class=\"love-list\" role=\"list\">\n          <li>My dogs Toast and Niles</li>",
+    ],
+    // A start date does not go out of date the way a length of service does.
+    ["With three years at the company, Ben began his journey as a support worker", "Ben joined at the beginning of 2024 as a support worker"],
+  ],
+  // Say whose number each one is.
+  contact: [
+    [
+      `${tel("+61243131690", "02 4313 1690", BOLD)}<br>${tel("+61422590867", "0422 590 867", BOLD)}<br>${tel("+61422590938", "0422 590 938", BOLD)}`,
+      `Office ${tel("+61243131690", "02 4313 1690", BOLD)}<br>Natalie ${tel("+61422590867", "0422 590 867", BOLD)}<br>Ben ${tel("+61422590938", "0422 590 938", BOLD)}`,
+    ],
+  ],
+  "get-support": [
+    [
+      `${tel("+61243131690", "02 4313 1690")} or ${tel("+61422590867", "0422 590 867")}`,
+      `Office ${tel("+61243131690", "02 4313 1690")}<br>Natalie ${tel("+61422590867", "0422 590 867")}<br>Ben ${tel("+61422590938", "0422 590 938")}`,
+    ],
+  ],
+  // We are not a Supported Independent Living provider, whatever outside directories say.
+  services: [
+    [
+      "We are registered across eight NDIS registration groups.</p>",
+      "We are registered across eight NDIS registration groups. We do not offer Supported Independent Living (SIL).</p>",
+    ],
+  ],
+};
+const corrected = (slug, main) =>
+  (CORRECTIONS[slug] || []).reduce((html, [from, to]) => {
+    if (html.split(from).length !== 2) throw new Error(`prerender: a correction for ${slug} no longer matches: ${from.slice(0, 60)}`);
+    return html.replace(from, () => to);
+  }, main);
+
 // Home page
 const homePath = resolve(dist, "index.html");
 const home = await readFile(homePath, "utf8");
@@ -320,7 +365,12 @@ for (const page of pages) {
     page.main = services.withServiceLinks(page.main);
   if (page.slug === "get-support")
     page.main = withoutSnippetLeaks(withConsentBox(page.main));
-  page.main = sized(withRainbowWord(page.slug, page.main));
+  page.main = sized(withRainbowWord(page.slug, corrected(page.slug, page.main)));
+  if (page.slug === "services") {
+    const said = "We are registered across eight NDIS registration groups.";
+    if (!page.jsonLd.some((j) => j.includes(said))) throw new Error("prerender: the services FAQ record has moved");
+    page.jsonLd = page.jsonLd.map((j) => j.replace(said, `${said} We do not offer Supported Independent Living (SIL).`));
+  }
   if (page.slug === "team")
     page.main = withGalleryAlts(withTeamAlts(page.main));
   if (page.main.includes("onerror="))

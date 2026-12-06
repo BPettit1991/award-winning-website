@@ -26,7 +26,7 @@ const Contact = () => (
     </div>
     <dl className="contact-ways">
       <div>
-        <dt>Call</dt>
+        <dt>Office</dt>
         <dd>
           <a href={SITE.phoneHref}>{SITE.phone}</a>
         </dd>
