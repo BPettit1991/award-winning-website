@@ -39,11 +39,11 @@ const Clouds = () => {
 // Night clouds that stay behind the sign and the words. Each one sits at its own depth:
 // as the page scrolls, near clouds slide further than far ones (Hero sets --p, 0 to 1).
 const SKY = [
-  { l: "-9%", t: "6%", w: "34vmax", dx: -22, dy: -30, o: 0.13, f: 41 },
-  { l: "72%", t: "2%", w: "40vmax", dx: 26, dy: -44, o: 0.1, f: 53 },
-  { l: "-16%", t: "44%", w: "46vmax", dx: -34, dy: -64, o: 0.16, f: 47 },
-  { l: "66%", t: "50%", w: "38vmax", dx: 30, dy: -54, o: 0.14, f: 37 },
-  { l: "24%", t: "78%", w: "52vmax", dx: -10, dy: -90, o: 0.11, f: 59 },
+  { l: "-9%", t: "6%", w: "34vmax", dx: -22, dy: -30, o: 0.22, f: 41 },
+  { l: "72%", t: "2%", w: "40vmax", dx: 26, dy: -44, o: 0.18, f: 53 },
+  { l: "-16%", t: "44%", w: "46vmax", dx: -34, dy: -64, o: 0.26, f: 47 },
+  { l: "66%", t: "50%", w: "38vmax", dx: 30, dy: -54, o: 0.23, f: 37 },
+  { l: "24%", t: "78%", w: "52vmax", dx: -10, dy: -90, o: 0.19, f: 59 },
 ];
 
 const Sky = () => (

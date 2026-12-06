@@ -631,7 +631,7 @@ html[data-motion="on"] .neon-glow {
   display: block;
   width: 100%;
   height: auto;
-  fill: #cdb7ee;
+  fill: #dccbf5;
   filter: blur(1.1vmax);
 }
 html[data-motion="on"] .sky-cloud {
