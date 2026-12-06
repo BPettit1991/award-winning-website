@@ -50,8 +50,8 @@ export const HERO_SIGN = {
   parts: [
     { id: "band1", at: 3.0, flutter: 6.1, breathe: 9.7, blip: false, tube: [24.95, 5.701, 51.625], glow: [20.667, -6.576, 60.0] },
     { id: "band2", at: 3.18, flutter: 5.3, breathe: 11.3, blip: false, tube: [26.325, 10.313, 47.25], glow: [21.556, -1.547, 56.0] },
-    { id: "band3", at: 3.36, flutter: 7.3, breathe: 8.9, blip: false, tube: [32.15, 15.579, 38.275], glow: [28.0, 3.868, 46.444] },
-    { id: "band4", at: 3.54, flutter: 3.9, breathe: 10.1, blip: false, tube: [38.175, 21.105, 27.875], glow: [34.222, 9.283, 35.556] },
+    { id: "band3", at: 3.36, flutter: 7.3, breathe: 8.9, blip: false, tube: [32.15, 15.796, 38.275], glow: [28.0, 3.868, 46.444] },
+    { id: "band4", at: 3.54, flutter: 3.9, breathe: 10.1, blip: false, tube: [38.175, 21.236, 27.875], glow: [34.222, 9.283, 35.556] },
     { id: "word1", at: 2.3, flutter: 4.7, breathe: 7.9, blip: true, tube: [13.8, 30.418, 72.5], glow: [6.889, 20.888, 83.556] },
     { id: "word2", at: 3.9, flutter: 4.3, breathe: 12.7, blip: true, tube: [4.55, 39.252, 89.025], glow: [-1.778, 47.191, 100.0] },
     { id: "wings", at: 4.5, flutter: 8.3, breathe: 6.7, blip: false, tube: [2.55, 30.418, 95.4], glow: [-3.556, 22.048, 107.111] },
