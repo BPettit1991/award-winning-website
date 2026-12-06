@@ -43,6 +43,36 @@ const Supports = () => {
     };
   }, [motionOk]);
 
+  // A mouse has no sideways wheel, so let it drag the track like a touch screen would.
+  const drag = (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    const el = scroller.current;
+    const start = { x: e.clientX, left: el.scrollLeft };
+    let moved = false;
+    const move = (ev) => {
+      if (!moved && Math.abs(ev.clientX - start.x) < 4) return;
+      moved = true;
+      el.dataset.dragging = "true";
+      el.scrollLeft = start.left - (ev.clientX - start.x);
+    };
+    const up = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
+      if (!moved) return;
+      const cards = [...el.querySelectorAll(".support")];
+      const mid = el.scrollLeft + el.clientWidth / 2;
+      const near = cards.reduce((a, c) =>
+        Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) < Math.abs(a.offsetLeft + a.offsetWidth / 2 - mid) ? c : a
+      );
+      el.scrollTo({ left: near.offsetLeft + near.offsetWidth / 2 - el.clientWidth / 2, behavior: "smooth" });
+      setTimeout(() => delete el.dataset.dragging, 450);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+  };
+
   const go = (dir) => {
     const el = scroller.current;
     const card = el.querySelectorAll(".support")[Math.min(Math.max(active + dir, 0), SUPPORTS.length - 1)];
@@ -65,18 +95,21 @@ const Supports = () => {
         ref={scroller}
         className="track"
         tabIndex={0}
+        onPointerDown={drag}
         aria-label="Our supports. Scroll sideways or use the arrow keys."
       >
         {SUPPORTS.map((s, i) => (
           <li key={s.id} className="support" style={{ "--tint": RAINBOW[i] }} aria-current={i === active}>
-            <p className="codes">{s.codes}</p>
-            <h3>{s.name}</h3>
-            <p className="blurb">{s.blurb}</p>
-            <ul>
-              {s.looks.map((l) => (
-                <li key={l}>{l}</li>
-              ))}
-            </ul>
+            <div className="support-card">
+              <p className="codes">{s.codes}</p>
+              <h3>{s.name}</h3>
+              <p className="blurb">{s.blurb}</p>
+              <ul>
+                {s.looks.map((l) => (
+                  <li key={l}>{l}</li>
+                ))}
+              </ul>
+            </div>
           </li>
         ))}
       </ul>

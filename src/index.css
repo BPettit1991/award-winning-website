@@ -834,14 +834,26 @@ html[data-motion="on"] .reveal-pin {
   padding: 4.5rem calc(50% - var(--card) / 2) 4rem;
   scrollbar-width: thin;
   scrollbar-color: #5c4764 transparent;
+  cursor: grab;
 }
 .track:focus-visible {
   outline-offset: -6px;
   box-shadow: none;
 }
+.track[data-dragging="true"] {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+/* The list item is the snap point and never moves; only the card inside it turns.
+   A transformed snap item shifts its own snap position, which made the track fight itself. */
 .support {
   flex: 0 0 var(--card);
   scroll-snap-align: center;
+  display: flex;
+}
+.support-card {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -854,7 +866,6 @@ html[data-motion="on"] .reveal-pin {
     rotateY(calc(var(--d, 0) * -26deg)) rotateZ(calc(var(--d, 0) * 3.5deg))
     translateZ(calc(var(--a, 0) * -110px));
   opacity: calc(1 - var(--a, 0) * 0.16);
-  will-change: transform;
 }
 .support .codes {
   font-family: var(--mono);
