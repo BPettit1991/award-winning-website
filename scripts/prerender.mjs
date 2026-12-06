@@ -5,11 +5,19 @@
 //
 // dist/index.html is the home page. Every other page is one of site/pages/*.json (imported from the
 // live site by scripts/import-site.mjs) stamped into dist/page.html, the shared template.
-import { readFile, writeFile, readdir, rm } from "node:fs/promises";
+import {
+  readFile,
+  writeFile,
+  readdir,
+  rm,
+  mkdir,
+  copyFile,
+} from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { buildServicePages } from "./service-pages.mjs";
 import { buildEasyReadPages } from "./easy-read-pages.mjs";
+import { loadEasyReadIcons } from "./easy-read-icons.mjs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { resolve, dirname } from "node:path";
 
@@ -266,7 +274,8 @@ const sitemap = [{ loc: `${SITE}/`, lastmod: lastChanged("src"), priority: 1 }];
 
 // Corrections to the imported pages, as confirmed by the business. Kept here so a fresh import cannot
 // undo them; the build fails if the original wording has moved.
-const tel = (number, label, extra = "") => `<a href="tel:${number}" class="mono"${extra}>${label}</a>`;
+const tel = (number, label, extra = "") =>
+  `<a href="tel:${number}" class="mono"${extra}>${label}</a>`;
 const BOLD = ' style="font-weight:600"';
 const CORRECTIONS = {
   team: [
@@ -276,11 +285,14 @@ const CORRECTIONS = {
       "Tab is a compassionate and creative support worker, and an accredited art therapist, who brings",
     ],
     [
-      "expressing themselves.</p>\n        <h3>Things I love</h3>\n        <ul class=\"love-list\" role=\"list\">\n          <li>My dogs Toast and Niles</li>",
-      "expressing themselves. Rainbow Connections does not offer art therapy as a service, but Tab's training shapes how she supports people every day.</p>\n        <h3>Things I love</h3>\n        <ul class=\"love-list\" role=\"list\">\n          <li>My dogs Toast and Niles</li>",
+      'expressing themselves.</p>\n        <h3>Things I love</h3>\n        <ul class="love-list" role="list">\n          <li>My dogs Toast and Niles</li>',
+      'expressing themselves. Rainbow Connections does not offer art therapy as a service, but Tab\'s training shapes how she supports people every day.</p>\n        <h3>Things I love</h3>\n        <ul class="love-list" role="list">\n          <li>My dogs Toast and Niles</li>',
     ],
     // A start date does not go out of date the way a length of service does.
-    ["With three years at the company, Ben began his journey as a support worker", "Ben joined at the beginning of 2024 as a support worker"],
+    [
+      "With three years at the company, Ben began his journey as a support worker",
+      "Ben joined at the beginning of 2024 as a support worker",
+    ],
   ],
   // Say whose number each one is.
   contact: [
@@ -305,18 +317,38 @@ const CORRECTIONS = {
 };
 const corrected = (slug, main) =>
   (CORRECTIONS[slug] || []).reduce((html, [from, to]) => {
-    if (html.split(from).length !== 2) throw new Error(`prerender: a correction for ${slug} no longer matches: ${from.slice(0, 60)}`);
+    if (html.split(from).length !== 2)
+      throw new Error(
+        `prerender: a correction for ${slug} no longer matches: ${from.slice(0, 60)}`,
+      );
     return html.replace(from, () => to);
   }, main);
 
 // The pricing page shows the whole price table, read from the printable price guide so the two always
 // carry the same figures. It is a real table, so screen readers and search engines can read it in place.
 const priceTable = async () => {
-  const guide = await readFile(resolve(root, "public/price-guide.html"), "utf8");
-  const rows = [...guide.matchAll(/<div class="grp">\s*<span class="code">([^<]+)<\/span>\s*<div>\s*<p class="name">([^<]+)<\/p>\s*<p class="desc">([^<]+)<\/p>\s*<\/div>\s*<span class="rate">([^<]+)<\/span>/g)];
-  const note = guide.match(/<strong>Please note:<\/strong>([^<]+)</)?.[1].trim();
+  const guide = await readFile(
+    resolve(root, "public/price-guide.html"),
+    "utf8",
+  );
+  const rows = [
+    ...guide.matchAll(
+      /<div class="grp">\s*<span class="code">([^<]+)<\/span>\s*<div>\s*<p class="name">([^<]+)<\/p>\s*<p class="desc">([^<]+)<\/p>\s*<\/div>\s*<span class="rate">([^<]+)<\/span>/g,
+    ),
+  ];
+  const note = guide
+    .match(/<strong>Please note:<\/strong>([^<]+)</)?.[1]
+    .trim();
   const small = guide.match(/<footer[^>]*>\s*<p[^>]*>([^<]+)<\/p>/)?.[1].trim();
-  if (rows.length < 8 || guide.split('<div class="grp">').length - 1 !== rows.length || !note || !small) throw new Error("prerender: could not read the price table from price-guide.html");
+  if (
+    rows.length < 8 ||
+    guide.split('<div class="grp">').length - 1 !== rows.length ||
+    !note ||
+    !small
+  )
+    throw new Error(
+      "prerender: could not read the price table from price-guide.html",
+    );
   return `<section class="section" aria-labelledby="table-h">
     <div class="section-inner" style="max-width:980px">
       <h2 id="table-h" class="faq-title">The full price table.</h2>
@@ -339,24 +371,42 @@ const priceTable = async () => {
 };
 const withPriceTable = async (main) => {
   const anchor = '<section class="section" aria-labelledby="dl-h">';
-  const old = ["Download the full price guide", "A clean, printable summary of our supports", "View &amp; download price guide"];
-  if (main.split(anchor).length !== 2 || old.some((t) => !main.includes(t))) throw new Error("prerender: the pricing page's download block has moved");
+  const old = [
+    "Download the full price guide",
+    "A clean, printable summary of our supports",
+    "View &amp; download price guide",
+  ];
+  if (main.split(anchor).length !== 2 || old.some((t) => !main.includes(t)))
+    throw new Error("prerender: the pricing page's download block has moved");
   // The PDF is made by scripts/price-guide-pdf.mjs. Refuse to build if the guide has changed since.
-  const pdf = JSON.parse(await readFile(resolve(root, "site/price-guide-pdf.json"), "utf8"));
-  const guide = createHash("sha256").update(await readFile(resolve(root, "public/price-guide.html"))).digest("hex");
-  if (guide !== pdf.source) throw new Error("prerender: public/price-guide.html has changed since the PDF was made. Run scripts/price-guide-pdf.mjs.");
+  const pdf = JSON.parse(
+    await readFile(resolve(root, "site/price-guide-pdf.json"), "utf8"),
+  );
+  const guide = createHash("sha256")
+    .update(await readFile(resolve(root, "public/price-guide.html")))
+    .digest("hex");
+  if (guide !== pdf.source)
+    throw new Error(
+      "prerender: public/price-guide.html has changed since the PDF was made. Run scripts/price-guide-pdf.mjs.",
+    );
   let linked = false;
   const out = main
     .replace(anchor, (await priceTable()) + anchor)
     .replace(old[0], "Want a copy to keep?")
     .replace(old[1], "A clean, printable copy of the table above")
     .replace(old[2], "Open the printable price guide")
-    .replace(/(<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">\s*)<a class="btn-gold" href="price-guide.html"/, (m, open) => {
-      linked = true;
-      return `${open}<a class="btn-gold" href="price-guide.pdf" download>Download the price guide (PDF, ${Math.round(pdf.bytes / 1024)} KB)</a>\n        <a class="btn-gold" href="price-guide.html"`;
-    })
+    .replace(
+      /(<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">\s*)<a class="btn-gold" href="price-guide.html"/,
+      (m, open) => {
+        linked = true;
+        return `${open}<a class="btn-gold" href="price-guide.pdf" download>Download the price guide (PDF, ${Math.round(pdf.bytes / 1024)} KB)</a>\n        <a class="btn-gold" href="price-guide.html"`;
+      },
+    )
     .replace(/<p[^>]*>Opens a print-ready page\.[^<]*<\/p>/, "");
-  if (!linked || out.includes("Save as PDF")) throw new Error("prerender: could not add the PDF download to the pricing page");
+  if (!linked || out.includes("Save as PDF"))
+    throw new Error(
+      "prerender: could not add the PDF download to the pricing page",
+    );
   return out;
 };
 
@@ -380,7 +430,9 @@ const EASY_READ_SITE_NAV = `
         ["Contact us", "contact.html"],
         ["Get support", "get-support.html"],
       ]
-        .map(([label, href]) => `<a class="er-topic" href="${href}">${label}</a>`)
+        .map(
+          ([label, href]) => `<a class="er-topic" href="${href}">${label}</a>`,
+        )
         .join("\n      ")}
     </nav>
   </section>
@@ -438,7 +490,19 @@ const pages = [
 ];
 if (new Set(pages.map((p) => p.slug)).size !== pages.length)
   throw new Error("prerender: two pages share an address");
-const easyRead = await buildEasyReadPages({ root, dist, site: SITE, attr });
+const easyReadIcons = await loadEasyReadIcons(root);
+await mkdir(resolve(dist, "css"), { recursive: true });
+await copyFile(
+  resolve(root, "site/easy-read-icons.css"),
+  resolve(dist, "css/easy-read-icons.css"),
+);
+const easyRead = await buildEasyReadPages({
+  root,
+  dist,
+  site: SITE,
+  attr,
+  icons: easyReadIcons,
+});
 for (const page of pages) {
   page.easyRead = easyRead.easyReadFor[page.slug] || page.easyRead;
   if (page.slug === "services")
@@ -446,11 +510,19 @@ for (const page of pages) {
   if (page.slug === "pricing") page.main = await withPriceTable(page.main);
   if (page.slug === "get-support")
     page.main = withoutSnippetLeaks(withConsentBox(page.main));
-  page.main = sized(withRainbowWord(page.slug, corrected(page.slug, page.main)));
+  page.main = sized(
+    withRainbowWord(page.slug, corrected(page.slug, page.main)),
+  );
   if (page.slug === "services") {
     const said = "We are registered across eight NDIS registration groups.";
-    if (!page.jsonLd.some((j) => j.includes(said))) throw new Error("prerender: the services FAQ record has moved");
-    page.jsonLd = page.jsonLd.map((j) => j.replace(said, `${said} We do not offer Supported Independent Living (SIL).`));
+    if (!page.jsonLd.some((j) => j.includes(said)))
+      throw new Error("prerender: the services FAQ record has moved");
+    page.jsonLd = page.jsonLd.map((j) =>
+      j.replace(
+        said,
+        `${said} We do not offer Supported Independent Living (SIL).`,
+      ),
+    );
   }
   if (page.slug === "team")
     page.main = withGalleryAlts(withTeamAlts(page.main));
@@ -494,13 +566,19 @@ for (const page of pages) {
       lastmod: lastChanged(page.source),
       priority:
         page.priority ||
-        PRIORITY[page.slug] || (page.slug.startsWith("ndis-") ? 0.6 : 0.4),
+        PRIORITY[page.slug] ||
+        (page.slug.startsWith("ndis-") ? 0.6 : 0.4),
     });
 }
 
 // The Easy Read pages and the price guide are whole files copied from public/. Give them the same
 // share card, image sizes and a WebPage record as the rest.
-const statics = [...(await readdir(resolve(root, "public"))).filter((f) => f.endsWith(".html")), ...easyRead.files];
+const statics = [
+  ...(await readdir(resolve(root, "public"))).filter((f) =>
+    f.endsWith(".html"),
+  ),
+  ...easyRead.files,
+];
 for (const file of statics) {
   const path = resolve(dist, file);
   let html = await readFile(path, "utf8");
@@ -545,7 +623,17 @@ for (const file of statics) {
     throw new Error(`prerender: ${file} kept its old share image`);
   if (file === "easy-read.html") html = easyRead.withTopics(html);
   if (file.startsWith("easy-read")) {
-    if (html.split("</main>").length !== 2) throw new Error(`prerender: ${file} has no single <main>`);
+    if (html.split("</main>").length !== 2)
+      throw new Error(`prerender: ${file} has no single <main>`);
+    html = easyReadIcons.withLineIcons(html);
+    if (!html.includes("er-pic"))
+      throw new Error(`prerender: ${file} got no Easy Read pictures`);
+    if (!html.includes("</head>"))
+      throw new Error(`prerender: ${file} has no <head>`);
+    html = html.replace(
+      "</head>",
+      '<link rel="stylesheet" href="css/easy-read-icons.css">\n</head>',
+    );
     html = html.replace("</main>", `${EASY_READ_SITE_NAV}</main>`);
   }
   html = sized(html)
@@ -557,7 +645,11 @@ for (const file of statics) {
   await writeFile(path, html);
   sitemap.push({
     loc: url,
-    lastmod: lastChanged(easyRead.files.includes(file) ? "site/easy-read-pages.mjs" : `public/${file}`),
+    lastmod: lastChanged(
+      easyRead.files.includes(file)
+        ? "site/easy-read-pages.mjs"
+        : `public/${file}`,
+    ),
     priority: 0.5,
   });
 }

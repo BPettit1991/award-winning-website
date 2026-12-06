@@ -23,7 +23,7 @@ const icon = (i) => {
 };
 const MOULD = "easy-read-about.html";
 
-export const buildEasyReadPages = async ({ root, dist, site, attr }) => {
+export const buildEasyReadPages = async ({ root, dist, site, attr, icons }) => {
   const { EASY_READ_PAGES, EASY_READ_FOR } = await import(
     pathToFileURL(resolve(root, "site/easy-read-pages.mjs"))
   );
@@ -48,7 +48,7 @@ ${page.cards
   .map(
     (card, i) => `
   <section class="er-card">
-    <h2>${icon(i)}${card.title}</h2>
+    <h2>${icons.headingIcon(card.title, i) || icon(i)}${card.title}</h2>
     ${card.lines.map((line) => `<p>${line}</p>`).join("\n    ")}${
       card.buttons
         ? `\n    <p class="er-actions">${card.buttons.map(([label, href]) => `<a class="er-btn er-btn-soft" href="${href}">${label}</a>`).join(" ")}</p>`
@@ -108,7 +108,8 @@ ${page.cards
     if (!last)
       throw new Error("prerender: the Easy Read home page has no topic list");
     const more = EASY_READ_PAGES.map(
-      (p, i) => `<a class="er-topic" href="${p.file}">${icon(i)}${p.topic}</a>`,
+      (p, i) =>
+        `<a class="er-topic" href="${p.file}">${icons.headingIcon(p.topic, i) || icon(i)}${p.topic}</a>`,
     ).join("\n      ");
     return html.replace(last[0], `${last[0]}\n      ${more}`);
   };
