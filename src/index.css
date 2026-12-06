@@ -191,6 +191,7 @@ a {
 }
 .supports .rainbow,
 .contact .rainbow,
+.hero-film .rainbow,
 .manifesto .rainbow {
   background-image: var(--rainbow-bright);
 }
@@ -353,21 +354,26 @@ html[data-motion="on"] .aurora i {
 .stage[data-live="true"] .stage-poster {
   opacity: 0;
 }
-/* Logo film hero: the film is the centrepiece, set straight onto the page. Multiply drops its white
-   background so the drifting colour shows through; nothing above it may form a stacking context or
-   the blend stops at that box. */
+/* Logo film hero: a neon sign on a night wall. The film is the logo on black, and a screen blend drops
+   the black so only the light lands on the wall. Nothing above the video may form a stacking context,
+   or the blend stops at that box. */
+.hero-film {
+  position: relative;
+  background: radial-gradient(120% 90% at 50% 28%, #24122f 0%, var(--night) 62%);
+  color: #fff;
+}
 .hero-film .hero-pin {
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 0;
-  padding-bottom: clamp(3rem, 8vh, 6rem);
+  padding-block: clamp(1rem, 3vh, 2.5rem) clamp(3rem, 8vh, 6rem);
 }
 .hero-film .stage {
   order: -1;
   width: min(100%, calc(46svh * 1164 / 616), 72rem);
   min-height: 0;
   aspect-ratio: 1164 / 616;
-  margin-block: -1% clamp(0.75rem, 2vh, 1.5rem);
+  margin-block: 0 clamp(0.75rem, 2vh, 1.5rem);
   border-radius: 0;
   overflow: visible;
   background: none;
@@ -378,22 +384,106 @@ html[data-motion="on"] .aurora i {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  mix-blend-mode: multiply;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent),
-    linear-gradient(transparent, #000 8%, #000 92%, transparent);
+  mix-blend-mode: screen;
+  /* video black is never quite zero, so the frame edges are feathered out */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent),
+    linear-gradient(transparent, #000 5%, #000 97%, transparent);
   -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent),
-    linear-gradient(transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent),
+    linear-gradient(transparent, #000 5%, #000 97%, transparent);
   mask-composite: intersect;
 }
+/* The sign strikes after the clouds part: two false starts, a dim hum, then it warms to full.
+   Once lit it never sits still. Brightness, colour and a faint flutter run on different clocks,
+   so the pattern does not visibly repeat. No more than two flashes fall in any one second. */
 html[data-motion="on"] .hero-film .stage-video {
   transform: translateY(calc(var(--p, 0) * 9vh)) scale(calc(1 - var(--p, 0) * 0.14));
-  will-change: transform;
+  will-change: transform, filter, opacity;
+  animation:
+    neon-strike 3.6s 2.3s both,
+    neon-flutter 4.7s 5.9s infinite,
+    neon-drift 11.3s 5.9s infinite;
+}
+@keyframes neon-strike {
+  0%,
+  2% {
+    opacity: 0;
+    filter: brightness(0.5) saturate(0.4);
+  }
+  4% {
+    opacity: 0.85;
+  }
+  7%,
+  17% {
+    opacity: 0;
+  }
+  19% {
+    opacity: 0.7;
+  }
+  22%,
+  36% {
+    opacity: 0.12;
+    filter: brightness(0.5) saturate(0.4);
+  }
+  39% {
+    opacity: 0.9;
+  }
+  43% {
+    opacity: 0.4;
+    filter: brightness(0.6) saturate(0.5);
+  }
+  62% {
+    opacity: 0.72;
+    filter: brightness(0.78) saturate(0.7);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1) saturate(1);
+  }
+}
+@keyframes neon-flutter {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  13% {
+    opacity: 0.94;
+  }
+  14% {
+    opacity: 1;
+  }
+  41% {
+    opacity: 0.97;
+  }
+  57% {
+    opacity: 0.86;
+  }
+  58.5% {
+    opacity: 1;
+  }
+  83% {
+    opacity: 0.95;
+  }
+}
+@keyframes neon-drift {
+  0%,
+  100% {
+    filter: brightness(1) saturate(1) hue-rotate(0deg);
+  }
+  18% {
+    filter: brightness(1.1) saturate(1.2) hue-rotate(9deg);
+  }
+  37% {
+    filter: brightness(0.94) saturate(1.05) hue-rotate(-6deg);
+  }
+  55% {
+    filter: brightness(1.07) saturate(1.25) hue-rotate(4deg);
+  }
+  76% {
+    filter: brightness(0.97) saturate(1.1) hue-rotate(-10deg);
+  }
 }
 /* opening: clouds part to show the film. Only with motion on, so nothing is ever hidden behind them otherwise. */
-.hero-film {
-  position: relative;
-}
 .clouds {
   display: none;
   position: absolute;
@@ -479,7 +569,7 @@ html[data-motion="on"] .clouds {
 }
 .stage-halo {
   position: absolute;
-  inset: 6% 14% 2%;
+  inset: 4% 8% -2%;
   border-radius: 50%;
   background: conic-gradient(
     from 0deg,
@@ -491,15 +581,48 @@ html[data-motion="on"] .clouds {
     var(--mauve),
     var(--pink)
   );
-  filter: blur(70px);
-  opacity: 0.32;
+  filter: blur(80px);
+  opacity: 0.34;
 }
 html[data-motion="on"] .stage-halo {
-  animation: halo-turn 26s linear infinite;
+  animation:
+    halo-strike 3.6s 2.3s both,
+    halo-turn 23s 2.3s linear infinite,
+    halo-breathe 6.1s 5.9s ease-in-out infinite;
+}
+@keyframes halo-strike {
+  0%,
+  36% {
+    opacity: 0;
+  }
+  39% {
+    opacity: 0.3;
+  }
+  43% {
+    opacity: 0.1;
+  }
+  100% {
+    opacity: 0.34;
+  }
 }
 @keyframes halo-turn {
   to {
-    transform: rotate(1turn);
+    rotate: 1turn;
+  }
+}
+@keyframes halo-breathe {
+  0%,
+  100% {
+    opacity: 0.34;
+    scale: 1;
+  }
+  45% {
+    opacity: 0.5;
+    scale: 1.08;
+  }
+  70% {
+    opacity: 0.28;
+    scale: 0.97;
   }
 }
 .hero-film .hero-rail {
@@ -514,6 +637,13 @@ html[data-motion="on"] .stage-halo {
 }
 .hero-film .lede {
   max-width: 44rem;
+  color: #e6daec;
+}
+.hero-film .facts {
+  border-top-color: rgb(255 255 255 / 0.28);
+}
+.hero-film .facts dt {
+  color: #cfc0d8;
 }
 .hero-film .actions {
   justify-content: center;

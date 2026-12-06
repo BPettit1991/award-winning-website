@@ -65,10 +65,10 @@ const Hero = () => {
           </h1>
           <p className="lede">{HERO.lede}</p>
           <div className="actions">
-            <a className="btn btn-primary" href={LINKS.getSupport}>
+            <a className={HERO_VIDEO ? "btn btn-light" : "btn btn-primary"} href={LINKS.getSupport}>
               Start a conversation
             </a>
-            <a className="btn" href="#supports">
+            <a className={HERO_VIDEO ? "btn btn-ghost" : "btn"} href="#supports">
               Explore our supports
             </a>
           </div>
