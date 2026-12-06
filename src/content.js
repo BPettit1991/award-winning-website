@@ -33,6 +33,14 @@ export const NAV = [
   ["Contact", "contact.html"],
 ];
 
+// The NDIS guides, shown under one "Guides" heading in the menu.
+export const GUIDES = [
+  ["NDIS support categories", "ndis-support-categories.html"],
+  ["Your rights and safety", "ndis-participant-rights-and-safety.html"],
+  ["What makes a good provider", "ndis-practice-standards.html"],
+  ["Telehealth support", "ndis-telehealth-support.html"],
+];
+
 export const LINKS = {
   getSupport: page("get-support.html"),
   services: page("services.html"),

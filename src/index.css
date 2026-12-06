@@ -209,9 +209,82 @@ html[data-docked="true"] .brand-sign {
   display: none;
   margin-left: auto;
 }
-.bar-nav ul {
+.bar-nav > ul {
   display: flex;
-  gap: clamp(1rem, 1.8vw, 2rem);
+  align-items: center;
+  gap: clamp(0.9rem, 1.4vw, 2rem);
+}
+/* Guides: a short list that drops from the bar */
+.nav-drop {
+  position: relative;
+}
+.nav-drop summary {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.nav-drop summary::-webkit-details-marker {
+  display: none;
+}
+.nav-drop summary::after {
+  content: "";
+  width: 0.45em;
+  height: 0.45em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  rotate: 45deg;
+  translate: 0 -0.15em;
+}
+.nav-drop[open] summary::after {
+  rotate: 225deg;
+  translate: 0 0.15em;
+}
+.nav-drop summary:hover,
+.nav-drop summary[data-current] {
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+}
+.nav-drop summary[data-current] {
+  text-decoration-color: var(--sun);
+  text-decoration-thickness: 0.14em;
+}
+.nav-drop > ul {
+  position: absolute;
+  top: calc(100% + 1rem);
+  left: -1.25rem;
+  min-width: 17rem;
+  padding: 0.5rem 1.25rem;
+  background: #160a1d;
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 1rem;
+  box-shadow: 0 24px 40px rgb(0 0 0 / 0.45);
+}
+.nav-drop > ul li + li {
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+}
+.nav-drop > ul a {
+  display: block;
+  padding: 0.7rem 0;
+}
+/* the same guides inside the small-screen menu */
+.menu-group > span {
+  display: block;
+  padding: 0.85rem 0 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  opacity: 0.7;
+}
+.bar-menu nav .menu-group li {
+  border-top: 0;
+  padding-left: 1rem;
+}
+.bar-menu nav .menu-group a:not(.btn) {
+  padding: 0.5rem 0;
+  font-size: 1.1rem;
 }
 .bar nav a {
   font-weight: 600;
@@ -286,7 +359,7 @@ html[data-docked="true"] .brand-sign {
 .bar-menu nav a[aria-current="page"] {
   color: var(--sun);
 }
-.bar-menu nav li:last-child {
+.bar-menu nav > ul > li:last-child {
   border-top: 0;
   padding-top: 0.75rem;
 }
@@ -305,7 +378,7 @@ html[data-docked="true"] .brand-sign {
     margin-left: auto;
   }
 }
-@media (min-width: 1180px) {
+@media (min-width: 1300px) {
   .bar-nav {
     display: block;
   }
