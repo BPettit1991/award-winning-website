@@ -159,6 +159,13 @@ export const SUPPORTS = [
   },
 ];
 
+export const COMMUNITY = {
+  title: "You'll find us out in the community.",
+  body: "We set up a stall at local pride and community days across the Central Coast and Newcastle. Come and say hello, meet the people behind the phone, and ask us anything about support.",
+  caption: "The team at our stall at a local community day.",
+  alt: "Four Rainbow Connections team members in bright rainbow outfits posing and laughing in front of the Rainbow Connections stall, with paper lanterns, pride flags and a banner behind them",
+};
+
 export const AFFIRMING = {
   title:
     "We treat neurodivergent traits as glimmers, the things that light you up. Never deficits.",

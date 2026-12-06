@@ -6,6 +6,7 @@ import Manifesto from "./components/Manifesto";
 import ColourReveal from "./components/ColourReveal";
 import Supports from "./components/Supports";
 import Affirming from "./components/Affirming";
+import Community from "./components/Community";
 import TeamDesk from "./components/TeamDesk";
 import Voices from "./components/Voices";
 import Faq from "./components/Faq";
@@ -27,6 +28,7 @@ const App = () => (
       <ColourReveal />
       <Supports />
       <Affirming />
+      <Community />
       <TeamDesk />
       <Voices />
       <Faq />
