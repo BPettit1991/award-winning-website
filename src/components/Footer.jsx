@@ -34,9 +34,9 @@ const COLS = [
 ];
 
 const FLAGS = [
-  ["flag-aboriginal.png", "Aboriginal flag", 556],
-  ["flag-tsi.png", "Torres Strait Islander flag", 610],
-  ["flag-progress-pride.png", "Progress Pride flag", 616],
+  ["flag-aboriginal.svg", "Aboriginal flag", 900],
+  ["flag-tsi.svg", "Torres Strait Islander flag", 900],
+  ["flag-progress-pride.svg", "Progress Pride flag", 1080],
 ];
 
 const Footer = () => (
@@ -50,7 +50,7 @@ const Footer = () => (
         <ul className="flags">
           {FLAGS.map(([file, alt, w]) => (
             <li key={file}>
-              <img src={`/img/rc/${file}`} alt={alt} width={w} height="337" loading="lazy" decoding="async" />
+              <img src={`/img/rc/${file}`} alt={alt} width={w} height="600" loading="lazy" decoding="async" />
             </li>
           ))}
         </ul>
