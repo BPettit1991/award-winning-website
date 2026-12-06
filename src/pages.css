@@ -880,3 +880,72 @@ html.inner:has(.page-legacy main > .prose) .backdrop {
 html.inner:has(.page-legacy main > .prose) .page-legacy .prose {
   --sheet: rgb(255 255 255 / 0.8);
 }
+
+/* pricing: the whole price table, in the page */
+.price-table-wrap {
+  margin: 1.5rem 0 1.25rem;
+  border: 1px solid rgb(45 20 60 / 0.16);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.85);
+  overflow: hidden;
+}
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #2a1633;
+  font-size: 1.05rem;
+}
+.price-table th,
+.price-table td {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  vertical-align: top;
+}
+.price-table thead th {
+  background: rgb(45 20 60 / 0.1);
+  font-size: 0.95rem;
+}
+.price-table tbody tr + tr {
+  border-top: 1px solid rgb(45 20 60 / 0.12);
+}
+.price-table tbody th {
+  font-weight: 700;
+}
+.price-table td {
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: right;
+}
+.price-table thead th:last-child {
+  text-align: right;
+}
+.price-code,
+.price-desc {
+  display: block;
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: #5b4763;
+}
+.price-code {
+  font-weight: 600;
+  margin-bottom: 0.15rem;
+}
+.price-desc {
+  margin-top: 0.2rem;
+  font-size: 0.95rem;
+}
+.price-note {
+  max-width: 70ch;
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+}
+@media (max-width: 480px) {
+  .price-table th,
+  .price-table td {
+    padding: 0.85rem 0.9rem;
+  }
+  .price-table td {
+    font-size: 0.95rem;
+    padding-left: 0;
+  }
+}

@@ -308,6 +308,45 @@ const corrected = (slug, main) =>
     return html.replace(from, () => to);
   }, main);
 
+// The pricing page shows the whole price table, read from the printable price guide so the two always
+// carry the same figures. It is a real table, so screen readers and search engines can read it in place.
+const priceTable = async () => {
+  const guide = await readFile(resolve(root, "public/price-guide.html"), "utf8");
+  const rows = [...guide.matchAll(/<div class="grp">\s*<span class="code">([^<]+)<\/span>\s*<div>\s*<p class="name">([^<]+)<\/p>\s*<p class="desc">([^<]+)<\/p>\s*<\/div>\s*<span class="rate">([^<]+)<\/span>/g)];
+  const note = guide.match(/<strong>Please note:<\/strong>([^<]+)</)?.[1].trim();
+  const small = guide.match(/<footer[^>]*>\s*<p[^>]*>([^<]+)<\/p>/)?.[1].trim();
+  if (rows.length < 8 || guide.split('<div class="grp">').length - 1 !== rows.length || !note || !small) throw new Error("prerender: could not read the price table from price-guide.html");
+  return `<section class="section" aria-labelledby="table-h">
+    <div class="section-inner" style="max-width:980px">
+      <h2 id="table-h" class="faq-title">The full price table.</h2>
+      <p class="faq-intro">These are the national NDIS price limits for 2026\u201327, the most any provider can charge. Your actual supports depend on your plan, and you approve a service agreement before we begin.</p>
+      <div class="price-table-wrap">
+        <table class="price-table">
+          <caption class="visually-hidden">NDIS price limits for each support Rainbow Connections is registered to provide, 2026\u201327</caption>
+          <thead><tr><th scope="col">Support</th><th scope="col">Price limit</th></tr></thead>
+          <tbody>
+            ${rows.map(([, code, name, desc, rate]) => `<tr><th scope="row"><span class="price-code">NDIS ${code}</span>${name.trim()}<span class="price-desc">${desc.trim()}</span></th><td>${rate.trim()}</td></tr>`).join("\n            ")}
+          </tbody>
+        </table>
+      </div>
+      <p class="price-note"><strong>Please note:</strong> ${note}</p>
+      <p class="price-note">${small}</p>
+    </div>
+  </section>
+
+  `;
+};
+const withPriceTable = async (main) => {
+  const anchor = '<section class="section" aria-labelledby="dl-h">';
+  const old = ["Download the full price guide", "A clean, printable summary of our supports", "View &amp; download price guide"];
+  if (main.split(anchor).length !== 2 || old.some((t) => !main.includes(t))) throw new Error("prerender: the pricing page's download block has moved");
+  return main
+    .replace(anchor, (await priceTable()) + anchor)
+    .replace(old[0], "Want a copy to keep?")
+    .replace(old[1], "A clean, printable copy of the table above")
+    .replace(old[2], "Open the printable price guide");
+};
+
 // Home page
 const homePath = resolve(dist, "index.html");
 const home = await readFile(homePath, "utf8");
@@ -363,6 +402,7 @@ if (new Set(pages.map((p) => p.slug)).size !== pages.length)
 for (const page of pages) {
   if (page.slug === "services")
     page.main = services.withServiceLinks(page.main);
+  if (page.slug === "pricing") page.main = await withPriceTable(page.main);
   if (page.slug === "get-support")
     page.main = withoutSnippetLeaks(withConsentBox(page.main));
   page.main = sized(withRainbowWord(page.slug, corrected(page.slug, page.main)));
