@@ -60,7 +60,7 @@ const cookies = pick(about, /<\/footer>\s*([\s\S]*?)\s*<\/body>/).replace(/<scri
 if (!cookies.includes('id="cookie-banner"')) throw new Error("import-site: cookie notice not found");
 await writeFile(resolve(root, "site/cookies.html"), cookies + "\n");
 
-// One word of each Easy Read heading is in rainbow lettering, like every other page heading.
+// One word of each Easy Read and price guide heading is in rainbow lettering, like every other page heading.
 const ER_RAINBOW = {
   "easy-read-about.html": "us",
   "easy-read-affirming-care.html": "yourself",
@@ -73,12 +73,14 @@ const ER_RAINBOW = {
   "easy-read-safeguarding.html": "safe",
   "easy-read-services.html": "do",
   "easy-read-your-rights.html": "rights",
-  "easy-read.html": "Easy Read"
+  "easy-read.html": "Easy Read",
+  "price-guide.html": "Price guide"
 };
 const ER_RAINBOW_CSS = `
-/* Easy Read page headings: one word in rainbow lettering, in deep tones that hold 3:1 on the light page. */
+/* Easy Read and price guide headings: one word in rainbow lettering, in deep tones that hold 3:1 on the
+   light page. Printed copies and forced-colour modes get plain text. */
 .er-rainbow{background:linear-gradient(90deg,#d6246e,#d9480f,#b86e00,#2b8a3e,#1971c2,#862e9c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:.08em .04em .14em;margin:-.08em -.04em -.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-@media (forced-colors:active){.er-rainbow{background:none;-webkit-text-fill-color:currentColor}}
+@media print,(forced-colors:active){.er-rainbow{background:none;-webkit-text-fill-color:currentColor}}
 `;
 const erRainbow = (file, html) => {
   const word = ER_RAINBOW[file];
