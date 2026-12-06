@@ -4,7 +4,9 @@
    {"ok":false,"error":"..."} → failure with the flow's message shown inline.
    The flow answers CORS preflight and pins Access-Control-Allow-Origin to
    https://rainbowconnections.com.au, so local previews show the error state by design.
-   No data is stored on this web server. */
+   No data is stored on this web server.
+   Sending needs the consent box ticked; the consent record's reference travels in the message field,
+   which the backend already stores, so no change to the flow is needed for it. */
 (function () {
   'use strict';
 
@@ -20,7 +22,8 @@
   var resetBtn = document.getElementById('enquiry-reset');
   var fieldErrs = {
     name: document.getElementById('err-name'),
-    email: document.getElementById('err-email')
+    email: document.getElementById('err-email'),
+    consent: document.getElementById('err-consent')
   };
 
   function clearErrors() {
@@ -62,7 +65,19 @@
       var bad = fieldError('email', 'Please enter a valid email address so we can reply.');
       if (!firstInvalid) firstInvalid = bad;
     }
+    /* Consent is required before anything is sent. The box is never ticked for the visitor. */
+    if (!form.consent || !form.consent.checked) {
+      var noConsent = fieldError('consent', 'Please tick the box to let us use these details to reply to you.');
+      if (!firstInvalid) firstInvalid = noConsent;
+    }
     if (firstInvalid) { firstInvalid.focus(); return; }
+
+    /* Write the consent record, then carry its reference inside the enquiry so the two can be matched. */
+    var consentAt = new Date().toISOString();
+    var consent = window.RCConsent ? window.RCConsent.record('enquiry-form', { agreed: true }) : null;
+    var consentNote = '[Consent: agreed on the enquiry form at ' + consentAt +
+      (consent ? ', wording ' + consent.version + ', reference ' + consent.consentId : '') + ']';
+    var message = form.message.value.trim();
 
     var payload = {
       name: name,
@@ -71,7 +86,7 @@
       phone: form.phone.value.trim(),
       role: (form.querySelector('input[name="role"]:checked') || {}).value || 'participant',
       plan: form.plan.value,
-      message: form.message.value.trim(),
+      message: (message ? message + '\n\n' : '') + consentNote,
       website: ''
     };
 

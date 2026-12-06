@@ -71,7 +71,12 @@ for (const f of asIs) {
 const css = await readFile(resolve(src, "css/main.css"), "utf8");
 note(css);
 await writeFile(resolve(pub, "css/main.css"), css);
-for (const f of await readdir(resolve(src, "js"))) await copyFile(resolve(src, "js", f), resolve(pub, "js", f));
+// main.js and enquiry.js have been changed here to use the consent tracker (public/js/consent.js), so a
+// re-import must not put the live site's older copies back over them.
+const keepOurs = new Set(["main.js", "enquiry.js"]);
+for (const f of await readdir(resolve(src, "js"))) {
+  if (!keepOurs.has(f)) await copyFile(resolve(src, "js", f), resolve(pub, "js", f));
+}
 for (const img of used) {
   if (!existsSync(resolve(src, img))) throw new Error(`import-site: ${img} is referenced but missing`);
   await mkdir(dirname(resolve(pub, img)), { recursive: true });

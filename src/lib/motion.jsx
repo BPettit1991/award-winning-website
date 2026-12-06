@@ -12,8 +12,18 @@ const readPaused = () => {
     return false;
   }
 };
+// The choice is only remembered between visits when the visitor has switched on "Preferences" in the
+// cookie settings. Without that it still works, for this visit only.
+const mayRemember = () => {
+  try {
+    return Boolean(JSON.parse(window.localStorage.getItem("rc_cookie_consent_v1") || "null")?.preferences);
+  } catch {
+    return false;
+  }
+};
 const writePaused = (paused) => {
   try {
+    if (!mayRemember()) return;
     window.localStorage.setItem(KEY, paused ? "1" : "0");
   } catch {
     // nothing to do: the in-memory state still applies

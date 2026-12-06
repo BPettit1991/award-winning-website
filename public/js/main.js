@@ -156,38 +156,13 @@
   function readConsent() {
     try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
   }
-  /* Consent audit log — fire-and-forget; the banner never waits on or surfaces this.
-     Payload is non-identifying: random browser-local ID only, no name/email/IP. */
-  var CONSENT_LOG = 'https://defaultdeefe0b452b34afe877612784d9f11.89.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/11/workflows/c37c0d4496364626b41e66a2bf4012ba/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=zfFpUo5fClMaWVEbDQsuYctGJPHFmHj-QsR7qBlozJQ';
-  function consentId() {
-    try {
-      var id = localStorage.getItem('rc_consent_id');
-      if (!id) {
-        id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
-          : 'rc-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
-        localStorage.setItem('rc_consent_id', id);
-      }
-      return id;
-    } catch (e) { return 'rc-anon'; }
-  }
-  function logConsent(analytics) {
-    try {
-      fetch(CONSENT_LOG, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          consentId: consentId(),
-          choice: analytics ? 'all' : 'essential',
-          version: 'v1',
-          page: location.pathname,
-          timestamp: new Date().toISOString()
-        })
-      }).catch(function () {});
-    } catch (e) {}
-  }
-  function persist(analytics, preferences) {
+  /* Consent records are written by js/consent.js (window.RCConsent): one shared log for cookie choices
+     and form consent, with retries. Nothing here waits on it. */
+  function persist(analytics, preferences, action) {
     try { localStorage.setItem(KEY, JSON.stringify({ analytics: analytics, preferences: preferences, ts: Date.now() })); } catch (e) {}
-    logConsent(analytics);
+    /* Turning preferences off also forgets the remembered choices it covered. */
+    if (!preferences) { try { localStorage.removeItem('rc-motion-paused'); } catch (e) {} }
+    if (window.RCConsent) window.RCConsent.record('cookies', { analytics: analytics, preferences: preferences, action: action });
   }
   function closeAll() {
     if (banner) banner.hidden = true;
@@ -211,9 +186,9 @@
   document.querySelectorAll('[data-cookie]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var action = btn.getAttribute('data-cookie');
-      if (action === 'accept') { persist(true, true); closeAll(); }
-      else if (action === 'reject') { persist(false, false); closeAll(); }
-      else if (action === 'save') { persist(!!(cbAnalytics && cbAnalytics.checked), !!(cbPreferences && cbPreferences.checked)); closeAll(); }
+      if (action === 'accept') { persist(true, true, 'accept all'); closeAll(); }
+      else if (action === 'reject') { persist(false, false, 'reject non-essential'); closeAll(); }
+      else if (action === 'save') { persist(!!(cbAnalytics && cbAnalytics.checked), !!(cbPreferences && cbPreferences.checked), 'save choices'); closeAll(); }
       else if (action === 'customise') { openModal(); }
       else if (action === 'close') { closeAll(); }
     });

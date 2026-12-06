@@ -28,8 +28,23 @@ const cookies = await readFile(resolve(root, "site/cookies.html"), "utf8");
 const tail = (scripts) =>
   [
     `<div class="legacy cookie-host"><div class="theme-dark interior">\n${cookies}</div></div>`,
-    ...["js/main.js", ...scripts].map((src) => `<script src="${src}" defer></script>`),
+    ...["js/consent.js", "js/main.js", ...scripts].map((src) => `<script src="${src}" defer></script>`),
   ].join("\n    ");
+
+// The enquiry form collects personal details, so it carries a consent box that must be ticked before
+// anything is sent (js/enquiry.js enforces it and js/consent.js records it). It is added here, not in the
+// imported page, so a fresh import cannot drop it. The build fails if the form has moved.
+const consentBox = `<div class="consent-check">
+            <label for="f-consent"><input id="f-consent" name="consent" type="checkbox" required aria-describedby="err-consent"> <span>I agree to Rainbow Connections collecting and using the details in this form to reply to my enquiry, as set out in the <a href="privacy.html">privacy policy</a>. If I am sharing someone else's details, I have their OK to do so. <span style="color:var(--berry)">*</span></span></label>
+            <p class="field-error" id="err-consent" role="alert" hidden></p>
+          </div>
+
+          `;
+const withConsentBox = (main) => {
+  const anchor = '<p class="form-error" id="enquiry-error"';
+  if (main.split(anchor).length !== 2) throw new Error("prerender: could not place the consent box on the enquiry form");
+  return main.replace(anchor, consentBox + anchor);
+};
 
 // Home page
 const homePath = resolve(dist, "index.html");
@@ -50,6 +65,7 @@ need(template, ["__TITLE__", "__DESCRIPTION__", "__ROOT__", "<!--app-->", "<!--h
 const files = (await readdir(resolve(root, "site/pages"))).filter((f) => f.endsWith(".json"));
 for (const file of files) {
   const page = JSON.parse(await readFile(resolve(root, "site/pages", file), "utf8"));
+  if (page.slug === "get-support") page.main = withConsentBox(page.main);
   const url = `${SITE}/${page.slug}.html`;
   const head = [
     legacyCss,
