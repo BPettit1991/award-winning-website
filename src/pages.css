@@ -120,6 +120,75 @@ html.inner .page-legacy .lcard p {
   line-height: 1.55;
 }
 
+/* Jump links at the top of the long pages: plain text links instead of pills. The coloured dot becomes a
+   short bar under each label that stretches to full width when the link is pointed at or focused. */
+html.inner .page-legacy .jump-nav {
+  gap: 0.25rem clamp(1.5rem, 3vw, 2.5rem);
+}
+html.inner .page-legacy .jump-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 0 0.875rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  clip-path: none;
+  font-family: var(--display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+html.inner .page-legacy .jump-nav a::before {
+  content: none;
+}
+html.inner .page-legacy .jump-nav a::after {
+  content: "\2193";
+  position: static;
+  inset: auto;
+  width: auto;
+  height: auto;
+  border: 0;
+  background: none;
+  clip-path: none;
+  font-family: var(--body);
+  font-weight: 400;
+  color: rgb(255 255 255 / 0.6);
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.3s ease;
+}
+html.inner .page-legacy .jump-nav .jn-dot {
+  position: absolute;
+  inset: auto 0 0.375rem;
+  width: auto;
+  height: 3px;
+  margin: 0;
+  border-radius: 2px;
+  transform: scaleX(0.22);
+  transform-origin: left;
+  animation: none;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html.inner .page-legacy .jump-nav a:is(:hover, :focus-visible) {
+  background: none;
+  color: #fff;
+}
+html.inner .page-legacy .jump-nav a:is(:hover, :focus-visible) .jn-dot {
+  transform: scaleX(1);
+}
+html.inner .page-legacy .jump-nav a:is(:hover, :focus-visible)::after {
+  transform: translateY(0.25rem);
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.inner .page-legacy .jump-nav .jn-dot,
+  html.inner .page-legacy .jump-nav a::after {
+    transition: none;
+  }
+}
+
 /* Services: each support is a wide row with its name in very large type. */
 html.inner .page-legacy .svc-article {
   padding: clamp(2rem, 4.5vw, 3.5rem) 0;
