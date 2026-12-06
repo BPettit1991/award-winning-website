@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { GUIDES, HERO_SIGN, LINKS, NAV, SITE } from "../content";
 import NeonSign from "./NeonSign";
 
@@ -8,6 +8,23 @@ import NeonSign from "./NeonSign";
 const Header = ({ current = "", easyRead = LINKS.easyRead }) => {
   // The Guides list and the phone menu open without any script. This only tidies up: Escape or a click
   // elsewhere closes them, and Escape hands the keyboard back to the button that opened them.
+  // On the home page the small sign in the bar is not seen until the big one has flown up, so its
+  // files wait until the first screen has loaded (or the first scroll) and do not compete with it.
+  const [signReady, setSignReady] = useState(current !== "index.html");
+  useEffect(() => {
+    if (signReady) return undefined;
+    const show = () => setSignReady(true);
+    if (document.readyState === "complete" || window.scrollY > 0) {
+      show();
+      return undefined;
+    }
+    window.addEventListener("load", show, { once: true });
+    window.addEventListener("scroll", show, { once: true, passive: true });
+    return () => {
+      window.removeEventListener("load", show);
+      window.removeEventListener("scroll", show);
+    };
+  }, [signReady]);
   const guides = useRef(null);
   const menu = useRef(null);
   useEffect(() => {
@@ -52,7 +69,7 @@ const Header = ({ current = "", easyRead = LINKS.easyRead }) => {
           <img src="/img/rc/RC_logo.webp" alt="" width="400" height="200" />
           {HERO_SIGN && (
             <span className="brand-sign">
-              <NeonSign decorative small />
+              {signReady && <NeonSign decorative small />}
             </span>
           )}
         </a>

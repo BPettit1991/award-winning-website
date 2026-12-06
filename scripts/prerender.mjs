@@ -47,6 +47,21 @@ const fill = (template, values) =>
 // The live site's stylesheet (fenced to .legacy), its cookie notice and the script that runs both.
 // The inner <div> stands in for the old <body class="theme-dark interior">.
 const legacyCss = '<link rel="stylesheet" href="css/legacy.css" />';
+// The three font files every page draws its first screen with. The browser only learns about them
+// once the stylesheet has arrived, so they are named in the page itself and fetched alongside it.
+const fontPreload = (await readdir(resolve(dist, "assets")))
+  .filter((f) =>
+    /^(hanken-grotesk-latin-wght-normal|poppins-latin-(600|800)-normal)-.*\.woff2$/.test(
+      f,
+    ),
+  )
+  .map(
+    (f) =>
+      `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`,
+  )
+  .join("\n    ");
+if (fontPreload.split("\n").length !== 3)
+  throw new Error("prerender: expected three font files to preload");
 const cookies = await readFile(resolve(root, "site/cookies.html"), "utf8");
 const tail = (scripts) =>
   [
@@ -499,7 +514,7 @@ await writeFile(
   fill(home, {
     "<!--app-->": body,
     "<!--jsonld-->": ld,
-    "<!--head-->": legacyCss,
+    "<!--head-->": `${fontPreload}\n    ${legacyCss}`,
     "<!--tail-->": tail([]),
   }),
 );
@@ -598,7 +613,7 @@ for (const page of pages) {
     __DESCRIPTION__: attr(page.description),
     __ROOT__: rootAttrs,
     "<!--app-->": renderPage(page),
-    "<!--head-->": head,
+    "<!--head-->": `${fontPreload}\n    ${head}`,
     "<!--tail-->": tail(page.scripts),
   });
   if (!html.includes("<h1"))
