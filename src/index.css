@@ -1611,3 +1611,40 @@ html[data-motion="on"] .wordmark {
   --plum: #d6246e;
   --plum-pressed: #b01b5a;
 }
+
+/* Buttons are squircles: a rounded square with smoothly curved corners, not a pill.
+   Browsers without corner-shape get an ordinary rounded rectangle of about the same look. */
+.btn,
+.bar-menu summary,
+.track-nav button,
+.dock a,
+.dock button,
+html .legacy .btn,
+html .legacy .btn-gold,
+html .legacy .btn-soft,
+html .legacy .cbtn-solid,
+html .legacy .cbtn-soft {
+  border-radius: 0.9rem;
+}
+.dock {
+  border-radius: 1.25rem;
+}
+@supports (corner-shape: squircle) {
+  .btn,
+  .bar-menu summary,
+  .track-nav button,
+  .dock a,
+  .dock button,
+  html .legacy .btn,
+  html .legacy .btn-gold,
+  html .legacy .btn-soft,
+  html .legacy .cbtn-solid,
+  html .legacy .cbtn-soft {
+    border-radius: 1.5rem;
+    corner-shape: squircle;
+  }
+  .dock {
+    border-radius: 2rem;
+    corner-shape: squircle;
+  }
+}
