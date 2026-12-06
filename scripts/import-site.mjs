@@ -66,9 +66,10 @@ for (const d of ["css", "js", "images", "images/team"]) await mkdir(resolve(pub,
 for (const f of asIs) {
   const html = await readFile(resolve(src, f), "utf8");
   note(html);
-  await writeFile(resolve(pub, f), html);
+  await writeFile(resolve(pub, f), html.replace(/&family=JetBrains\+Mono:wght@[0-9;]*/, ""));
 }
-const css = await readFile(resolve(src, "css/main.css"), "utf8");
+// The monospaced number face is not used here: codes and figures take the body face.
+const css = (await readFile(resolve(src, "css/main.css"), "utf8")).replace(/--font-mono:[^;}]*/, "--font-mono:var(--font-body)");
 note(css);
 await writeFile(resolve(pub, "css/main.css"), css);
 // main.js and enquiry.js have been changed here to use the consent tracker (public/js/consent.js), so a

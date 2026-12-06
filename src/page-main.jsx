@@ -3,7 +3,6 @@ import { hydrateRoot } from "react-dom/client";
 import "@fontsource/poppins/600.css";
 import "@fontsource/poppins/800.css";
 import "@fontsource-variable/hanken-grotesk";
-import "@fontsource-variable/jetbrains-mono";
 import Page from "./Page.jsx";
 import "./index.css";
 import "./pages.css";

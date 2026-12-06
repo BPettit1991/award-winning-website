@@ -17,7 +17,7 @@
   --mauve: #cc78b4;
   --display: "Poppins", system-ui, sans-serif;
   --body: "Hanken Grotesk Variable", system-ui, sans-serif;
-  --mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --mono: var(--body);
   /* Two rainbows: deep tones that hold 3:1 on the light studio, bright brand tones for dark rooms.
      Each ends on its first colour so the pan loops without a seam. */
   --rainbow-deep: linear-gradient(90deg, #d6246e, #d9480f, #b86e00, #2b8a3e, #1971c2, #862e9c, #d6246e);

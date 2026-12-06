@@ -799,7 +799,7 @@ html.inner .page-legacy :is(.page-eyebrow, .spectrum-bar, .svc-bar) {
 }
 
 /* Numbers use the same typefaces as the home page: phone numbers and other figures in the text face,
-   prices in the heading face. Only the small NDIS code labels stay in the mono face, as they do on home. */
+   prices in the heading face. No monospaced face is used anywhere on the site. */
 html.inner .page-legacy,
 html.inner .cookie-host {
   --font-mono: var(--body);
