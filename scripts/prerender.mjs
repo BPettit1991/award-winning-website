@@ -8,6 +8,7 @@
 import { readFile, writeFile, readdir, rm } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
+import { buildServicePages } from "./service-pages.mjs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { resolve, dirname } from "node:path";
 
@@ -302,10 +303,21 @@ need(
 const files = (await readdir(resolve(root, "site/pages"))).filter((f) =>
   f.endsWith(".json"),
 );
-for (const file of files) {
-  const page = JSON.parse(
-    await readFile(resolve(root, "site/pages", file), "utf8"),
-  );
+const services = await buildServicePages({ root, site: SITE, attr });
+const pages = [
+  ...(await Promise.all(
+    files.map(async (file) => ({
+      ...JSON.parse(await readFile(resolve(root, "site/pages", file), "utf8")),
+      source: `site/pages/${file}`,
+    })),
+  )),
+  ...services.pages,
+];
+if (new Set(pages.map((p) => p.slug)).size !== pages.length)
+  throw new Error("prerender: two pages share an address");
+for (const page of pages) {
+  if (page.slug === "services")
+    page.main = services.withServiceLinks(page.main);
   if (page.slug === "get-support")
     page.main = withoutSnippetLeaks(withConsentBox(page.main));
   page.main = sized(withRainbowWord(page.slug, page.main));
@@ -348,8 +360,9 @@ for (const file of files) {
   if (!page.robots?.includes("noindex"))
     sitemap.push({
       loc: url,
-      lastmod: lastChanged(`site/pages/${file}`),
+      lastmod: lastChanged(page.source),
       priority:
+        page.priority ||
         PRIORITY[page.slug] || (page.slug.startsWith("ndis-") ? 0.6 : 0.4),
     });
 }
@@ -448,5 +461,5 @@ await writeFile(
 await rm(templatePath);
 await rm(resolve(root, "dist-ssr"), { recursive: true });
 console.log(
-  `prerendered the home page and ${files.length} other pages into ${dist}; sitemap lists ${sitemap.length} pages`,
+  `prerendered the home page and ${pages.length} other pages into ${dist}; sitemap lists ${sitemap.length} pages`,
 );
