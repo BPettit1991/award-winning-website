@@ -183,10 +183,10 @@ a {
 .brand-sign {
   position: absolute;
   top: 50%;
-  left: 50%;
-  height: 112%;
+  left: -0.25rem;
+  height: 150%;
   aspect-ratio: 1800 / 1034;
-  translate: -50% -50%;
+  translate: 0 -50%;
   visibility: hidden;
 }
 html[data-docked="true"] .brand-sign {
