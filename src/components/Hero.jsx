@@ -32,6 +32,28 @@ const Clouds = () => {
   );
 };
 
+// As the first screen scrolls away the sign flies up into the header and takes the logo's place.
+// The big sign is moved by transform toward the header slot; once it lands, the small copy that
+// lives in the header takes over, so nothing has to chase the scroll position after that.
+const dock = (hero) => {
+  const root = document.documentElement;
+  const stage = hero.querySelector(".stage");
+  const slot = document.querySelector(".brand-sign");
+  if (!HERO_SIGN || !stage || !slot) return;
+  const from = stage.getBoundingClientRect();
+  const to = slot.getBoundingClientRect();
+  // land before the sign's own place has scrolled out of view, so it never leaves the screen on the way
+  const span = Math.max(120, from.top + window.scrollY + from.height * 0.35 - to.bottom);
+  const t = Math.min(Math.max(window.scrollY / span, 0), 1);
+  const moving = root.dataset.motion === "on";
+  const e = moving ? t * t * (3 - 2 * t) : t < 1 ? 0 : 1;
+  stage.style.setProperty("--tx", `${((to.left + to.width / 2 - (from.left + from.width / 2)) * e).toFixed(1)}px`);
+  stage.style.setProperty("--ty", `${((to.top + to.height / 2 - (from.top + from.height / 2)) * e).toFixed(1)}px`);
+  stage.style.setProperty("--s", (1 + (to.width / from.width - 1) * e).toFixed(4));
+  root.style.setProperty("--dock", e.toFixed(3));
+  root.dataset.docked = t >= 1 ? "true" : "false";
+};
+
 const Hero = () => {
   const section = useRef(null);
   const progress = useRef(0);
@@ -42,9 +64,7 @@ const Hero = () => {
       const el = section.current;
       const span = el.offsetHeight - window.innerHeight;
       progress.current = span > 0 ? Math.min(Math.max(-el.getBoundingClientRect().top / span, 0), 1) : 0;
-      // The sign eases back as the first screen scrolls away.
-      const away = Math.min(Math.max(window.scrollY / window.innerHeight, 0), 1);
-      el.style.setProperty("--p", away.toFixed(3));
+      dock(el);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });

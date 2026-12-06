@@ -159,9 +159,38 @@ a {
   gap: 2rem;
   padding: 1rem var(--gutter);
 }
-.brand img {
+.brand {
+  position: relative;
+  display: block;
+}
+.brand > img {
   height: 4.5rem;
   width: auto;
+}
+/* neon hero: the bar stays with you, dark so the sign can sit in it */
+.bar-night {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgb(22 10 29 / 0.9);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: #fff;
+}
+.bar-night .brand > img {
+  opacity: calc(1 - var(--dock, 0));
+}
+.brand-sign {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 112%;
+  aspect-ratio: 1800 / 1034;
+  translate: -50% -50%;
+  visibility: hidden;
+}
+html[data-docked="true"] .brand-sign {
+  visibility: visible;
 }
 .bar nav ul {
   display: flex;
@@ -396,12 +425,23 @@ html[data-motion="on"] .aurora i {
 .neon-sheen {
   display: none;
 }
+/* the flight to the header: Hero.jsx sets the offsets, the header copy takes over on landing */
+.hero-film .stage {
+  position: relative;
+  z-index: 40;
+}
+html[data-motion="on"] .stage > .neon {
+  transform: translate(var(--tx, 0), var(--ty, 0)) scale(var(--s, 1));
+  will-change: transform;
+}
+html[data-motion="on"][data-docked="true"] .stage > .neon {
+  visibility: hidden;
+}
 /* The sign strikes after the clouds part, one piece at a time, then warms from a pale hum to full colour.
    Once lit it never sits still: each piece flutters and each glow breathes and shifts hue on its own
    clock, and a band of brighter light keeps travelling through the glass.
    The three words strike with a single false start each, well under three flashes in any second. */
 html[data-motion="on"] .neon {
-  transform: translateY(calc(var(--p, 0) * 9vh)) scale(calc(1 - var(--p, 0) * 0.14));
   animation: neon-warm 5s 2.3s both;
 }
 html[data-motion="on"] .neon-part {
@@ -548,7 +588,7 @@ html[data-motion="on"] .neon-glow {
   display: none;
   position: absolute;
   inset: 0;
-  z-index: 3;
+  z-index: 50;
   overflow: clip;
   pointer-events: none;
 }
@@ -1228,7 +1268,7 @@ html[data-motion="on"] .wordmark {
   .bar nav {
     display: none;
   }
-  .brand img {
+  .brand > img {
     height: 3.5rem;
   }
   .hero-pin {

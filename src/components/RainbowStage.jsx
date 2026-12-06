@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { HERO_SIGN, RAINBOW } from "../content";
 import { useMotion } from "../lib/motion";
+import NeonSign from "./NeonSign";
 
 const BALLOONS = [
   [-4.3, 4.3, -1.6, 4], [-2.9, 5.5, -2.4, 0], [-4.9, 6.2, -3.0, 2], [4.3, 4.1, -1.4, 5],
@@ -22,27 +23,6 @@ const Poster = () => (
       />
     ))}
   </svg>
-);
-
-// The logo as a neon sign. Unlit glass sits underneath; each part lights on its own clock (see index.css).
-const at = ([x, y, w]) => ({ left: `${x}%`, top: `${y}%`, width: `${w}%` });
-const NeonSign = () => (
-  <div className="neon" role="img" aria-label={HERO_SIGN.label}>
-    <img className="neon-off" src={`${HERO_SIGN.dir}off.webp`} alt="" width={HERO_SIGN.width} height={HERO_SIGN.height} />
-    {HERO_SIGN.parts.map((p) => (
-      <span
-        key={p.id}
-        className={p.blip ? "neon-part neon-blip" : "neon-part"}
-        style={{ "--d": `${p.at}s`, "--f": `${p.flutter}s`, "--g": `${p.breathe}s` }}
-      >
-        <img className="neon-glow" src={`${HERO_SIGN.dir}${p.id}-glow.webp`} alt="" style={at(p.glow)} />
-        <img className="neon-tube" src={`${HERO_SIGN.dir}${p.id}.webp`} alt="" style={at(p.tube)} />
-      </span>
-    ))}
-    <span className="neon-sheen" style={{ "--mask": `url(${HERO_SIGN.dir}off.webp)` }}>
-      <i />
-    </span>
-  </div>
 );
 
 const RainbowStage = ({ progressRef }) => {
