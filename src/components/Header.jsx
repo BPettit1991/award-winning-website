@@ -49,7 +49,7 @@ const Header = ({ current = "", easyRead = LINKS.easyRead }) => {
           href={LINKS.home}
           aria-label={`${SITE.name}, home`}
         >
-          <img src="/img/rc/RC_logo.png" alt="" width="400" height="200" />
+          <img src="/img/rc/RC_logo.webp" alt="" width="400" height="200" />
           {HERO_SIGN && (
             <span className="brand-sign">
               <NeonSign decorative small />

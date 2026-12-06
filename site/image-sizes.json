@@ -139,6 +139,10 @@
   400,
   200
  ],
+ "img/rc/RC_logo.webp": [
+  400,
+  200
+ ],
  "img/rc/acon-welcome-here.png": [
   150,
   238
@@ -186,6 +190,38 @@
  "img/rc/neon/band4.webp": [
   502,
   198
+ ],
+ "img/rc/neon/md/band1.webp": [
+  516,
+  199
+ ],
+ "img/rc/neon/md/band2.webp": [
+  471,
+  195
+ ],
+ "img/rc/neon/md/band3.webp": [
+  383,
+  156
+ ],
+ "img/rc/neon/md/band4.webp": [
+  279,
+  110
+ ],
+ "img/rc/neon/md/tag.webp": [
+  638,
+  50
+ ],
+ "img/rc/neon/md/wings.webp": [
+  954,
+  192
+ ],
+ "img/rc/neon/md/word1.webp": [
+  725,
+  196
+ ],
+ "img/rc/neon/md/word2.webp": [
+  890,
+  297
  ],
  "img/rc/neon/off.webp": [
   1800,
@@ -282,6 +318,10 @@
  "img/rc/team-dog-in-hat.jpg": [
   900,
   600
+ ],
+ "img/rc/team-full-1000.jpg": [
+  1000,
+  405
  ],
  "img/rc/team-full.jpg": [
   2095,

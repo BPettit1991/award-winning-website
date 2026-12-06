@@ -91,6 +91,8 @@ const ColourReveal = () => {
           <img
             className="reveal-grey"
             src={SRC}
+            srcSet={`${SRC.replace(".jpg", "-1000.jpg")} 1000w, ${SRC} 2095w`}
+            sizes="(max-width: 700px) 100vw, 1200px"
             alt={ALT}
             width="2095"
             height="848"
@@ -100,6 +102,8 @@ const ColourReveal = () => {
           <img
             className="reveal-colour"
             src={SRC}
+            srcSet={`${SRC.replace(".jpg", "-1000.jpg")} 1000w, ${SRC} 2095w`}
+            sizes="(max-width: 700px) 100vw, 1200px"
             alt=""
             aria-hidden="true"
             width="2095"

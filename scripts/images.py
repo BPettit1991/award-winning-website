@@ -42,16 +42,27 @@ for folder, _, files in os.walk(PUB):
                 os.remove(tmp)
         sizes[os.path.relpath(path, PUB).replace(os.sep, "/")] = list(im.size)
 
-# The header shows the neon sign at a fraction of the hero's size, so it gets its own small copies.
+# The neon sign is drawn 1800px wide but shown far smaller: about 585px in the hero and a third of that
+# in the header. "md" is what phones and ordinary screens get in the hero, "sm" is the header copy.
+# The glows are already tiny and go soft if shrunk, and the unlit glass does not compress smaller at
+# "md", so those keep the full file there.
 NEON = os.path.join(PUB, "img", "rc", "neon")
-os.makedirs(os.path.join(NEON, "sm"), exist_ok=True)
-for name in sorted(os.listdir(NEON)):
-    # the glows are already tiny and go soft if shrunk
-    if not name.endswith(".webp") or name.endswith("-glow.webp"):
-        continue
-    im = Image.open(os.path.join(NEON, name))
-    small = im.resize((max(1, round(im.width / 3)), max(1, round(im.height / 3))), Image.LANCZOS)
-    small.save(os.path.join(NEON, "sm", name), "WEBP", quality=82, method=6)
+for folder, scale in (("md", 1000 / 1800), ("sm", 1 / 3)):
+    os.makedirs(os.path.join(NEON, folder), exist_ok=True)
+    for name in sorted(os.listdir(NEON)):
+        if not name.endswith(".webp") or name.endswith("-glow.webp") or (folder == "md" and name == "off.webp"):
+            continue
+        im = Image.open(os.path.join(NEON, name))
+        small = im.resize((max(1, round(im.width * scale)), max(1, round(im.height * scale))), Image.LANCZOS)
+        small.save(os.path.join(NEON, folder, name), "WEBP", quality=60 if name == "off.webp" else 82, method=6)
+
+# Small copies of two pictures the home page shows on phones.
+logo = Image.open(os.path.join(PUB, "img", "rc", "RC_logo.png"))
+logo.save(os.path.join(PUB, "img", "rc", "RC_logo.webp"), "WEBP", quality=88, method=6)
+team = Image.open(os.path.join(PUB, "img", "rc", "team-full.jpg"))
+team.resize((1000, round(team.height * 1000 / team.width)), Image.LANCZOS).save(
+    os.path.join(PUB, "img", "rc", "team-full-1000.jpg"), "JPEG", quality=QUALITY, optimize=True, progressive=True
+)
 
 with open(os.path.join(ROOT, "site", "image-sizes.json"), "w") as f:
     json.dump(dict(sorted(sizes.items())), f, indent=1)

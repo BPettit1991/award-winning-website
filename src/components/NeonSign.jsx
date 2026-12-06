@@ -10,6 +10,9 @@ const size = (file) => {
   const [width, height] = SIZES[`img/rc/neon/${file}`];
   return { width, height };
 };
+// The hero sign is at most 585px wide. The widths in srcSet describe the whole sign, not the one piece,
+// so every piece switches file together; the phone figure is set low so phones take the 1000px set.
+const HERO_SIZES = "(max-width: 700px) 60vw, 585px";
 const at = ([x, y, w]) => ({ left: `${x}%`, top: `${y}%`, width: `${w}%` });
 
 // A loose tube: one piece at a time stutters, working round every piece in a shuffled order, with an
@@ -65,6 +68,7 @@ const NeonSign = ({ decorative = false, small = false }) => {
       <img
         className="neon-off"
         src={`${dir}off.webp`}
+        fetchPriority={small ? undefined : "high"}
         alt=""
         width={HERO_SIGN.width}
         height={HERO_SIGN.height}
@@ -89,6 +93,12 @@ const NeonSign = ({ decorative = false, small = false }) => {
           <img
             className="neon-tube"
             src={`${dir}${p.id}.webp`}
+            srcSet={
+              small
+                ? undefined
+                : `${HERO_SIGN.dir}md/${p.id}.webp 1000w, ${HERO_SIGN.dir}${p.id}.webp 1800w`
+            }
+            sizes={small ? undefined : HERO_SIZES}
             alt=""
             {...size(`${p.id}.webp`)}
             style={at(p.tube)}
