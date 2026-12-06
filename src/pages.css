@@ -68,20 +68,17 @@ html.inner .site-footer {
   z-index: 1;
 }
 
-/* About, "Who we are, out loud": three values set as a big editorial list instead of three small cards.
-   Each row has its number, the value in large coloured type, and its sentence beside it. */
+/* About, "Who we are, out loud": three statements set very large, each with its sentence tucked to the
+   right beneath it. The name starts pale and fills with its colour from left to right as it scrolls up the
+   screen; pointing at a row opens the lettering out a little. */
 html.inner [aria-labelledby="who-h"] ul[role="list"] {
   display: block !important;
-  counter-reset: value;
   border-bottom: 1px solid rgb(255 255 255 / 0.28);
 }
 html.inner [aria-labelledby="who-h"] .plum-card {
-  counter-increment: value;
-  display: grid;
-  grid-template-columns: 3rem minmax(0, 5fr) minmax(0, 6fr);
-  gap: 0.5rem clamp(1.25rem, 4vw, 3rem);
-  align-items: baseline;
-  padding: clamp(1.5rem, 3.5vw, 2.5rem) 0;
+  --ink: #ffcc4e;
+  display: block;
+  padding: clamp(1.75rem, 4vw, 3rem) 0;
   border: 0;
   border-top: 1px solid rgb(255 255 255 / 0.28);
   border-radius: 0;
@@ -89,31 +86,59 @@ html.inner [aria-labelledby="who-h"] .plum-card {
   box-shadow: none;
   transform: none;
 }
-html.inner [aria-labelledby="who-h"] .plum-card::before {
-  content: "0" counter(value);
-  font-family: var(--mono);
-  font-size: 0.875rem;
-  color: rgb(255 255 255 / 0.7);
-}
+html.inner [aria-labelledby="who-h"] .plum-card:nth-child(2) { --ink: #f5b6cd; }
+html.inner [aria-labelledby="who-h"] .plum-card:nth-child(3) { --ink: #acd6f2; }
 html.inner [aria-labelledby="who-h"] .plum-card h3 {
+  display: inline;
   margin: 0;
-  font-size: clamp(1.75rem, 3.6vw, 3rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.25rem, 7.2vw, 5.25rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
   overflow-wrap: anywhere;
-  hyphens: manual;
+  color: transparent !important;
+  background: linear-gradient(90deg, var(--ink) 50%, rgb(255 255 255 / 0.32) 50%) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: letter-spacing 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 html.inner [aria-labelledby="who-h"] .plum-card p {
-  margin: 0;
-  max-width: 34rem;
+  margin: 1.25rem 0 0 auto;
+  max-width: 30rem;
   font-size: 1.1875rem;
   line-height: 1.55;
   color: #f1eaf5;
 }
-@media (max-width: 699px) {
-  html.inner [aria-labelledby="who-h"] .plum-card {
-    grid-template-columns: 1fr;
+html.inner [aria-labelledby="who-h"] .plum-card:hover h3 {
+  letter-spacing: -0.01em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html.inner [aria-labelledby="who-h"] .plum-card h3 {
+      animation: who-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 50%;
+    }
+    html.inner [aria-labelledby="who-h"] .plum-card p {
+      animation: who-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 35%;
+    }
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.inner [aria-labelledby="who-h"] .plum-card h3 {
+    transition: none;
+  }
+}
+@keyframes who-fill {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+@keyframes who-rise {
+  from { opacity: 0.25; transform: translateY(1rem); }
+  to { opacity: 1; transform: none; }
 }
 
 /* About, "Our three values": open columns with the value in large type. Pointing at or tapping one
@@ -203,17 +228,23 @@ html.inner [aria-labelledby="values2-h"] .section-inner > div:has(.tcard:hover) 
   35%, 65% { transform: scaleX(1); }
 }
 
-/* About, "How we show up": six commitments in two columns, each under a short bar of rainbow colour, ruled lines instead of boxes. */
+/* About, "How we show up": six commitments as a large editorial list. Each row has the commitment in big
+   type beside its sentence. As a row scrolls into the middle of the screen it comes to full strength and a
+   line in its own colour draws across the top; pointing at a row colours the name and nudges it across. */
 html.inner [aria-labelledby="how-h"] .card-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 0 clamp(2rem, 6vw, 5rem);
+  display: block;
+  border-bottom: 1px solid rgb(255 255 255 / 0.2);
 }
 html.inner [aria-labelledby="how-h"] .lcard {
   --tint: #ff7a90;
-  padding: 1.75rem 0 2rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 0.75rem clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem) 0;
   border: 0;
-  border-top: 1px solid rgb(255 255 255 / 0.24);
+  border-top: 1px solid rgb(255 255 255 / 0.2);
   border-radius: 0;
   background: none;
   box-shadow: none;
@@ -226,29 +257,65 @@ html.inner [aria-labelledby="how-h"] .lcard:nth-child(5) { --tint: #7fe7ff; }
 html.inner [aria-labelledby="how-h"] .lcard:nth-child(6) { --tint: #c9a5f5; }
 html.inner [aria-labelledby="how-h"] .lcard::before {
   content: "";
-  display: block;
-  width: 2.75rem;
-  height: 5px;
-  margin-bottom: 1rem;
-  border-radius: 3px;
+  position: absolute;
+  inset: -2px 0 auto;
+  height: 3px;
+  border-radius: 2px;
   background: var(--tint);
+  transform-origin: left;
 }
 html.inner [aria-labelledby="how-h"] .lcard h3 {
-  margin: 0 0 0.5rem;
-  font-size: clamp(1.375rem, 2vw, 1.75rem);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
   color: #fff;
+  transition: color 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 html.inner [aria-labelledby="how-h"] .lcard p {
   margin: 0;
   max-width: 30rem;
-  font-size: 1.125rem;
+  font-size: 1.1875rem;
   line-height: 1.55;
-  color: #e6dcec;
+  color: #f1eaf5;
 }
-@media (max-width: 699px) {
-  html.inner [aria-labelledby="how-h"] .card-grid {
-    grid-template-columns: 1fr !important;
+html.inner [aria-labelledby="how-h"] .lcard:hover h3 {
+  color: var(--tint);
+  transform: translateX(0.75rem);
+}
+@media (max-width: 799px) {
+  html.inner [aria-labelledby="how-h"] .lcard {
+    grid-template-columns: 1fr;
   }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html.inner [aria-labelledby="how-h"] .lcard h3,
+    html.inner [aria-labelledby="how-h"] .lcard p {
+      animation: commitment-turn linear both;
+      animation-timeline: view();
+      animation-range: cover 10% cover 90%;
+    }
+    html.inner [aria-labelledby="how-h"] .lcard::before {
+      animation: commitment-line linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.inner [aria-labelledby="how-h"] .lcard h3 {
+    transition: none;
+  }
+  html.inner [aria-labelledby="how-h"] .lcard:hover h3 {
+    transform: none;
+  }
+}
+@keyframes commitment-turn {
+  0%, 100% { opacity: 0.4; }
+  30%, 70% { opacity: 1; }
+}
+@keyframes commitment-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
