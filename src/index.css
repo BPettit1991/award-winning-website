@@ -335,10 +335,10 @@ html[data-docked="true"] .brand-sign {
 .hero-film .rainbow {
   background-image: var(--rainbow-bright);
 }
-/* on the brand pink: light tones only, so no word fades into the background */
+/* on the brand pink: strong yellow, amber, lime and aqua, each at least 3:1 against it, and no pink to fade away */
 .contact .rainbow,
 .manifesto .rainbow {
-  background-image: linear-gradient(90deg, #fce460, #fff, #d9f0c4, #cfe4fb, #ffd591, #fce460);
+  background-image: linear-gradient(90deg, #fce460, #ffc24d, #c8f560, #7fe7ff, #fce460);
 }
 html[data-motion="on"] .rainbow {
   animation: rainbow-pan 9s linear infinite;
@@ -946,7 +946,7 @@ html[data-motion="on"] .reveal-pin {
   }
 }
 
-/* supports: bright posters on a curve in a dark room */
+/* supports: five names to pick from, one bright poster on show, in a dark room */
 .supports {
   background: var(--night);
   color: #fff;
@@ -966,98 +966,130 @@ html[data-motion="on"] .reveal-pin {
   max-width: 30rem;
   color: #d9cfe0;
 }
-.track {
-  --card: min(27rem, 80vw);
-  display: flex;
-  gap: clamp(1rem, 2.5vw, 2.5rem);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding: 4.5rem calc(50% - var(--card) / 2) 4rem;
-  scrollbar-width: thin;
-  scrollbar-color: #5c4764 transparent;
-  cursor: grab;
-}
-.track:focus-visible {
-  outline-offset: -6px;
-  box-shadow: none;
-}
-.track[data-dragging="true"] {
-  scroll-snap-type: none;
-  cursor: grabbing;
-  user-select: none;
-}
-/* The list item is the snap point and never moves; only the card inside it turns.
-   A transformed snap item shifts its own snap position, which made the track fight itself. */
-.support {
-  flex: 0 0 var(--card);
-  scroll-snap-align: center;
-  display: flex;
-}
-.support-card {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  min-height: 33rem;
-  padding: clamp(1.5rem, 2.2vw, 2.25rem);
-  border-radius: 22px;
-  background: var(--tint);
-  color: var(--ink);
-  transform: perspective(1500px) translateY(calc(var(--a, 0) * var(--a, 0) * 26px))
-    rotateY(calc(var(--d, 0) * -26deg)) rotateZ(calc(var(--d, 0) * 3.5deg))
-    translateZ(calc(var(--a, 0) * -110px));
-  opacity: calc(1 - var(--a, 0) * 0.16);
-}
-.support .codes {
-  font-family: var(--mono);
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-.support h3 {
-  font-size: clamp(2.1rem, 3.1vw, 3rem);
-  line-height: 0.96;
-  margin-bottom: auto;
-  padding-bottom: 2rem;
-}
-.support .blurb {
-  font-weight: 550;
-  line-height: 1.4;
-}
-.support ul {
-  border-top: 2px solid var(--ink);
-  font-size: 1rem;
-}
-.support ul li {
-  padding: 0.5rem 0;
-  border-bottom: 1px solid rgb(42 18 48 / 0.25);
-}
-.track-nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.5rem;
+.picker {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  margin-top: clamp(2.5rem, 6vh, 4.5rem);
   padding-inline: var(--gutter);
 }
-.track-nav p {
-  min-width: 17rem;
-  text-align: center;
+.picker-tabs {
+  display: grid;
+}
+.picker-tabs button {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.1rem 0;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.35rem, 2.3vw, 2.1rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-align: left;
+  color: #b9aec2;
+  cursor: pointer;
+  transition: color 0.15s, padding-left 0.2s;
+}
+.picker-tabs button:last-child {
+  border-bottom: 1px solid rgb(255 255 255 / 0.2);
+}
+.picker-tabs button:hover {
+  color: #fff;
+}
+.picker-tabs button[aria-selected="true"] {
+  color: var(--tint);
+  padding-left: 0.75rem;
+  box-shadow: inset 4px 0 0 var(--tint);
+}
+.picker-num {
   font-family: var(--mono);
-  font-size: 0.9375rem;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #b9aec2;
 }
-.track-nav button {
-  min-height: 2.75rem;
-  padding: 0 1.1rem;
-  border: 2px solid #fff;
-  border-radius: 999px;
-  font-weight: 650;
-  font-size: 1rem;
+.picker-panel {
+  min-height: 27rem;
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+  border-radius: 28px;
+  background: var(--tint);
+  color: var(--ink);
 }
-.track-nav button:hover:not(:disabled) {
-  background: #fff;
-  color: var(--night);
+html[data-motion="on"] .picker-panel:not([hidden]) {
+  animation: picker-in 0.35s ease-out;
 }
-.track-nav button:disabled {
-  opacity: 0.4;
+@keyframes picker-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+.picker-panel .codes {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+}
+.picker-panel h3 {
+  margin-top: 0.75rem;
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+}
+.picker-panel .blurb {
+  margin-top: 1.25rem;
+  max-width: 36rem;
+  font-size: 1.1875rem;
+}
+.picker-panel ul {
+  margin-top: 1.5rem;
+  border-top: 2px solid var(--ink);
+}
+.picker-panel ul li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgb(42 18 48 / 0.3);
+}
+.picker-panel > a {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-weight: 700;
+}
+@media (max-width: 899px) {
+  .picker {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  /* phones and small tablets: the names become a compact row of chips above the card */
+  .picker-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .picker-tabs button,
+  .picker-tabs button:last-child {
+    width: auto;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.9rem;
+    border: 1.5px solid rgb(255 255 255 / 0.35);
+    border-radius: 0.8rem;
+    font-family: var(--body);
+    font-size: 1rem;
+    letter-spacing: 0;
+    color: #fff;
+  }
+  .picker-tabs button[aria-selected="true"] {
+    padding-left: 0.9rem;
+    background: var(--tint);
+    border-color: var(--tint);
+    color: var(--ink);
+    box-shadow: none;
+  }
+  .picker-num {
+    display: none;
+  }
+  .picker-panel {
+    min-height: 0;
+  }
 }
 .supports-more {
   margin-top: 2.5rem;

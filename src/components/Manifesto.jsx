@@ -7,8 +7,8 @@ import { useMotion } from "../lib/motion";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-// Light tones only: the section sits on the brand pink, where pink and mauve words would vanish.
-const TINTS = ["#fce460", "#ffffff", "#d9f0c4", "#cfe4fb", "#ffd591"];
+// Strong warm and cool tones only: the section sits on the brand pink, where pink and mauve words would vanish.
+const TINTS = ["#fce460", "#ffc24d", "#c8f560", "#7fe7ff"];
 
 const Manifesto = () => {
   const root = useRef(null);
