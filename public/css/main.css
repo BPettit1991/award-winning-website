@@ -1085,3 +1085,7 @@ body.easyread::before,body.easyread::after{display:none}
 
 /* Footer link lists: long addresses (feedback@...) wrap instead of forcing horizontal page scroll on phones */
 .footer li{overflow-wrap:anywhere}
+
+/* Easy Read page headings: one word in rainbow lettering, in deep tones that hold 3:1 on the light page. */
+.er-rainbow{background:linear-gradient(90deg,#d6246e,#d9480f,#b86e00,#2b8a3e,#1971c2,#862e9c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:.08em .04em .14em;margin:-.08em -.04em -.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media (forced-colors:active){.er-rainbow{background:none;-webkit-text-fill-color:currentColor}}

@@ -60,18 +60,46 @@ const cookies = pick(about, /<\/footer>\s*([\s\S]*?)\s*<\/body>/).replace(/<scri
 if (!cookies.includes('id="cookie-banner"')) throw new Error("import-site: cookie notice not found");
 await writeFile(resolve(root, "site/cookies.html"), cookies + "\n");
 
+// One word of each Easy Read heading is in rainbow lettering, like every other page heading.
+const ER_RAINBOW = {
+  "easy-read-about.html": "us",
+  "easy-read-affirming-care.html": "yourself",
+  "easy-read-child-safety.html": "safe",
+  "easy-read-complaints.html": "complain",
+  "easy-read-conflicts.html": "fair and honest",
+  "easy-read-get-support.html": "get support",
+  "easy-read-pricing.html": "costs",
+  "easy-read-privacy.html": "information",
+  "easy-read-safeguarding.html": "safe",
+  "easy-read-services.html": "do",
+  "easy-read-your-rights.html": "rights",
+  "easy-read.html": "Easy Read"
+};
+const ER_RAINBOW_CSS = `
+/* Easy Read page headings: one word in rainbow lettering, in deep tones that hold 3:1 on the light page. */
+.er-rainbow{background:linear-gradient(90deg,#d6246e,#d9480f,#b86e00,#2b8a3e,#1971c2,#862e9c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:.08em .04em .14em;margin:-.08em -.04em -.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media (forced-colors:active){.er-rainbow{background:none;-webkit-text-fill-color:currentColor}}
+`;
+const erRainbow = (file, html) => {
+  const word = ER_RAINBOW[file];
+  if (!word) return html;
+  const h1 = html.match(/<h1>(.*?)<\/h1>/);
+  if (!h1 || h1[1].split(word).length !== 2) throw new Error(`import-site: no rainbow word found in the ${file} heading`);
+  return html.replace(h1[0], `<h1>${h1[1].replace(word, `<span class="er-rainbow">${word}</span>`)}</h1>`);
+};
+
 // Static files the pages lean on.
 const pub = resolve(root, "public");
 for (const d of ["css", "js", "images", "images/team"]) await mkdir(resolve(pub, d), { recursive: true });
 for (const f of asIs) {
   const html = await readFile(resolve(src, f), "utf8");
   note(html);
-  await writeFile(resolve(pub, f), html.replace(/&family=JetBrains\+Mono:wght@[0-9;]*/, ""));
+  await writeFile(resolve(pub, f), erRainbow(f, html.replace(/&family=JetBrains\+Mono:wght@[0-9;]*/, "")));
 }
 // The monospaced number face is not used here: codes and figures take the body face.
 const css = (await readFile(resolve(src, "css/main.css"), "utf8")).replace(/--font-mono:[^;}]*/, "--font-mono:var(--font-body)");
 note(css);
-await writeFile(resolve(pub, "css/main.css"), css);
+await writeFile(resolve(pub, "css/main.css"), css + ER_RAINBOW_CSS);
 // main.js and enquiry.js have been changed here to use the consent tracker (public/js/consent.js), so a
 // re-import must not put the live site's older copies back over them.
 const keepOurs = new Set(["main.js", "enquiry.js"]);
