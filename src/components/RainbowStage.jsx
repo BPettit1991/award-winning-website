@@ -221,7 +221,10 @@ const RainbowStage = ({ progressRef }) => {
   return (
     <div ref={wrap} className="stage" data-live={live}>
       {HERO_VIDEO ? (
-        <HeroVideo motionOk={motionOk} />
+        <>
+          <span className="stage-halo" aria-hidden="true" />
+          <HeroVideo motionOk={motionOk} />
+        </>
       ) : (
         <>
           <Poster />

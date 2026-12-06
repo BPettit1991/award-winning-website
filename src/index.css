@@ -353,25 +353,89 @@ html[data-motion="on"] .aurora i {
 .stage[data-live="true"] .stage-poster {
   opacity: 0;
 }
-/* The logo film sits whole on white. Nothing in it follows the scroll, so the hero does not pin. */
+/* Logo film hero: the film is the centrepiece, set straight onto the page. Multiply drops its white
+   background so the drifting colour shows through; nothing above it may form a stacking context or
+   the blend stops at that box. */
+.hero-film .hero-pin {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 0;
+  padding-bottom: clamp(3rem, 8vh, 6rem);
+}
 .hero-film .stage {
-  background: #fff;
+  order: -1;
+  width: min(100%, calc(46svh * 1164 / 616), 72rem);
+  min-height: 0;
+  aspect-ratio: 1164 / 616;
+  margin-block: -1% clamp(0.75rem, 2vh, 1.5rem);
+  border-radius: 0;
+  overflow: visible;
+  background: none;
 }
 .hero-film .stage-video {
-  inset: 0 clamp(0.5rem, 2vw, 2rem);
-  width: auto;
-  max-width: 100%;
-  margin: auto;
-  height: auto;
-  max-height: 100%;
-  aspect-ratio: 1164 / 616;
-  /* the film's white is a shade off pure white, so its edges are feathered into the stage */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
-    linear-gradient(transparent, #000 9%, #000 91%, transparent);
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(transparent, #000 8%, #000 92%, transparent);
   -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
-    linear-gradient(transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(transparent, #000 8%, #000 92%, transparent);
   mask-composite: intersect;
+}
+html[data-motion="on"] .hero-film .stage-video {
+  transform: translateY(calc(var(--p, 0) * 9vh)) scale(calc(1 - var(--p, 0) * 0.14));
+  will-change: transform;
+}
+.stage-halo {
+  position: absolute;
+  inset: 6% 14% 2%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    var(--pink),
+    var(--peach),
+    var(--sun),
+    var(--leaf),
+    var(--sky),
+    var(--mauve),
+    var(--pink)
+  );
+  filter: blur(70px);
+  opacity: 0.32;
+}
+html[data-motion="on"] .stage-halo {
+  animation: halo-turn 26s linear infinite;
+}
+@keyframes halo-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.hero-film .hero-rail {
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+  padding-block: 0;
+}
+.hero-film h1 {
+  font-size: clamp(2.75rem, 6vw, 6rem);
+  line-height: 0.98;
+}
+.hero-film .lede {
+  max-width: 44rem;
+}
+.hero-film .actions {
+  justify-content: center;
+}
+.hero-film .facts {
+  justify-content: center;
+  text-align: left;
+  width: 100%;
+  max-width: 52rem;
 }
 @media (min-width: 900px) {
   html[data-motion="on"] .hero:not(.hero-film) {

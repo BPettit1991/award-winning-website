@@ -12,6 +12,9 @@ const Hero = () => {
       const el = section.current;
       const span = el.offsetHeight - window.innerHeight;
       progress.current = span > 0 ? Math.min(Math.max(-el.getBoundingClientRect().top / span, 0), 1) : 0;
+      // The logo film eases back as the first screen scrolls away.
+      const away = Math.min(Math.max(window.scrollY / window.innerHeight, 0), 1);
+      el.style.setProperty("--p", away.toFixed(3));
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
