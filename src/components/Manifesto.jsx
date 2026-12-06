@@ -26,7 +26,7 @@ const Manifesto = () => {
           opacity: 1,
           ease: "none",
           stagger: 0.1,
-          scrollTrigger: { trigger: root.current, start: "top 62%", end: "bottom 78%", scrub: 0.4 },
+          scrollTrigger: { trigger: root.current, start: "top 62%", end: "bottom 94%", scrub: 0.4 },
         }
       );
     },
