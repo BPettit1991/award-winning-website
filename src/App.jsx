@@ -14,6 +14,7 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import Dock from "./components/Dock";
 import Hud from "./components/Hud";
+import CursorOrb from "./components/CursorOrb";
 
 const App = () => (
   <MotionProvider>
@@ -37,6 +38,7 @@ const App = () => (
     <Footer cookies />
     <Hud />
     <Dock />
+    <CursorOrb />
   </MotionProvider>
 );
 

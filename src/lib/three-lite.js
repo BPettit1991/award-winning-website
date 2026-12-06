@@ -14,4 +14,7 @@ export {
   MeshStandardMaterial,
   TorusGeometry,
   SphereGeometry,
+  OrthographicCamera,
+  ShaderMaterial,
+  Vector2,
 } from "three";

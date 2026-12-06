@@ -124,6 +124,17 @@ const Mini = () => (
   </svg>
 );
 
+// How strongly each kind of piece answers the mouse: push is how far it is nudged away (px at point
+// blank), grow how much it swells as the pointer comes close. Arcs and clouds are big, so they only lean.
+const REACT = {
+  arc: { push: 26, grow: 0 },
+  cloud: { push: 14, grow: 0 },
+  star: { push: 120, grow: 0.5 },
+  mini: { push: 90, grow: 0.25 },
+  heart: { push: 110, grow: 0.45 },
+  dot: { push: 150, grow: 0.9 },
+};
+
 const place = (p) => ({
   left: `${p.x}vw`,
   top: `${p.y}vh`,
@@ -143,6 +154,12 @@ const Backdrop = () => {
       dx: Number(el.dataset.dx || 0),
       tilt: Number(el.dataset.tilt || 0),
       streak: el.dataset.streak === "1",
+      x: parseFloat(el.style.left),
+      w: parseFloat(el.style.width),
+      react: REACT[el.dataset.kind],
+      ox: 0,
+      oy: 0,
+      os: 0,
     }));
     if (!motionOk) {
       pieces.forEach((p) => (p.el.style.transform = ""));
@@ -153,8 +170,16 @@ const Backdrop = () => {
     let frame = 0;
     let last = window.scrollY / window.innerHeight;
     let vel = 0;
+    // The mouse is felt as well. Pieces near the pointer are nudged away and swell a little, and the
+    // whole field leans against the pointer by depth, so near pieces shift more than far ones.
+    const mouse = { x: 0, y: 0, on: false };
     const set = () => {
       frame = 0;
+      const W = window.innerWidth;
+      const H = window.innerHeight;
+      const vmax = Math.max(W, H) / 100;
+      const reach = Math.max(W, H) * 0.2;
+      let settling = false;
       const sy = window.scrollY / window.innerHeight;
       vel += (sy - last - vel) * 0.25;
       last = sy;
@@ -163,14 +188,64 @@ const Backdrop = () => {
         const y = wrap(p.y + sy * p.k) - p.y;
         // clouds sway sideways instead of running off the edge
         const x = p.dx ? Math.sin(sy * 0.9) * p.dx : 0;
-        let t = `translate3d(${x.toFixed(2)}vw, ${y.toFixed(2)}vh, 0)`;
-        if (p.spin) t += ` rotate(${(sy * p.spin + v * 260).toFixed(1)}deg)`;
+        let tx = 0;
+        let ty = 0;
+        let ts = 0;
+        if (mouse.on) {
+          const half = (p.w * vmax) / 2;
+          const cx = (p.x / 100) * W + half + (x / 100) * W;
+          const cy = ((p.y + y) / 100) * H + half * (p.react.grow ? 1 : 0.5);
+          const dx = cx - mouse.x;
+          const dy = cy - mouse.y;
+          const d = Math.hypot(dx, dy) || 1;
+          const near = Math.max(0, 1 - d / reach) ** 2;
+          const depth = Math.abs(p.k) / 100;
+          tx =
+            (dx / d) * near * p.react.push - (mouse.x / W - 0.5) * depth * 34;
+          ty =
+            (dy / d) * near * p.react.push - (mouse.y / H - 0.5) * depth * 34;
+          ts = near * p.react.grow;
+        }
+        p.ox += (tx - p.ox) * 0.1;
+        p.oy += (ty - p.oy) * 0.1;
+        p.os += (ts - p.os) * 0.1;
+        if (
+          Math.abs(tx - p.ox) +
+            Math.abs(ty - p.oy) +
+            Math.abs(ts - p.os) * 200 >
+          0.4
+        )
+          settling = true;
+        let t = `translate3d(calc(${x.toFixed(2)}vw + ${p.ox.toFixed(1)}px), calc(${y.toFixed(2)}vh + ${p.oy.toFixed(1)}px), 0)`;
+        if (p.os > 0.004) t += ` scale(${(1 + p.os).toFixed(3)})`;
+        if (p.spin)
+          t += ` rotate(${(sy * p.spin + v * 260 + p.os * 90).toFixed(1)}deg)`;
         if (p.tilt) t += ` rotate(${(p.tilt + v * 340).toFixed(1)}deg)`;
         if (p.streak) t += ` scaleY(${(1 + Math.abs(v) * 22).toFixed(2)})`;
         p.el.style.transform = t;
       }
-      if (Math.abs(vel) > 0.0005) frame = requestAnimationFrame(set);
+      if (Math.abs(vel) > 0.0005 || settling)
+        frame = requestAnimationFrame(set);
     };
+    const fine = window.matchMedia(
+      "(hover: hover) and (pointer: fine)",
+    ).matches;
+    const onMove = (e) => {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.on = true;
+      if (!frame) frame = requestAnimationFrame(set);
+    };
+    const onOut = (e) => {
+      if (e.relatedTarget) return;
+      mouse.on = false;
+      if (!frame) frame = requestAnimationFrame(set);
+    };
+    if (fine) {
+      window.addEventListener("pointermove", onMove, { passive: true });
+      document.addEventListener("mouseout", onOut);
+    }
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(set);
     };
@@ -180,6 +255,8 @@ const Backdrop = () => {
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      window.removeEventListener("pointermove", onMove);
+      document.removeEventListener("mouseout", onOut);
       cancelAnimationFrame(frame);
     };
   }, [motionOk]);
@@ -190,6 +267,7 @@ const Backdrop = () => {
         <div
           key={`c${p.x}`}
           className="backdrop-cloud"
+          data-kind="cloud"
           data-y={p.y}
           data-k={p.k}
           data-dx={p.dx}
@@ -202,6 +280,7 @@ const Backdrop = () => {
         <div
           key={`a${p.x}`}
           className="backdrop-arc"
+          data-kind="arc"
           data-y={p.y}
           data-k={p.k}
           style={{ ...place(p), "--r": `${p.r}deg`, "--f": `${p.f}s` }}
@@ -213,6 +292,7 @@ const Backdrop = () => {
         <div
           key={`s${p.x}`}
           className="backdrop-star"
+          data-kind="star"
           data-y={p.y}
           data-k={p.k}
           data-spin={p.spin}
@@ -225,6 +305,7 @@ const Backdrop = () => {
         <div
           key={`b${p.x}`}
           className="backdrop-star backdrop-star-big"
+          data-kind="star"
           data-y={p.y}
           data-k={p.k}
           data-spin={p.spin}
@@ -237,6 +318,7 @@ const Backdrop = () => {
         <div
           key={`m${p.x}`}
           className="backdrop-mini"
+          data-kind="mini"
           data-y={p.y}
           data-k={p.k}
           data-spin={p.spin}
@@ -249,6 +331,7 @@ const Backdrop = () => {
         <div
           key={`h${p.x}`}
           className="backdrop-heart"
+          data-kind="heart"
           data-y={p.y}
           data-k={p.k}
           data-tilt={p.tilt}
@@ -261,6 +344,7 @@ const Backdrop = () => {
         <div
           key={`d${p.x}`}
           className="backdrop-dot"
+          data-kind="dot"
           data-y={p.y}
           data-k={p.k}
           data-streak="1"
