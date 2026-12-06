@@ -9,6 +9,7 @@ import { readFile, writeFile, readdir, rm } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { buildServicePages } from "./service-pages.mjs";
+import { buildEasyReadPages } from "./easy-read-pages.mjs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { resolve, dirname } from "node:path";
 
@@ -437,7 +438,9 @@ const pages = [
 ];
 if (new Set(pages.map((p) => p.slug)).size !== pages.length)
   throw new Error("prerender: two pages share an address");
+const easyRead = await buildEasyReadPages({ root, dist, site: SITE, attr });
 for (const page of pages) {
+  page.easyRead = easyRead.easyReadFor[page.slug] || page.easyRead;
   if (page.slug === "services")
     page.main = services.withServiceLinks(page.main);
   if (page.slug === "pricing") page.main = await withPriceTable(page.main);
@@ -497,9 +500,7 @@ for (const page of pages) {
 
 // The Easy Read pages and the price guide are whole files copied from public/. Give them the same
 // share card, image sizes and a WebPage record as the rest.
-const statics = (await readdir(resolve(root, "public"))).filter((f) =>
-  f.endsWith(".html"),
-);
+const statics = [...(await readdir(resolve(root, "public"))).filter((f) => f.endsWith(".html")), ...easyRead.files];
 for (const file of statics) {
   const path = resolve(dist, file);
   let html = await readFile(path, "utf8");
@@ -542,6 +543,7 @@ for (const file of statics) {
   html = html.replace(/<meta property="og:image" content="[^"]*">\n/, "");
   if (html.includes('property="og:image"'))
     throw new Error(`prerender: ${file} kept its old share image`);
+  if (file === "easy-read.html") html = easyRead.withTopics(html);
   if (file.startsWith("easy-read")) {
     if (html.split("</main>").length !== 2) throw new Error(`prerender: ${file} has no single <main>`);
     html = html.replace("</main>", `${EASY_READ_SITE_NAV}</main>`);
@@ -555,7 +557,7 @@ for (const file of statics) {
   await writeFile(path, html);
   sitemap.push({
     loc: url,
-    lastmod: lastChanged(`public/${file}`),
+    lastmod: lastChanged(easyRead.files.includes(file) ? "site/easy-read-pages.mjs" : `public/${file}`),
     priority: 0.5,
   });
 }
