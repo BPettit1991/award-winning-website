@@ -38,13 +38,25 @@ export const LINKS = {
   intakeForm: "https://forms.office.com/r/H1qZmqtz2d",
 };
 
-// The animated logo film in the hero stage. Set to null to bring back the 3D rainbow.
-export const HERO_VIDEO = {
-  mp4: "/video/rc-hero.mp4",
-  webm: "/video/rc-hero.webm",
-  poster: "/video/rc-hero.jpg",
-  width: 1746,
-  height: 924,
+// The hero sign: the logo redrawn as neon tubes. Each part is a crisp tube image over its own soft glow,
+// placed by [left %, top %, width %] of the sign. `at` is when it strikes (seconds after load),
+// `flutter` and `breathe` are its idle clocks, kept unequal so the sign never repeats in step.
+// Generated from the logo artwork. Set to null to bring back the 3D rainbow.
+export const HERO_SIGN = {
+  dir: "/img/rc/neon/",
+  width: 1800,
+  height: 1034,
+  label: "Rainbow Connections Disability Services",
+  parts: [
+    { id: "band1", at: 3.0, flutter: 6.1, breathe: 9.7, blip: false, tube: [25.6, 6.571, 49.95], glow: [17.556, -10.444, 66.222] },
+    { id: "band2", at: 3.18, flutter: 5.3, breathe: 11.3, blip: false, tube: [27.075, 11.445, 45.375], glow: [18.444, -5.415, 62.222] },
+    { id: "band3", at: 3.36, flutter: 7.3, breathe: 8.9, blip: false, tube: [30.6, 16.58, 38.925], glow: [24.0, -0.774, 53.556] },
+    { id: "band4", at: 3.54, flutter: 3.9, breathe: 10.1, blip: false, tube: [38.525, 21.976, 26.7], glow: [31.556, 4.642, 41.333] },
+    { id: "word1", at: 2.3, flutter: 4.7, breathe: 7.9, blip: true, tube: [14.275, 30.548, 72.025], glow: [4.0, 15.472, 90.889] },
+    { id: "word2", at: 3.9, flutter: 4.3, breathe: 12.7, blip: true, tube: [4.9, 39.252, 88.675], glow: [-4.667, 37.134, 106.444] },
+    { id: "wings", at: 4.5, flutter: 8.3, breathe: 6.7, blip: false, tube: [2.35, 30.113, 95.3], glow: [-7.556, 15.086, 115.111] },
+    { id: "tag", at: 4.9, flutter: 3.1, breathe: 9.1, blip: true, tube: [16.8, 87.163, 74.675], glow: [8.444, 70.013, 90.889] },
+  ],
 };
 
 export const RAINBOW = ["#F06C90", "#F0B454", "#FCE460", "#C0D8A8", "#A8CCF0", "#CC78B4"];

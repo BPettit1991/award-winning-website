@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { HERO, HERO_VIDEO, LINKS } from "../content";
+import { HERO, HERO_SIGN, LINKS } from "../content";
 import RainbowStage from "./RainbowStage";
 
 const CLOUDS = 6;
 
-// Clouds cover the first screen and part to reveal the logo film. They play once, then leave the page.
+// Clouds cover the first screen and part to reveal the neon sign. They play once, then leave the page.
 const Clouds = () => {
   const [gone, setGone] = useState(false);
   const ended = useRef(0);
@@ -42,7 +42,7 @@ const Hero = () => {
       const el = section.current;
       const span = el.offsetHeight - window.innerHeight;
       progress.current = span > 0 ? Math.min(Math.max(-el.getBoundingClientRect().top / span, 0), 1) : 0;
-      // The logo film eases back as the first screen scrolls away.
+      // The sign eases back as the first screen scrolls away.
       const away = Math.min(Math.max(window.scrollY / window.innerHeight, 0), 1);
       el.style.setProperty("--p", away.toFixed(3));
     };
@@ -56,7 +56,7 @@ const Hero = () => {
   }, []);
 
   return (
-    <section ref={section} className={HERO_VIDEO ? "hero hero-film" : "hero"} aria-labelledby="hero-title">
+    <section ref={section} className={HERO_SIGN ? "hero hero-film" : "hero"} aria-labelledby="hero-title">
       <div className="hero-pin">
         <div className="hero-rail">
           <h1 id="hero-title">
@@ -65,10 +65,10 @@ const Hero = () => {
           </h1>
           <p className="lede">{HERO.lede}</p>
           <div className="actions">
-            <a className={HERO_VIDEO ? "btn btn-light" : "btn btn-primary"} href={LINKS.getSupport}>
+            <a className={HERO_SIGN ? "btn btn-light" : "btn btn-primary"} href={LINKS.getSupport}>
               Start a conversation
             </a>
-            <a className={HERO_VIDEO ? "btn btn-ghost" : "btn"} href="#supports">
+            <a className={HERO_SIGN ? "btn btn-ghost" : "btn"} href="#supports">
               Explore our supports
             </a>
           </div>
@@ -83,7 +83,7 @@ const Hero = () => {
         </div>
         <RainbowStage progressRef={progress} />
       </div>
-      {HERO_VIDEO && <Clouds />}
+      {HERO_SIGN && <Clouds />}
     </section>
   );
 };
