@@ -2,8 +2,13 @@
 // "NDIS personal care Central Coast" lands on a page about exactly that. scripts/prerender.mjs
 // builds them: the "what this can look like" block is lifted from the services page by `id`, so the
 // two never drift apart. Everything said here is already said elsewhere on the site. Do not add
-// suburbs, prices or promises that the rest of the site does not make.
-export const REGIONS = "the Central Coast and Newcastle";
+// prices or promises that the rest of the site does not make.
+// The main centres we send support workers to, as confirmed by the business. Shown on every service
+// page and listed in its structured data. Change the list here and every page follows.
+export const SUBURBS = {
+  "Central Coast": ["Gosford", "Wyong", "Tuggerah", "Terrigal", "Erina", "Woy Woy", "The Entrance"],
+  Newcastle: ["Newcastle", "Lake Macquarie", "Charlestown", "Wallsend", "Maitland"],
+};
 
 export const SERVICE_PAGES = [
   {

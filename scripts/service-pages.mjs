@@ -13,13 +13,16 @@ const AREA = [
 const SPLIT = '</div>\n        <div class="svc-includes">';
 
 export const buildServicePages = async ({ root, site, attr }) => {
-  const { SERVICE_PAGES } = await import(pathToFileURL(resolve(root, "site/service-pages.mjs")));
+  const { SERVICE_PAGES, SUBURBS } = await import(pathToFileURL(resolve(root, "site/service-pages.mjs")));
   const source = JSON.parse(await readFile(resolve(root, "site/pages/services.json"), "utf8"));
   const block = (id) => {
     const found = source.main.match(new RegExp(`<article id="${id}"[\\s\\S]*?</article>`));
     if (!found) throw new Error(`prerender: the services page has no "${id}" block`);
     return found[0];
   };
+  const list = (names) => `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+  const suburbs = `On the Central Coast that includes ${list(SUBURBS["Central Coast"])}. In the Newcastle area it includes ${list(SUBURBS.Newcastle)}. Not on the list? Ask us, we may still be able to help.`;
+  const area = [...AREA, ...Object.values(SUBURBS).flat().filter((n) => n !== "Newcastle").map((name) => ({ "@type": "Place", name: `${name}, New South Wales` }))];
   const json = (o) => JSON.stringify({ "@context": "https://schema.org", ...o }).replace(/</g, "\\u003c");
 
   const page = (svc) => {
@@ -59,6 +62,7 @@ export const buildServicePages = async ({ root, site, attr }) => {
     <div class="section-inner" style="max-width:820px">
       <h2 id="where-h" class="faq-title">Where we work.</h2>
       <p class="faq-intro">${text(svc.where)}</p>
+      <p class="faq-intro">${text(suburbs)}</p>
       <h2 class="faq-title">How it is funded.</h2>
       <p class="faq-intro">${text(svc.funding)} Not sure what is in your plan? Read our <a href="ndis-support-categories.html">guide to NDIS support categories</a>, or see <a href="pricing.html">what it costs</a>.</p>
     </div>
@@ -102,7 +106,7 @@ export const buildServicePages = async ({ root, site, attr }) => {
       priority: 0.8,
       source: "site/service-pages.mjs",
       jsonLd: [
-        json({ "@type": "Service", "@id": `${url}#service`, name: `NDIS ${lower}`, serviceType: svc.name, description: svc.description, url, areaServed: AREA, provider: { "@id": `${site}/#organization` } }),
+        json({ "@type": "Service", "@id": `${url}#service`, name: `NDIS ${lower}`, serviceType: svc.name, description: svc.description, url, areaServed: area, provider: { "@id": `${site}/#organization` } }),
         json({ "@type": "BreadcrumbList", itemListElement: crumbs.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) }),
         json({ "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }),
       ],
