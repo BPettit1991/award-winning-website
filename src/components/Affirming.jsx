@@ -41,7 +41,6 @@ const Affirming = () => {
 
   return (
     <section ref={root} id="affirming" className="affirming" aria-labelledby="affirming-title">
-      <p className="kicker">Affirming care, by default</p>
       <h2 id="affirming-title">{AFFIRMING.title}</h2>
       <div className="arches">
         <Pillar p={gender} tone="pink" />

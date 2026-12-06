@@ -792,3 +792,27 @@ html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:nth-child(5
 html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:nth-child(6) { --tint: #862e9c; }
 html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard:hover h3 { color: var(--tint) !important; }
 html.inner #root[data-slug="about"] [aria-labelledby="how-h"] .lcard p { color: var(--ink) !important; }
+
+/* No eyebrows anywhere: the small label lines and the short bars above headings are removed. */
+html.inner .page-legacy :is(.page-eyebrow, .spectrum-bar, .svc-bar) {
+  display: none;
+}
+
+/* Numbers use the same typefaces as the home page: phone numbers and other figures in the text face,
+   prices in the heading face. Only the small NDIS code labels stay in the mono face, as they do on home. */
+html.inner .page-legacy,
+html.inner .cookie-host {
+  --font-mono: var(--body);
+}
+html.inner .page-legacy .mono {
+  letter-spacing: 0;
+  font-weight: 600;
+}
+html.inner .page-legacy [style*="--font-mono"] {
+  font-family: var(--display) !important;
+  letter-spacing: -0.02em;
+}
+html.inner .page-legacy :is(.svc-tag, .mono[style*="letter-spacing"]) {
+  font-family: var(--mono);
+  font-weight: 500;
+}
