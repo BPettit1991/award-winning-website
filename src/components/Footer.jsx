@@ -17,6 +17,7 @@ const COLS = [
     [
       ["Privacy policy", LINKS.privacy],
       ["Complaints procedure", LINKS.complaints],
+      ["Anon feedback", LINKS.anonFeedback, true],
       ["Accessibility statement", LINKS.accessibility],
       ["Easy Read", LINKS.easyRead],
     ],
@@ -72,9 +73,15 @@ const Footer = () => (
         <nav key={title} aria-label={title}>
           <h2>{title}</h2>
           <ul>
-            {links.map(([label, href]) => (
+            {links.map(([label, href, newTab]) => (
               <li key={href}>
-                <a href={href}>{label}</a>
+                {newTab ? (
+                  <a href={href} target="_blank" rel="noopener">
+                    {label} <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                ) : (
+                  <a href={href}>{label}</a>
+                )}
               </li>
             ))}
           </ul>

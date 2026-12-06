@@ -36,6 +36,9 @@ export const LINKS = {
   accessibility: page("accessibility.html"),
   complaints: page("complaints.html"),
   intakeForm: "https://forms.office.com/r/H1qZmqtz2d",
+  // anonymous complaints, feedback and compliments (Microsoft Forms)
+  anonFeedback:
+    "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tODv3rNS_kqHdhJ4TZ8RiZ7QRS-3dQFOu9tLqZMbG7lURjU0VjFLS000VFhRSTJDV0xCUkVZNjUwOC4u",
 };
 
 // The hero sign: the logo redrawn as neon tubes. Each part is a crisp tube image over its own soft glow,
