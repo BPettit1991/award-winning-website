@@ -340,11 +340,23 @@ const withPriceTable = async (main) => {
   const anchor = '<section class="section" aria-labelledby="dl-h">';
   const old = ["Download the full price guide", "A clean, printable summary of our supports", "View &amp; download price guide"];
   if (main.split(anchor).length !== 2 || old.some((t) => !main.includes(t))) throw new Error("prerender: the pricing page's download block has moved");
-  return main
+  // The PDF is made by scripts/price-guide-pdf.mjs. Refuse to build if the guide has changed since.
+  const pdf = JSON.parse(await readFile(resolve(root, "site/price-guide-pdf.json"), "utf8"));
+  const guide = createHash("sha256").update(await readFile(resolve(root, "public/price-guide.html"))).digest("hex");
+  if (guide !== pdf.source) throw new Error("prerender: public/price-guide.html has changed since the PDF was made. Run scripts/price-guide-pdf.mjs.");
+  let linked = false;
+  const out = main
     .replace(anchor, (await priceTable()) + anchor)
     .replace(old[0], "Want a copy to keep?")
     .replace(old[1], "A clean, printable copy of the table above")
-    .replace(old[2], "Open the printable price guide");
+    .replace(old[2], "Open the printable price guide")
+    .replace(/(<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">\s*)<a class="btn-gold" href="price-guide.html"/, (m, open) => {
+      linked = true;
+      return `${open}<a class="btn-gold" href="price-guide.pdf" download>Download the price guide (PDF, ${Math.round(pdf.bytes / 1024)} KB)</a>\n        <a class="btn-gold" href="price-guide.html"`;
+    })
+    .replace(/<p[^>]*>Opens a print-ready page\.[^<]*<\/p>/, "");
+  if (!linked || out.includes("Save as PDF")) throw new Error("prerender: could not add the PDF download to the pricing page");
+  return out;
 };
 
 // Home page
